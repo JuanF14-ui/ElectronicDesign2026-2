@@ -45,7 +45,7 @@ Notas:
 - GPIO13 es el canal derecho de ALSA, pero llega a la entrada INL del PAM8403. Eléctricamente da igual, y con audio mono ALSA duplica la señal.
 - El pin 34 (GND) está dañado: usar el pin 20, el pin 25 o el riel de GND (pin 39).
 
-> _[Insertar aquí foto del montaje y esquemático]_
+![Montaje del módulo PAM8403](Conexiones.png)
 
 ## 4. Cálculos de diseño
 
