@@ -8,7 +8,7 @@
 | Sniffer Wi-Fi | **ESP32-WROOM-32U** en placa de desarrollo | Captura las tramas Wi-Fi en modo promiscuo | Antena externa por conector IPEX. Chip ESP32-D0WD-V3 (rev. 3.1); puente USB CP210x. MAC: `78:1C:3C:E3:E8:38` |
 | IMU | **MPU6050** (módulo GY-521) | Acelerómetro de 3 ejes para detectar sismos | I2C, dirección 0x68. Ruido medido: 2–5 mg |
 | Pantalla | LCD 16×2 **HD44780** | Mostrar el estado del sismómetro y el conteo de celulares | Conexión en paralelo de 4 bits, librería `luma.lcd`. Integrada en el programa principal desde la v5 (`lcd.py` en la v6) |
-| Voz de alerta | Amplificador **PAM8403** + parlante 8 Ω · 3 W, con filtro RC en GPIO13 | Anunciar el sismo con voz | Circuito y prueba listos; falta conectarlo al programa. Ver [7. Audio](07_audio_pam8403.md) |
+| Voz de alerta | Amplificador **PAM8403** + parlante 8 Ω · 3 W, con filtro RC en GPIO13 | Anunciar el sismo con voz | Funcionando con `crowdia_integrado_v2.py`. Ver [7. Audio](07_audio_pam8403.md) |
 | Alarma | Buzzer con transistor NPN y resistencia | Avisar sismos fuertes y celulares detectados | En GPIO26. Funcionando con `crowdia_integrado.py`. Valores de R y transistor sin registrar |
 | Alimentación de la Pi | Cargador de pared USB (se usó uno de 33 W) | 5 V en el puerto `PWR IN` | **Con el USB del PC la Pi no arrancaba bien**; con el cargador sí |
 
@@ -124,7 +124,7 @@ Hacer las pruebas en este orden. Si una falla, no seguir hasta resolverla.
 | 5 | La LCD muestra texto | `python3 ~/crowdia/pruebas/pruebaLCD.py` | `hello, world!` y un contador | Solo cuadros o nada: girar el potenciómetro de V0. Caracteres raros: revisar el orden de D4–D7 |
 | 6 | Llegan datos del ESP32 | `python3 ~/crowdia/ver_macs.py` | Aparecen MAC con su RSSI | Revisar la IP (`hostname -I`) y el monitor serie del ESP32 |
 | 7 | La bocina suena | `aplay -l` y luego `python3 ~/crowdia/pruebas/prueba_audio.py tono` | `aplay -l` muestra la salida de la Pi; se oye un tono limpio de 440 Hz | Ver la tabla de problemas de [7. Audio](07_audio_pam8403.md#9-solución-de-problemas) |
-| 8 | Todo junto | `cd ~/.picoclaw/workspace/crowdia && python3 crowdia_integrado.py` | En la LCD: línea 1 `Reposo N mg`, línea 2 `Cel:N Eq:N S1` al primer minuto | Ver la tabla de problemas de la [guía de uso](05_guia_de_uso.md#56-problemas-frecuentes) |
+| 8 | Todo junto | `cd ~/.picoclaw/workspace/crowdia && python3 crowdia_integrado_v2.py` | Se oye "Sistema Crowdia listo"; en la LCD: línea 1 `Reposo N mg`, línea 2 `Cel:N Eq:N S1` al primer minuto | Ver la tabla de problemas de la [guía de uso](05_guia_de_uso.md#56-problemas-frecuentes) |
 
 Para salir de cualquier prueba: `Ctrl + C`.
 

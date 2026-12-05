@@ -11,7 +11,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 
 ![Diagrama de bloques](docs/img/CROWDIA_diagrama_de_bloques.png)
 
-## Estado actual (4 de diciembre de 2026)
+## Estado actual (5 de diciembre de 2026)
 
 | Parte | Estado |
 |---|---|
@@ -21,7 +21,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 | Buzzer (alarma de sismo y aviso de celular nuevo) | ✅ Funcionando |
 | Pantalla LCD 16×2 (estado del sismo y conteo de celulares) | ✅ Funcionando |
 | Programa dividido en módulos, con `config.py` y reporte automático | ✅ Funcionando (regla de alerta corregida el 4/12; falta volver a probarla) |
-| Voz de alerta (PAM8403 + parlante) | 🔨 Circuito y prueba listos; falta conectarla al programa |
+| Voz de alerta (PAM8403 + parlante) | ✅ Funcionando con `crowdia_integrado_v2.py` |
 | PCB del sniffer y del gateway (EasyEDA) | 🔨 En diseño; hay correcciones antes de fabricar |
 | Registro de datos en CSV (MAC hasheadas) | ✅ Funcionando |
 | Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos: 15 sacudidas y 20 golpes grabados |
@@ -78,7 +78,7 @@ simulaciones/            Simulaciones LTspice
    [diagrama de conexiones](docs/img/conexiones_raspberry.png), probar cada uno con la
    [tabla de pruebas](docs/02_hardware_y_conexiones.md#23-cómo-probar-cada-periférico), copiar los
    archivos de `raspberry/crowdia/` a `~/.picoclaw/workspace/crowdia/` y ejecutar ahí
-   `python3 crowdia_integrado.py`.
+   `python3 crowdia_integrado_v2.py` (con voz) o `python3 crowdia_integrado.py` (sin voz).
 
 Detalles en la [guía de uso](docs/05_guia_de_uso.md).
 
