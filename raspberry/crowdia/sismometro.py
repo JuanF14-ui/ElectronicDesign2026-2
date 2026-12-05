@@ -9,7 +9,7 @@ from collections import deque
 import smbus
 
 from config import (I2C_BUS, ADDR, FS, CAL_S, HP_S, STA_S, LTA_S, ON, OFF, UMBRAL_MIN,
-                    ALERTA_MG, T_MIN, BUZZER_MG, LIM, NOM,
+                    ALERTA_MG, T_MIN, FRAC_MIN, BUZZER_MG, LIM, NOM,
                     PRE_S, POST_S, MAX_S, DURACION_SCAN,
                     CARPETA_EVT, CSV_SISMO, CSV_INDICE, ARGS)
 from utils import decir, guardar, listo
@@ -130,8 +130,16 @@ class Detector:
         return self.excedencias / self.muestras if self.muestras > 0 else 0.0
 
     @property
+    def alerta(self):
+        # Regla de sismo (P13/P14): >= T_MIN s entre la primera y la ultima excedencia
+        # y >= FRAC_MIN del tiempo por encima de ALERTA_MG. Un golpe aislado no la cumple.
+        return (self.en_evento and self.seg_sobre_umbral >= T_MIN
+                and self.fraccion >= FRAC_MIN)
+
+    @property
     def alarma(self):
-        return self.en_evento and self.pmax * 1000 >= BUZZER_MG
+        # Buzzer: solo si hay alerta de sismo Y el pico es fuerte (>= BUZZER_MG)
+        return self.alerta and self.pmax * 1000 >= BUZZER_MG
 
 
 def guardar_evento(muestras, meta):
@@ -195,7 +203,7 @@ def mostrar_estado(det, ahora):
     dur = det.duracion(ahora)
     ints = intensidad(pmax_mg) if det.en_evento else "-"
 
-    if det.alarma:
+    if det.alerta:
         estado = "ALERTA SISMO"
         pantalla["l1"] = f"ALERTA SISMO {ints}"
     elif det.en_evento:
@@ -215,7 +223,7 @@ def cerrar_evento(det, grabador, ahora):
     dur = det.duracion(ahora)
     dsig = det.seg_sobre_umbral
     frac = det.fraccion
-    alerta = det.alarma
+    alerta = det.alerta
     pmax_mg = det.pmax * 1000
     tipo = "golpe/impulso" if dsig < T_MIN else "sostenido"
 

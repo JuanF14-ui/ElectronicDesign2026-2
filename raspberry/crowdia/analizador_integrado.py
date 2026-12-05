@@ -5,7 +5,8 @@ from collections import defaultdict
 def analizar_eventos_y_dispositivos(csv_sismos, csv_disp):
     """
     Analiza eventos sísmicos y dispositivos detectados para generar un resumen.
-    Filtra dispositivos con RSSI > -65 dBm como criterio de cercanía (personas).
+    Cuenta los equipos cercanos (RSSI >= -65 dBm) del ultimo scan guardado,
+    sin contar la Raspberry y el ESP32 (estado "sistema") ni los debiles.
     """
     reporte = ["# Reporte Integrado CROWDIA\n"]
     
@@ -22,18 +23,21 @@ def analizar_eventos_y_dispositivos(csv_sismos, csv_disp):
     if os.path.exists(csv_disp):
         dispositivos_cercanos = set()
         with open(csv_disp, "r") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                try:
-                    # Convertir RSSI a float, manejar posibles errores
-                    rssi = float(row.get("rssi", -100))
-                    if rssi >= -65:
-                        key = row.get("id_hash") or row.get("mac", "unknown")
-                        dispositivos_cercanos.add(key)
-                except ValueError:
-                    continue
+            filas = list(csv.DictReader(f))
+        ultima_fecha = filas[-1]["fecha"] if filas else None
+        for row in filas:
+            if row["fecha"] != ultima_fecha or row.get("estado") in ("sistema", "debil"):
+                continue   # solo el ultimo scan, sin los equipos del sistema
+            try:
+                # La columna del CSV se llama rssi_max (antes leia "rssi", que no existe)
+                rssi = float(row.get("rssi_max", -100))
+                if rssi >= -65:
+                    key = row.get("id_hash") or row.get("mac", "unknown")
+                    dispositivos_cercanos.add(key)
+            except ValueError:
+                continue
         
-        reporte.append(f"\n## Personas detectadas (RSSI >= -65dBm): {len(dispositivos_cercanos)}")
+        reporte.append(f"\n## Equipos cercanos en el ultimo scan (RSSI >= -65 dBm): {len(dispositivos_cercanos)}")
     
     return "\n".join(reporte)
 
