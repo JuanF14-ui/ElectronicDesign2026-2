@@ -11,7 +11,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 
 ![Diagrama de bloques](docs/img/CROWDIA_diagrama_de_bloques.png)
 
-## Estado actual (26 de noviembre de 2026)
+## Estado actual (4 de diciembre de 2026)
 
 | Parte | Estado |
 |---|---|
@@ -20,6 +20,8 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 | Conteo de dispositivos con agrupación de MAC aleatorias | ✅ Funcionando (error de +0 a +2 equipos) |
 | Buzzer (alarma de sismo y aviso de celular nuevo) | ✅ Funcionando |
 | Pantalla LCD 16×2 (estado del sismo y conteo de celulares) | ✅ Funcionando |
+| Programa dividido en módulos, con `config.py` y reporte automático | ✅ Funcionando (regla de alerta corregida el 4/12; falta volver a probarla) |
+| Voz de alerta (PAM8403 + parlante) | 🔨 Circuito y prueba listos; falta conectarla al programa |
 | Registro de datos en CSV (MAC hasheadas) | ✅ Funcionando |
 | Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos: 15 sacudidas y 20 golpes grabados |
 | Agente IA 2 (huella de Information Elements) | ⏳ Pendiente |
@@ -38,6 +40,7 @@ Para entender el proyecto, leer en este orden:
 | [4. Pruebas y resultados](docs/04_pruebas_y_resultados.md) | **Todas las pruebas**, con datos, conclusiones y lo que se cambió después de cada una |
 | [5. Guía de uso](docs/05_guia_de_uso.md) | Paso a paso para montar, correr y sacar los datos; problemas frecuentes |
 | [6. Agentes de IA y próximos pasos](docs/06_proximos_pasos.md) | Plan del Agente IA 1, papel de PicoClaw y pendientes |
+| [7. Audio (PAM8403)](docs/07_audio_pam8403.md) | Voz de alerta: circuito, cálculos, configuración y pruebas |
 | [Bitácora](docs/bitacora/) | Registro por fecha |
 
 ## Estructura del repositorio
@@ -48,14 +51,15 @@ esp32/
   sniffer/            Versión anterior (3 campos)
   snifferCable/       Alternativa: salta de canal y envía por USB
 raspberry/
-  crowdia_integrado.py   Programa principal: sismómetro + dispositivos + buzzer + LCD + CSV  ← en uso
+  crowdia/               Programa principal (v6, en módulos): se ejecuta crowdia_integrado.py  ← en uso
   ver_macs.py            Diagnóstico de las MAC que llegan del ESP32
   etiquetar.py           Poner o corregir la etiqueta de los eventos grabados
-  pruebas/               Pruebas de la IMU, la LCD y el buzzer, una por periférico
+  pruebas/               Pruebas de la IMU, la LCD, el buzzer y el audio, una por periférico
   historial/             Versiones anteriores, para ver cómo evolucionó el código
 datos/
   2026-11-22/            Datos de las pruebas del 22/11
   recoleccion_faseA_2026-11-22/  Eventos grabados y etiquetados para entrenar el Agente IA 1
+  2026-11-29_pruebas_modulares/  Pruebas rápidas del programa en módulos
   ejemplos/              Ejemplo de salida de un sniffer
 docs/                    Documentación (ver tabla de arriba) e imágenes
 simulaciones/            Simulaciones LTspice
@@ -67,8 +71,9 @@ simulaciones/            Simulaciones LTspice
    `secretos.h` con la red, la clave y la IP de la Pi, y subirlo como **ESP32 Dev Module**.
 2. **Raspberry Pi:** conectar la MPU6050, la LCD y el buzzer según el
    [diagrama de conexiones](docs/img/conexiones_raspberry.png), probar cada uno con la
-   [tabla de pruebas](docs/02_hardware_y_conexiones.md#23-cómo-probar-cada-periférico) y ejecutar
-   `python3 ~/crowdia/crowdia_integrado.py`.
+   [tabla de pruebas](docs/02_hardware_y_conexiones.md#23-cómo-probar-cada-periférico), copiar los
+   archivos de `raspberry/crowdia/` a `~/.picoclaw/workspace/crowdia/` y ejecutar ahí
+   `python3 crowdia_integrado.py`.
 
 Detalles en la [guía de uso](docs/05_guia_de_uso.md).
 

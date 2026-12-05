@@ -12,27 +12,36 @@ Paso a paso para que cualquier integrante del equipo pueda montar y correr CROWD
    solo esta al final:
    ```
    dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=5,i2c_gpio_scl=6
+   dtparam=audio=on
+   dtoverlay=audremap,pins_12_13
    ```
+   Las dos últimas son para la bocina (ver [7. Audio](07_audio_pam8403.md)).
    Guardar y reiniciar con `sudo reboot`.
 4. **Instalar herramientas:**
    ```
    sudo apt update
-   sudo apt install -y i2c-tools python3-smbus python3-gpiozero
+   sudo apt install -y i2c-tools python3-smbus python3-gpiozero espeak-ng alsa-utils
    pip3 install luma.lcd --break-system-packages
    ```
    - `i2c-tools` y `python3-smbus`: hablar con la MPU6050.
    - `python3-gpiozero`: manejar el buzzer.
+   - `espeak-ng` y `alsa-utils`: generar y reproducir la voz.
    - `luma.lcd`: manejar la LCD. Con `pip` en Raspberry Pi OS hace falta `--break-system-packages`.
 5. **Conectar los periféricos** según el diagrama de
    [02_hardware_y_conexiones.md](02_hardware_y_conexiones.md#22-conexiones-a-la-raspberry-pi-actualizado-el-26-de-noviembre).
 6. **Descargar los programas** del repositorio a la Pi:
    ```
-   mkdir -p ~/crowdia/pruebas && cd ~/crowdia
    R=https://raw.githubusercontent.com/JuanF14-ui/ElectronicDesign2026-2/main/raspberry
-   wget -N $R/crowdia_integrado.py $R/ver_macs.py $R/etiquetar.py
-   cd pruebas && wget -N $R/pruebas/mpu_test.py $R/pruebas/prueba_buzzer.py $R/pruebas/pruebaLCD.py
+   mkdir -p ~/.picoclaw/workspace/crowdia && cd ~/.picoclaw/workspace/crowdia
+   for f in crowdia_integrado config utils sismometro sniffer lcd buzzer analizador_integrado crowdia_voz; do wget -N $R/crowdia/$f.py; done
+   mkdir -p ~/crowdia/pruebas && cd ~/crowdia
+   wget -N $R/ver_macs.py $R/etiquetar.py
+   cd pruebas && for f in mpu_test prueba_buzzer pruebaLCD prueba_audio; do wget -N $R/pruebas/$f.py; done
    ```
-   `wget -N` descarga el archivo solo si en GitHub hay una versión más nueva.
+   - El programa principal (v6) son **9 archivos** que deben quedar juntos en
+     `~/.picoclaw/workspace/crowdia/`, la carpeta donde el equipo lo corre y donde guarda los datos.
+   - Las pruebas y herramientas van en `~/crowdia/`.
+   - `wget -N` descarga cada archivo solo si en GitHub hay una versión más nueva.
 7. **Probar cada periférico por separado** con la tabla de
    [02_hardware_y_conexiones.md, sección 2.3](02_hardware_y_conexiones.md#23-cómo-probar-cada-periférico).
 
@@ -59,7 +68,8 @@ Paso a paso para que cualquier integrante del equipo pueda montar y correr CROWD
    ```
 4. Ejecutar:
    ```
-   python3 ~/crowdia/crowdia_integrado.py
+   cd ~/.picoclaw/workspace/crowdia
+   python3 crowdia_integrado.py
    ```
 5. No tocar la mesa durante la calibración (12 s). Luego aparecen la línea de estado del sismómetro y,
    cada 60 s, la tabla `[SCAN n]`.
@@ -67,23 +77,27 @@ Paso a paso para que cualquier integrante del equipo pueda montar y correr CROWD
 
    | Línea | Muestra | Ejemplo |
    |---|---|---|
-   | 1 | Estado del sismómetro | `Reposo 3 mg` · `Evento 4s 120mg` · `ALERTA SISMO VI` |
+   | 1 | Estado del sismómetro | `Reposo 3 mg` · `EVT 4s 120mg V` · `ALERTA SISMO VI` |
    | 2 | Conteo del último minuto | `Cel:2 Eq:3 S5` (celulares estimados, equipos en total, número de scan) · `Sin ESP32  S5` |
 6. Detener con `Ctrl + C`.
 
 **Antes de una prueba nueva**, mover los datos viejos para empezar con archivos limpios:
 ```
-mkdir -p ~/crowdia/datos/sesionN
-mv ~/crowdia/datos/*_v3.csv ~/crowdia/datos/sesionN/
+D=~/.picoclaw/workspace/crowdia
+mkdir -p $D/sesiones/sesionN
+mv $D/*_v3.csv $D/sesiones/sesionN/
 ```
+(Con la v5, los datos estaban en `~/crowdia/datos/`.)
 
 ## 5.4 Sacar los datos
 
 | Método | Comando |
 |---|---|
-| Ver el resumen y copiarlo desde el navegador | `cat ~/crowdia/datos/resumen_v3.csv` |
-| Ver solo desde una hora | `awk -F, '$1 >= "2026-11-22 17:00"' ~/crowdia/datos/dispositivos_v3.csv` |
-| Copiar la carpeta al PC (PC en la misma red, en PowerShell) | `scp -r gruposiete@IP_DE_LA_PI:~/crowdia/datos $HOME\Downloads\crowdia_datos` |
+| Ver el resumen y copiarlo desde el navegador | `cat ~/.picoclaw/workspace/crowdia/resumen_v3.csv` |
+| Ver el reporte automático (cada 5 min) | `cat ~/.picoclaw/workspace/crowdia/reporte_auto.md` |
+| Subir los datos al repositorio desde la Pi | Ver la [bitácora del 4/12](bitacora/2026-12-04.md#cómo-se-subió) |
+| Ver solo desde una hora | `awk -F, '$1 >= "2026-11-22 17:00"' ~/.picoclaw/workspace/crowdia/dispositivos_v3.csv` |
+| Copiar la carpeta al PC (PC en la misma red, en PowerShell) | `scp -r gruposiete@IP_DE_LA_PI:~/.picoclaw/workspace/crowdia $HOME\Downloads\crowdia_datos` |
 
 ## 5.5 Cómo hacer una prueba controlada
 

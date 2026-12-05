@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="890" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="915" font-family="DejaVu Sans, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="530.0" y="40" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">CROWDIA · Conexiones a la Raspberry Pi Zero 2 W</text>
-<text x="530.0" y="68" font-size="15" text-anchor="middle" fill="#374151">Conector de 40 pines · el pin 1 es el del pad cuadrado, en el extremo de la ranura microSD · 26-nov-2026</text>
+<text x="550.0" y="40" font-size="24" font-weight="bold" text-anchor="middle" fill="#111827">CROWDIA · Conexiones a la Raspberry Pi Zero 2 W</text>
+<text x="550.0" y="68" font-size="15" text-anchor="middle" fill="#374151">Conector de 40 pines · el pin 1 es el del pad cuadrado, en el extremo de la ranura microSD · actualizado 4-dic-2026</text>
 <rect x="468" y="98" width="124" height="614" rx="10" fill="#f3f4f6" stroke="#6b7280"/>
 <circle cx="490" cy="120" r="12" fill="#ca8a04" stroke="#111827" stroke-width="1.5"/>
 <text x="490" y="124" font-size="11" font-weight="bold" text-anchor="middle" fill="#111827">1</text>
@@ -20,7 +20,7 @@
 <circle cx="570" cy="150" r="12" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
 <text x="570" y="154" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
 <text x="604" y="155" font-size="13" fill="#6b7280">5 V</text>
-<text x="675" y="155" font-size="14" fill="#111827" font-weight="bold">Riel 5 V: LCD VDD y A, buzzer +</text>
+<text x="675" y="155" font-size="14" fill="#111827" font-weight="bold">Riel 5 V: LCD, buzzer +, PAM8403</text>
 <circle cx="490" cy="180" r="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
 <text x="490" y="184" font-size="11" font-weight="bold" text-anchor="middle" fill="#111827">5</text>
 <text x="456" y="185" font-size="13" text-anchor="end" fill="#6b7280">GPIO3</text>
@@ -84,7 +84,7 @@
 <circle cx="570" cy="390" r="12" fill="#111827" stroke="#111827" stroke-width="1.5"/>
 <text x="570" y="394" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">20</text>
 <text x="604" y="395" font-size="13" fill="#6b7280">GND</text>
-<text x="675" y="395" font-size="14" fill="#111827" >GND libre (reserva)</text>
+<text x="675" y="395" font-size="14" fill="#111827" font-weight="bold">GND del audio (PAM8403 y filtro)</text>
 <circle cx="490" cy="420" r="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
 <text x="490" y="424" font-size="11" font-weight="bold" text-anchor="middle" fill="#111827">21</text>
 <text x="456" y="425" font-size="13" text-anchor="end" fill="#6b7280">GPIO9</text>
@@ -132,9 +132,10 @@
 <text x="570" y="574" font-size="11" font-weight="bold" text-anchor="middle" fill="#6b7280">32</text>
 <text x="604" y="575" font-size="13" fill="#6b7280">GPIO12</text>
 <text x="675" y="575" font-size="14" fill="#9ca3af" >DAÑADO</text>
-<circle cx="490" cy="600" r="12" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
-<text x="490" y="604" font-size="11" font-weight="bold" text-anchor="middle" fill="#111827">33</text>
+<circle cx="490" cy="600" r="12" fill="#0d9488" stroke="#111827" stroke-width="1.5"/>
+<text x="490" y="604" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">33</text>
 <text x="456" y="605" font-size="13" text-anchor="end" fill="#6b7280">GPIO13</text>
+<text x="385" y="605" font-size="14" text-anchor="end" fill="#111827" font-weight="bold">Audio: GPIO13 → filtro RC → PAM8403</text>
 <circle cx="570" cy="600" r="12" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.5"/>
 <line x1="558" y1="588" x2="582" y2="612" stroke="#ef4444" stroke-width="1.5" opacity="0.7"/>
 <text x="570" y="604" font-size="11" font-weight="bold" text-anchor="middle" fill="#6b7280">34</text>
@@ -165,13 +166,15 @@
 <circle cx="60" cy="750" r="9" fill="#2563eb" stroke="#6b7280"/><text x="76" y="755" font-size="14" fill="#111827">MPU6050</text>
 <circle cx="163.5" cy="750" r="9" fill="#7c3aed" stroke="#6b7280"/><text x="179.5" y="755" font-size="14" fill="#111827">LCD 16×2</text>
 <circle cx="275.5" cy="750" r="9" fill="#ea580c" stroke="#6b7280"/><text x="291.5" y="755" font-size="14" fill="#111827">Buzzer</text>
-<circle cx="370.5" cy="750" r="9" fill="#dc2626" stroke="#6b7280"/><text x="386.5" y="755" font-size="14" fill="#111827">5 V</text>
-<circle cx="440.0" cy="750" r="9" fill="#ca8a04" stroke="#6b7280"/><text x="456.0" y="755" font-size="14" fill="#111827">3,3 V</text>
-<circle cx="526.5" cy="750" r="9" fill="#111827" stroke="#6b7280"/><text x="542.5" y="755" font-size="14" fill="#111827">GND</text>
-<circle cx="596.0" cy="750" r="9" fill="#d1d5db" stroke="#6b7280"/><text x="612.0" y="755" font-size="14" fill="#111827">Dañado / desoldado</text>
-<circle cx="793.0" cy="750" r="9" fill="#ffffff" stroke="#6b7280"/><text x="809.0" y="755" font-size="14" fill="#111827">Libre</text>
+<circle cx="370.5" cy="750" r="9" fill="#0d9488" stroke="#6b7280"/><text x="386.5" y="755" font-size="14" fill="#111827">Audio</text>
+<circle cx="457.0" cy="750" r="9" fill="#dc2626" stroke="#6b7280"/><text x="473.0" y="755" font-size="14" fill="#111827">5 V</text>
+<circle cx="526.5" cy="750" r="9" fill="#ca8a04" stroke="#6b7280"/><text x="542.5" y="755" font-size="14" fill="#111827">3,3 V</text>
+<circle cx="613.0" cy="750" r="9" fill="#111827" stroke="#6b7280"/><text x="629.0" y="755" font-size="14" fill="#111827">GND</text>
+<circle cx="682.5" cy="750" r="9" fill="#d1d5db" stroke="#6b7280"/><text x="698.5" y="755" font-size="14" fill="#111827">Dañado / desoldado</text>
+<circle cx="879.5" cy="750" r="9" fill="#ffffff" stroke="#6b7280"/><text x="895.5" y="755" font-size="14" fill="#111827">Libre</text>
 <text x="60" y="788" font-size="14" fill="#374151">Rieles de la protoboard: pin 4 → riel de 5 V y pin 39 → riel de GND (casi todos los demás 5 V y GND de la Pi están dañados).</text>
 <text x="60" y="812" font-size="14" fill="#374151">LCD: VSS, RW y K a GND · VDD y A a 5 V · V0 a la pata central de un potenciómetro de 10 kΩ (extremos a 5 V y GND).</text>
 <text x="60" y="836" font-size="14" fill="#374151">RW siempre a GND: la LCD solo recibe datos y nunca le aplica 5 V a un GPIO (la Pi solo aguanta 3,3 V).</text>
-<text x="60" y="860" font-size="14" fill="#374151">I2C por software (bus 3): dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=5,i2c_gpio_scl=6 en /boot/firmware/config.txt</text>
+<text x="60" y="860" font-size="14" fill="#374151">config.txt: dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=5,i2c_gpio_scl=6 · dtparam=audio=on · dtoverlay=audremap,pins_12_13</text>
+<text x="60" y="884" font-size="14" fill="#374151">Audio: el PAM8403 se alimenta del riel de 5 V; el parlante va solo a L+ y L− (nunca a GND). Detalle en docs/07_audio_pam8403.md</text>
 </svg>

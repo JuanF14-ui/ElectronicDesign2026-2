@@ -6,7 +6,8 @@
 #   python3 prueba_audio.py todo
 import argparse, math, os, struct, subprocess, sys, tempfile, wave
 
-AUDIO_DEV = "plughw:Headphones"   # ver `aplay -l`
+#AUDIO_DEV = "plughw:Headphones"   # ver `aplay -l`
+AUDIO_DEV = "plughw:1,0"
 SR = 48000
 
 
@@ -41,7 +42,7 @@ def voz(texto="Prueba de audio del sistema Crowdia"):
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as t:
         ruta = t.name
     try:
-        subprocess.run(["espeak-ng", "-v", "es", "-s", "140", "-a", "100", "-w", ruta, texto], check=True)
+        subprocess.run(["espeak-ng", "-v", "es", "-s", "140", "-a", "180", "-w", ruta, texto], check=True)
         reproducir(ruta)
     finally:
         os.remove(ruta)

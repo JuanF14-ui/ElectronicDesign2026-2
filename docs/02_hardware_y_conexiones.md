@@ -7,11 +7,12 @@
 | Placa principal | **Raspberry Pi Zero 2 W** (FCC ID 2ABCB-RPIZ2) | Procesa la IMU, cuenta dispositivos, corre los agentes y guarda los datos | BCM2710A1, 4 núcleos Cortex-A53 a 1 GHz, **512 MB** de RAM, Wi-Fi 2,4 GHz b/g/n, Bluetooth 4.2/BLE. Sistema: Raspberry Pi OS 13 (Trixie), 64 bits |
 | Sniffer Wi-Fi | **ESP32-WROOM-32U** en placa de desarrollo | Captura las tramas Wi-Fi en modo promiscuo | Antena externa por conector IPEX. Chip ESP32-D0WD-V3 (rev. 3.1); puente USB CP210x. MAC: `78:1C:3C:E3:E8:38` |
 | IMU | **MPU6050** (módulo GY-521) | Acelerómetro de 3 ejes para detectar sismos | I2C, dirección 0x68. Ruido medido: 2–5 mg |
-| Pantalla | LCD 16×2 **HD44780** | Mostrar el estado del sismómetro y el conteo de celulares | Conexión en paralelo de 4 bits, librería `luma.lcd`. Integrada en `crowdia_integrado.py` (v5) |
+| Pantalla | LCD 16×2 **HD44780** | Mostrar el estado del sismómetro y el conteo de celulares | Conexión en paralelo de 4 bits, librería `luma.lcd`. Integrada en el programa principal desde la v5 (`lcd.py` en la v6) |
+| Voz de alerta | Amplificador **PAM8403** + parlante 8 Ω · 3 W, con filtro RC en GPIO13 | Anunciar el sismo con voz | Circuito y prueba listos; falta conectarlo al programa. Ver [7. Audio](07_audio_pam8403.md) |
 | Alarma | Buzzer con transistor NPN y resistencia | Avisar sismos fuertes y celulares detectados | En GPIO26. Funcionando con `crowdia_integrado.py`. Valores de R y transistor sin registrar |
 | Alimentación de la Pi | Cargador de pared USB (se usó uno de 33 W) | 5 V en el puerto `PWR IN` | **Con el USB del PC la Pi no arrancaba bien**; con el cargador sí |
 
-## 2.2 Conexiones a la Raspberry Pi (actualizado el 26 de noviembre)
+## 2.2 Conexiones a la Raspberry Pi (actualizado el 4 de diciembre)
 
 ![Conexiones a la Raspberry Pi](img/conexiones_raspberry.png)
 
@@ -24,7 +25,7 @@
 | Desoldados | 3, 7, 9, 27 | GPIO2 (SDA del I2C normal), GPIO4, GND, GPIO0 |
 | Dañados | 2, 6, 14, 22, 30, 32, 34, 38 | 5 V, GND, GND, GPIO25, GND, GPIO12, GND, GPIO20 |
 
-Por eso solo quedan **un pin de 5 V (el 4)** y **tres de GND (20, 25 y 39)**. La solución es usar
+Por eso solo quedan **un pin de 5 V (el 4)** y **tres de GND (20, 25 y 39)**; el 20 lo usa el audio. La solución es usar
 **rieles en la protoboard**: un cable del pin 4 al riel de 5 V y otro del pin 39 al riel de GND, y
 conectar todo lo demás a esos rieles.
 
@@ -57,6 +58,15 @@ conectar todo lo demás a esos rieles.
 | | Buzzer (+) | Riel de 5 V | — | (4) |
 | | Buzzer (−) | Colector del transistor | — | — |
 
+| **Audio (PAM8403)** | Señal de audio (PWM) | GPIO13 → R1 1 kΩ → nodo N (con R2 100 Ω y C1 330 nF a GND) → C2 1 µF → **INL** | 13 | **33** |
+| | GND del PAM8403 y del filtro | GND | — | **20** (o riel de GND) |
+| | VCC del PAM8403 | Riel de 5 V, con 100 µF + 100 nF junto al módulo | — | (4) |
+| | Parlante | Solo entre **L+** y **L−** (nunca a GND) | — | — |
+
+El esquema del audio está en [`img/audio_conexiones.png`](img/audio_conexiones.png) y los cálculos
+del filtro en [7. Audio](07_audio_pam8403.md). GPIO12 (pin 32) forma pareja con GPIO13 en el audio
+de la Pi, pero está dañado y queda sin conectar: se usa un solo canal.
+
 **Por qué RW va a GND:** con RW en GND la LCD solo recibe datos. Si RW quedara en alto, la LCD podría
 "responder" con 5 V por sus pines de datos, y los GPIO de la Pi solo aguantan 3,3 V.
 
@@ -71,13 +81,22 @@ transistor y la corriente del buzzer sale del riel de 5 V.
  Riel GND ────────────────────────┘
 ```
 
-### Configuración del I2C por software
+### Configuración en `/boot/firmware/config.txt`
 Como el pin 3 (SDA del I2C normal) está desoldado, el sensor va en un **bus I2C por software (bus 3)**.
-En `/boot/firmware/config.txt` debe estar esta línea (y ninguna otra con `i2c-gpio`):
+El audio sale por el PWM de la Pi en GPIO13. Al final de `config.txt` deben quedar estas líneas (y
+ninguna otra con `i2c-gpio`):
 
 ```
 dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=5,i2c_gpio_scl=6
+dtparam=audio=on
+dtoverlay=audremap,pins_12_13
 ```
+
+| Línea | Para qué |
+|---|---|
+| `i2c-gpio,...sda=5,scl=6` | Crea el bus I2C 3 en los pines 29 y 31 (MPU6050) |
+| `dtparam=audio=on` | Activa la salida de audio de la Pi |
+| `audremap,pins_12_13` | Saca el audio por GPIO12/13 (el par 18/19 no sirve porque GPIO18 es la E de la LCD) |
 
 Después de cambiarla hay que reiniciar (`sudo reboot`).
 
@@ -90,6 +109,7 @@ Después de cambiarla hay que reiniciar (`sudo reboot`).
 | 26 nov | MPU6050 pasa a **GPIO5/6 (pines 29 y 31)** | La LCD ocupó GPIO23/24 |
 | 26 nov | Buzzer pasa de GPIO17 a **GPIO26 (pin 37)** | La LCD ocupó GPIO17 (RS) |
 | 26 nov | 5 V y GND por rieles desde los pines 4 y 39 | Pines 2, 6, 14, 30 y 34 dañados |
+| 1 dic | Audio en **GPIO13 (pin 33)** y GND en el pin 20 | Se agregó la voz de alerta (PAM8403) |
 
 ## 2.3 Cómo probar cada periférico
 
@@ -103,13 +123,14 @@ Hacer las pruebas en este orden. Si una falla, no seguir hasta resolverla.
 | 4 | El buzzer suena | `python3 ~/crowdia/pruebas/prueba_buzzer.py` | 3 pitidos cortos y uno largo | Revisar transistor, resistencia y el pin 37. Si el buzzer es pasivo, poner `BUZZER_ACTIVO = False` |
 | 5 | La LCD muestra texto | `python3 ~/crowdia/pruebas/pruebaLCD.py` | `hello, world!` y un contador | Solo cuadros o nada: girar el potenciómetro de V0. Caracteres raros: revisar el orden de D4–D7 |
 | 6 | Llegan datos del ESP32 | `python3 ~/crowdia/ver_macs.py` | Aparecen MAC con su RSSI | Revisar la IP (`hostname -I`) y el monitor serie del ESP32 |
-| 7 | Todo junto | `python3 ~/crowdia/crowdia_integrado.py` | En la LCD: línea 1 `Reposo N mg`, línea 2 `Cel:N Eq:N S1` al primer minuto | Ver la tabla de problemas de la [guía de uso](05_guia_de_uso.md#56-problemas-frecuentes) |
+| 7 | La bocina suena | `aplay -l` y luego `python3 ~/crowdia/pruebas/prueba_audio.py tono` | `aplay -l` muestra la salida de la Pi; se oye un tono limpio de 440 Hz | Ver la tabla de problemas de [7. Audio](07_audio_pam8403.md#9-solución-de-problemas) |
+| 8 | Todo junto | `cd ~/.picoclaw/workspace/crowdia && python3 crowdia_integrado.py` | En la LCD: línea 1 `Reposo N mg`, línea 2 `Cel:N Eq:N S1` al primer minuto | Ver la tabla de problemas de la [guía de uso](05_guia_de_uso.md#56-problemas-frecuentes) |
 
 Para salir de cualquier prueba: `Ctrl + C`.
 
 **Librerías necesarias** (una sola vez):
 ```
-sudo apt install -y i2c-tools python3-smbus python3-gpiozero
+sudo apt install -y i2c-tools python3-smbus python3-gpiozero espeak-ng alsa-utils
 pip3 install luma.lcd --break-system-packages
 ```
 

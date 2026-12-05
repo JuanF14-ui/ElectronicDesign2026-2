@@ -7,12 +7,14 @@ Mapa rápido:
 | [`esp32/snifferNodo/snifferNodo.ino`](../esp32/snifferNodo/snifferNodo.ino) | ESP32 | ✅ **En uso** con el programa integrado | Equipo, corregido el 22/11 |
 | [`esp32/sniffer/sniffer.ino`](../esp32/sniffer/sniffer.ino) | ESP32 | Versión anterior (3 campos) | Equipo |
 | [`esp32/snifferCable/snifferCable.ino`](../esp32/snifferCable/snifferCable.ino) | ESP32 | Alternativa por USB, aún no integrada | Equipo |
-| [`raspberry/crowdia_integrado.py`](../raspberry/crowdia_integrado.py) | Raspberry Pi | ✅ **Programa principal (v5, con LCD)** | 26/11 |
+| [`raspberry/crowdia/`](../raspberry/crowdia/) | Raspberry Pi | ✅ **Programa principal (v6, modular)**: se ejecuta `crowdia_integrado.py` | Equipo, 29/11; corregido el 4/12 |
+| [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | Raspberry Pi | Módulo de voz (PAM8403). **Aún no está conectado** al programa principal | Equipo, 1/12 |
 | [`raspberry/ver_macs.py`](../raspberry/ver_macs.py) | Raspberry Pi | Herramienta de diagnóstico | 22/11 |
 | [`raspberry/etiquetar.py`](../raspberry/etiquetar.py) | Raspberry Pi | Etiquetado de eventos para el Agente IA 1 | 22/11 |
 | [`raspberry/pruebas/mpu_test.py`](../raspberry/pruebas/mpu_test.py) | Raspberry Pi | Prueba de la IMU | 9/11 |
 | [`raspberry/pruebas/pruebaLCD.py`](../raspberry/pruebas/pruebaLCD.py) | Raspberry Pi | Prueba de la LCD | Equipo, corregido el 26/11 |
 | [`raspberry/pruebas/prueba_buzzer.py`](../raspberry/pruebas/prueba_buzzer.py) | Raspberry Pi | Prueba del buzzer | 26/11 |
+| [`raspberry/pruebas/prueba_audio.py`](../raspberry/pruebas/prueba_audio.py) | Raspberry Pi | Prueba de la bocina: tono, barrido y voz | Equipo, 1/12 |
 | [`raspberry/historial/`](../raspberry/historial/) | — | Versiones anteriores, para documentar la evolución | — |
 | [`simulaciones/`](../simulaciones/) | LTspice | Ver sección 3.5 | Equipo |
 
@@ -72,7 +74,53 @@ como versión anterior.
 
 ---
 
-## 3.2 Programa principal: `raspberry/crowdia_integrado.py` (versión 5)
+## 3.2 Programa principal: `raspberry/crowdia/` (versión 6, modular)
+
+### 3.2.0 Cómo está organizado
+
+Hasta la v5 todo estaba en un solo archivo de ~370 líneas. El 29/11 el equipo lo **partió en módulos**:
+cada periférico o tarea en su propio archivo. La lógica es la misma de la v5 (ver 3.2.1 a 3.2.5), pero
+es más fácil de leer, probar y cambiar sin romper lo demás.
+
+| Archivo | Qué contiene |
+|---|---|
+| `crowdia_integrado.py` | **El que se ejecuta.** Arranca los hilos (LCD, sismómetro, sniffer y analizador) y apaga todo con `Ctrl + C` |
+| `config.py` | **Todos los parámetros en un solo lugar:** pines, puertos, umbrales y carpetas. Para cambiar algo, se cambia aquí |
+| `sismometro.py` | Lectura de la MPU6050, calibración, STA/LTA, regla de alerta (clase `Detector`) y grabador de eventos (clase `Grabador`) |
+| `sniffer.py` | Recepción UDP del ESP32, clasificación y agrupación de MAC, reporte por ventana |
+| `lcd.py` | Hilo de la pantalla y el "buzón" `pantalla` con las dos líneas |
+| `buzzer.py` | Hilo del buzzer: alarma continua y pitidos |
+| `utils.py` | Funciones comunes: imprimir sin mezclar hilos (`decir`) y guardar filas en CSV (`guardar`) |
+| `analizador_integrado.py` | Cada 5 minutos escribe `reporte_auto.md` con el último sismo y los equipos cercanos del último scan |
+| `crowdia_voz.py` | Voz por la bocina (ver [7. Audio](07_audio_pam8403.md)). Todavía no lo llama ningún módulo |
+
+**Cómo se ejecuta** (los archivos deben estar juntos en la misma carpeta):
+```
+cd ~/.picoclaw/workspace/crowdia
+python3 crowdia_integrado.py                       # uso normal
+python3 crowdia_integrado.py --etiqueta golpe      # recolección de datos para el Agente IA 1
+```
+
+**Qué cambió frente a la v5, además de la división en módulos:**
+
+| Cambio | v5 | v6 | Comentario |
+|---|---|---|---|
+| Carpeta de datos | `~/crowdia/datos/` y `~/crowdia/eventos/` | `~/.picoclaw/workspace/crowdia/` y `.../eventos/` | `etiquetar.py` todavía busca en `~/crowdia/eventos/` |
+| Disparo del evento | STA/LTA ≥ 4 | STA/LTA ≥ 4 **y** vibración ≥ 15 mg (`UMBRAL_MIN`) | Nuevo: evita eventos por ruido (como el golpe de 15,6 mg de P14) |
+| Pico para el buzzer (`BUZZER_MG`) | 92 mg (intensidad VI) | 50 mg (intensidad V) | El buzzer suena con sismos más suaves |
+| Tono del buzzer (`FREQ_TONO`) | 2000 Hz | 440 Hz | Solo cambia si el buzzer es pasivo |
+| Línea 1 de la LCD en evento | `Evento 4s 120mg` | `EVT 4s 120mg V` | Agrega la intensidad |
+| Reporte automático | — | `reporte_auto.md` cada 5 min | Nuevo (`analizador_integrado.py`) |
+
+**Correcciones del 4/12** (commit aparte, para poder revisarlas):
+1. **Regla de alerta.** En la versión subida, la alerta se daba con **cualquier evento** de pico ≥ 50 mg:
+   se había perdido la regla de duración y fracción sobre umbral de las pruebas P13 y P14. En los datos
+   del 29/11 y el 4/12, 13 de los 16 golpes aislados quedaron como `ALERTA` (ver [P16](04_pruebas_y_resultados.md)).
+   Se restauró como en la v5: **alerta** = ≥ 2 s sobre umbral y ≥ 20 % del tiempo por encima; **buzzer**
+   = alerta y pico ≥ `BUZZER_MG`.
+2. **Analizador.** Leía una columna `rssi` que no existe en el CSV (se llama `rssi_max`), así que
+   siempre reportaba 0 personas. Ahora cuenta los equipos cercanos del último scan, sin la Raspberry
+   ni el ESP32.
 
 Corre en la Raspberry Pi y hace tres cosas **al mismo tiempo** (en hilos separados):
 
@@ -181,7 +229,7 @@ MAC                paquetes RSSI max  tipo      estado   grupo    nota
 - El RSSI no permite saber en qué habitación está un equipo (ver la prueba controlada en
   [04_pruebas_y_resultados.md](04_pruebas_y_resultados.md)).
 
-### 3.2.3 Datos que guarda (en `~/crowdia/datos/` de la Pi)
+### 3.2.3 Datos que guarda (en `~/.picoclaw/workspace/crowdia/` con la v6; en `~/crowdia/datos/` con la v5)
 
 | Archivo | Una fila por… | Columnas |
 |---|---|---|
@@ -237,6 +285,8 @@ La librería es `luma.lcd` (clase `hd44780`), con la interfaz `bitbang_6800` de
 
 ### 3.2.6 Parámetros que se pueden ajustar
 
+En la v6 todos están en `raspberry/crowdia/config.py`.
+
 | Parámetro | Valor | Qué controla |
 |---|---|---|
 | `DURACION_SCAN` | 60 | Segundos por ventana de conteo |
@@ -249,8 +299,9 @@ La librería es `luma.lcd` (clase `hd44780`), con la interfaz `bitbang_6800` de
 | `T_MIN` | 2,0 | Duración mínima sobre umbral para alertar |
 | `FRAC_MIN` | 0,2 | Fracción mínima sobre umbral para alertar |
 | `HP_S` | 0,5 | Constante del filtro pasa-altos de la gravedad |
-| `BUZZER_PIN` / `BUZZER_ACTIVO` | 17 / True | Pin y tipo de buzzer |
-| `BUZZER_MG` | 92 | Pico mínimo para la alarma sonora (intensidad VI) |
+| `UMBRAL_MIN` | 15 | Vibración mínima (mg) para que el STA/LTA dispare un evento (nuevo en la v6) |
+| `BUZZER_PIN` / `BUZZER_ACTIVO` / `FREQ_TONO` | 26 / True / 440 | Pin, tipo de buzzer y tono si es pasivo |
+| `BUZZER_MG` | 50 | Pico mínimo para la alarma sonora (intensidad V; en la v5 era 92) |
 
 ---
 
@@ -278,6 +329,12 @@ Muestra "hello, world!" y un contador en la LCD 16×2 usando la librería `luma.
 de 4 bits (RS = GPIO17, E = GPIO18, D4–D7 = GPIO27, 22, 23, 24). El 26/11 se corrigió la importación:
 `bitbang_6800` está en `luma.core.interface.parallel`, no en `.serial`.
 
+### `raspberry/pruebas/prueba_audio.py`
+Prueba la cadena de audio (GPIO13 → filtro RC → PAM8403 → parlante) sin correr el programa:
+`tono` (440 Hz), `barrido` (300 Hz a 10 kHz, para ver dónde corta el filtro), `voz "texto"` y `todo`.
+Usa la salida `plughw:1,0`; si `aplay -l` muestra otra, se cambia `AUDIO_DEV`. Detalles en
+[7. Audio](07_audio_pam8403.md).
+
 ### `raspberry/pruebas/prueba_buzzer.py`
 Hace sonar el buzzer (GPIO26) con 3 pitidos cortos y uno largo. Sirve para comprobar el transistor y
 el cableado sin correr el programa completo.
@@ -300,7 +357,8 @@ Todas las versiones están en [`raspberry/historial/`](../raspberry/historial/).
 | Integrado v2 | `historial/crowdia_integrado_v2.py` | **Filtro pasa-altos** por eje (soluciona la alerta pegada) + **buzzer** + columna "probable celular" | Contaba hasta 9 equipos con ~4 reales (MAC aleatorias) |
 | Integrado v3 | `historial/crowdia_integrado_v3.py` | **Persistencia y agrupación** de MAC aleatorias, CSV de resumen por ventana | Faltaba guardar la señal cruda para entrenar la IA |
 | Integrado v4 | `historial/crowdia_integrado_v4.py` | **Grabador de eventos** (señal cruda) y opción `--etiqueta` | Se agregó la LCD |
-| **Integrado v5** | `crowdia_integrado.py` | **Pantalla LCD** y pines nuevos (MPU6050 en GPIO5/6, buzzer en GPIO26) | Versión actual |
+| Integrado v5 | `historial/crowdia_integrado_v5.py` | **Pantalla LCD** y pines nuevos (MPU6050 en GPIO5/6, buzzer en GPIO26) | Un solo archivo muy largo: se dividió en módulos |
+| **Integrado v6** | `crowdia/` | **Módulos**, `config.py`, `UMBRAL_MIN`, reporte automático (equipo, 29/11). Regla de alerta y analizador corregidos el 4/12 | Versión actual |
 
 ---
 
@@ -318,6 +376,9 @@ parte de CROWDIA. Confirmar con el equipo si se dejan en el repositorio.*
 
 ## 3.6 Archivos que existen solo en la Raspberry Pi
 
-En `~/.picoclaw/workspace/` de la Pi hay archivos que el equipo creó con PicoClaw y que **no están en
-el repositorio**: `analizador.py`, `sniffer_v2.py`, `crowdia_sismo3.py`, `monitor_daemon.py.bak` e
-`integrado.py` (este último transcrito en `historial/`). Conviene revisarlos y subir los que sirvan.
+El 4/12 se subió todo lo de `~/.picoclaw/workspace/crowdia/` (ahora en `raspberry/crowdia/`), menos
+los eventos grabados el 29/11 y el 4/12: eran pruebas sin etiqueta y no sirven para entrenar.
+
+Siguen sin revisar otros archivos de `~/.picoclaw/workspace/` (fuera de la carpeta `crowdia`):
+`analizador.py`, `sniffer_v2.py`, `crowdia_sismo3.py`, `monitor_daemon.py.bak` e `integrado.py` (este
+último ya está transcrito en `historial/`).

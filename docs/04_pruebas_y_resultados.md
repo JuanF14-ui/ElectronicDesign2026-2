@@ -238,7 +238,7 @@ Smart TV. Cada fase dura 3 ventanas de 60 s; los cambios se hicieron al aparecer
 7. La intensidad de las sacudidas a mano sale muy alta (hasta IX+) porque una mesa sacudida no es el
    suelo: la escala de Wald se aplica a la aceleración del terreno.
 
-## P14. Recolección de datos, fase A del Agente IA 1 (22 nov, 23:39–23:55) — [`crowdia_integrado.py`](../raspberry/crowdia_integrado.py) v4
+## P14. Recolección de datos, fase A del Agente IA 1 (22 nov, 23:39–23:55) — [`crowdia_integrado_v4.py`](../raspberry/historial/crowdia_integrado_v4.py)
 
 Datos: [`datos/recoleccion_faseA_2026-11-22/`](../datos/recoleccion_faseA_2026-11-22/) (37 eventos + `indice.csv`).
 Qué contiene cada archivo: ver el [README de esos datos](../datos/recoleccion_faseA_2026-11-22/README.md).
@@ -287,7 +287,7 @@ entrenamiento):
 **Siguiente:** grabar `golpes_repetidos` (la clase crítica), luego `caminar`, `puerta`, `objeto_cae` y
 `sensor_movido`, y completar sacudidas hasta unas 30.
 
-## P15. Integración de la LCD y cambio de pines (26 nov) — [`crowdia_integrado.py`](../raspberry/crowdia_integrado.py) v5
+## P15. Integración de la LCD y cambio de pines (26 nov) — [`crowdia_integrado_v5.py`](../raspberry/historial/crowdia_integrado_v5.py)
 
 **Objetivo:** mostrar en una LCD 16×2 lo que va detectando el programa, sin depender de un PC.
 
@@ -313,9 +313,40 @@ la placa resultaron dañados (2, 6, 14, 22, 30, 32, 34 y 38), entre ellos casi t
 
 **Resultado:** ✅ el programa v5 funciona con la LCD, el sensor y el buzzer en los pines nuevos.
 
+## P16. Pruebas rápidas del programa modular (29 nov y 4 dic) — [`raspberry/crowdia/`](../raspberry/crowdia/) v6
+
+Datos: [`datos/2026-11-29_pruebas_modulares/`](../datos/2026-11-29_pruebas_modulares/).
+
+**Qué se hizo:** el equipo probó el programa ya dividido en módulos, sin protocolo ni etiquetas: golpes
+y sacudidas sobre la mesa y 9 ventanas de conteo de dispositivos. Los 23 eventos grabados **no se
+subieron** porque no tienen etiqueta y no sirven para entrenar el Agente IA 1.
+
+**Sismómetro (21 eventos):**
+
+| Tipo según la regla | Eventos | Con ALERTA en la versión probada | Con ALERTA tras la corrección del 4/12 |
+|---|---|---|---|
+| `golpe/impulso` | 16 | **13** (todos los de pico ≥ 50 mg) | 0 |
+| `sostenido` | 5 | 4 | 1 (el de 1418 mg y 84 % sobre umbral) |
+
+**Hallazgo:** en la versión modular la alerta dependía solo del pico (≥ `BUZZER_MG` = 50 mg). Se había
+perdido la regla de duración y fracción sobre umbral, que es justo la que separa un golpe de un sismo
+(P13: 7 de 7 golpes bien clasificados; P14: 20 de 20). Por eso casi todos los golpes dieron `ALERTA`.
+Se restauró la regla ([3.2.0](03_codigos.md)).
+
+Cuatro de los eventos `sostenido` duraron 2,4–3,5 s sobre umbral pero con solo 5–17 % del tiempo por
+encima de 39 mg. Con la regla restaurada no dan alerta. Como no tienen etiqueta, no se sabe si eran
+sacudidas cortas o golpes repetidos; ese es el tipo de caso que debe resolver el Agente IA 1.
+
+**Dispositivos (9 ventanas):** entre 11 y 28 MAC vistas por ventana, pero solo 1–2 equipos contados
+(1 celular estimado en todas). Las demás eran débiles (< −65 dBm) o del sistema.
+
+**Pendiente:** repetir la prueba con la regla corregida, anotando qué se hizo en cada evento.
+
 ## Pruebas pendientes
 
 - Repetir la prueba controlada con **dos o más celulares** propios en el cuarto.
 - Línea base larga (≥ 30 min) para caracterizar el fondo de la vecindad.
 - Medir el consumo de corriente de la Pi y del ESP32 (para dimensionar las baterías).
 - Fase A del Agente IA 1: grabar `golpes_repetidos`, `caminar`, `puerta`, `objeto_cae` y `sensor_movido`.
+- Repetir P16 con la regla de alerta corregida.
+- Llenar el registro de pruebas del audio ([7. Audio](07_audio_pam8403.md), sección 6).

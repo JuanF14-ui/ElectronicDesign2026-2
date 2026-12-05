@@ -1,6 +1,16 @@
-# Módulo de audio (PAM8403) — CROWDIA
+# 7. Módulo de audio (PAM8403)
 
 Guía paso a paso para añadir voz de alerta al nodo sniffer (Raspberry Pi Zero 2 W).
+Trabajo del equipo (subido el 1/12; ordenado en esta carpeta el 4/12).
+
+**Estado (4/12):**
+
+| Parte | Estado |
+|---|---|
+| Circuito (GPIO13 → filtro RC → PAM8403 → parlante) | Armado |
+| Prueba sola: [`raspberry/pruebas/prueba_audio.py`](../raspberry/pruebas/prueba_audio.py) | En la Pi quedó configurada con `AUDIO_DEV = "plughw:1,0"` y amplitud 180 |
+| Módulo [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | Listo, pero **todavía no está conectado** al programa principal (v6) |
+| Registro de pruebas (sección 6) | Sin llenar |
 
 ## 1. Qué hace y cómo funciona
 
@@ -45,7 +55,7 @@ Notas:
 - GPIO13 es el canal derecho de ALSA, pero llega a la entrada INL del PAM8403. Eléctricamente da igual, y con audio mono ALSA duplica la señal.
 - El pin 34 (GND) está dañado: usar el pin 20, el pin 25 o el riel de GND (pin 39).
 
-![Montaje del módulo PAM8403](Conexiones.png)
+![Montaje del módulo PAM8403](img/audio_conexiones.png)
 
 ## 4. Cálculos de diseño
 
@@ -89,16 +99,16 @@ La voz ocupa hasta ~3,4 kHz, por debajo de la frecuencia de corte, y la portador
    ```bash
    aplay -l
    ```
-   Debe aparecer una tarjeta **"bcm2835 Headphones"**. Si el nombre es distinto, ajustar `AUDIO_DEV` en `crowdia_voz.py` y en `pruebas/prueba_audio.py`.
+   Debe aparecer una tarjeta **"bcm2835 Headphones"**. Si el nombre es distinto, ajustar `AUDIO_DEV` en `raspberry/crowdia/crowdia_voz.py` y en `raspberry/pruebas/prueba_audio.py`. En la Pi del grupo quedó como `plughw:1,0` (tarjeta 1, dispositivo 0).
 
 > Los pares de pines válidos para el audio PWM son GPIO12+13 o GPIO18+19. GPIO18 ya lo usa la LCD (E), por eso se usa el par 12+13.
 
 ## 6. Pruebas de hardware (en este orden)
 
 1. **Sin señal:** con el PAM8403 alimentado y sin reproducir nada, no debe haber zumbido fuerte ni calentamiento.
-2. **Tono:** `python3 pruebas/prueba_audio.py tono` → seno de 440 Hz limpio.
-3. **Barrido:** `python3 pruebas/prueba_audio.py barrido` → 300 Hz a 3 kHz suenan con volumen parecido; 6 kHz y 10 kHz suenan más bajos (el filtro corta en ≈ 5,3 kHz).
-4. **Voz:** `python3 pruebas/prueba_audio.py voz "Alerta de sismo"` → voz inteligible.
+2. **Tono:** `python3 ~/crowdia/pruebas/prueba_audio.py tono` → seno de 440 Hz limpio.
+3. **Barrido:** `python3 ~/crowdia/pruebas/prueba_audio.py barrido` → 300 Hz a 3 kHz suenan con volumen parecido; 6 kHz y 10 kHz suenan más bajos (el filtro corta en ≈ 5,3 kHz).
+4. **Voz:** `python3 ~/crowdia/pruebas/prueba_audio.py voz "Alerta de sismo"` → voz inteligible.
 5. **Volumen:** ajustar con `alsamixer` o `amixer set Headphones 80%` si es necesario.
 
 ### Registro de pruebas
@@ -111,6 +121,11 @@ La voz ocupa hasta ~3,4 kHz, por debajo de la frecuencia de corte, y la portador
 | | Voz | Inteligible | | |
 
 ## 7. Integración con el programa principal
+
+> **Ojo:** los pasos de abajo se escribieron para la **v5** (un solo archivo, ahora en
+> `raspberry/historial/crowdia_integrado_v5.py`). En la **v6 modular** los mismos cambios van en
+> `raspberry/crowdia/sismometro.py` (dentro de `sismo()` y `cerrar_evento()`) y en
+> `raspberry/crowdia/sniffer.py` (aviso de dispositivo nuevo). Está pendiente hacerlo.
 
 El audio está en un módulo aparte, `crowdia_voz.py`, que se guarda **en la misma carpeta** que `crowdia_integrado.py`. Solo hay que hacer 5 cambios pequeños en el programa base:
 

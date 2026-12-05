@@ -54,7 +54,7 @@ flowchart LR
 
 - El **ESP32** captura las tramas Wi-Fi en modo promiscuo y le envía a la Pi, por cada trama, el
   nodo, la MAC del transmisor, el tipo de trama y el RSSI.
-- La **Raspberry Pi** corre `raspberry/crowdia_integrado.py`, que al mismo tiempo:
+- La **Raspberry Pi** corre el programa de `raspberry/crowdia/` (se ejecuta `crowdia_integrado.py`), que al mismo tiempo:
   - vigila la IMU y decide si hay un sismo (con alerta y buzzer);
   - cuenta los dispositivos cada 60 s, agrupando las MAC aleatorias para no contar varias veces el
     mismo celular;

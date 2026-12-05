@@ -1,0 +1,22 @@
+fecha,tipo,duracion_s,sobre_umbral_s,fraccion,pico_mg,intensidad,alerta
+2026-11-29 09:37:53,sostenido,3.9,2.66,0.17,108.1,VI,True
+2026-11-29 09:45:38,golpe/impulso,0.82,0.0,0.0,35.1,IV,False
+2026-11-29 09:45:40,golpe/impulso,1.2,0.08,0.08,74.8,V,True
+2026-11-29 09:45:49,golpe/impulso,1.14,0.12,0.12,81.8,V,True
+2026-11-29 09:45:56,golpe/impulso,4.93,1.98,0.05,47.8,V,False
+2026-11-29 09:52:44,golpe/impulso,1.64,0.1,0.05,56.3,V,True
+2026-11-29 09:52:50,golpe/impulso,1.04,0.1,0.11,64.4,V,True
+2026-11-29 09:55:54,golpe/impulso,1.72,0.1,0.08,130.3,VI,True
+2026-11-29 09:55:56,golpe/impulso,1.22,0.08,0.08,97.8,VI,True
+2026-11-29 09:56:45,golpe/impulso,1.54,0.14,0.06,347.1,VIII,True
+2026-11-29 10:02:01,golpe/impulso,2.32,1.1,0.1,254.6,VII,True
+2026-11-29 10:02:09,golpe/impulso,1.4,0.14,0.07,337.2,VII,True
+2026-11-29 10:04:40,sostenido,3.58,2.46,0.05,54.9,V,True
+2026-11-29 10:04:43,golpe/impulso,1.74,0.65,0.16,71.8,V,True
+2026-11-29 10:04:47,golpe/impulso,0.84,0.0,0.0,33.1,IV,False
+2026-11-29 10:04:49,golpe/impulso,1.02,0.04,0.04,54.0,V,True
+2026-11-29 10:04:56,sostenido,4.42,3.52,0.17,70.5,V,True
+2026-11-29 10:05:19,sostenido,4.64,2.36,0.05,49.0,V,False
+2026-11-29 10:05:26,golpe/impulso,0.82,0.02,0.05,60.0,V,True
+2026-12-04 22:53:52,golpe/impulso,3.84,1.64,0.06,71.8,V,True
+2026-12-04 22:56:46,sostenido,3.7,3.16,0.84,1417.7,IX+,True
