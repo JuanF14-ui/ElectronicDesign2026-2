@@ -1,7 +1,7 @@
 # CROWDIA - Modulo de voz (Raspberry Pi Zero 2 W -> PWM GPIO13 -> filtro RC -> PAM8403)
 # Genera las frases con espeak-ng (una sola vez, se guardan como .wav) y las
 # reproduce con aplay en un hilo aparte, para no frenar el sismometro (50 Hz).
-# Conexiones y configuracion: docs/03_audio_pam8403.md
+# Conexiones y configuracion: docs/07_audio_pam8403.md
 import os, subprocess, threading, queue, shutil
 
 AUDIO_DEV = "plughw:1,0"                  # salida PWM (ver `aplay -l`)

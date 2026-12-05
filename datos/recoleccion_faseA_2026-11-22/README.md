@@ -1,6 +1,6 @@
 # Recolección fase A del Agente IA 1 (22 nov 2026, 23:39–23:55)
 
-Eventos de la IMU grabados por `raspberry/crowdia_integrado.py` (v4) para entrenar el modelo que
+Eventos de la IMU grabados por `raspberry/historial/crowdia_integrado_v4.py` para entrenar el modelo que
 distingue un sismo de la actividad humana. La prueba está explicada en
 [P14](../../docs/04_pruebas_y_resultados.md).
 

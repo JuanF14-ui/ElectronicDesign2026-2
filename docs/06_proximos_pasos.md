@@ -110,6 +110,9 @@ ID de Telegram autorizado, dejar `restrict_to_workspace` activado, no exponer la
 | Pendiente | Prioridad |
 |---|---|
 | Agente IA 1, fase A: corregir los 2 eventos dudosos de las 23:39 y grabar **golpes repetidos** y las demás clases (ver P14) | Alta |
+| Repetir las pruebas del sismómetro con la regla de alerta corregida (P16) | Alta |
+| Conectar la voz (`crowdia_voz.py`) al programa modular y llenar el registro de pruebas del audio | Media |
+| Hacer que `etiquetar.py` use la carpeta de eventos de la v6 (`~/.picoclaw/workspace/crowdia/eventos`) | Media |
 | Agente IA 2: huella de Information Elements en el ESP32 | Media |
 | Cambiar el enlace UDP/hotspot por **ESP-NOW** (sin router) y construir el gateway (ESP32 + microSD) | Media |
 | Envío por broadcast o IP fija, para no reprogramar el ESP32 cada vez que cambia la IP | Media |
