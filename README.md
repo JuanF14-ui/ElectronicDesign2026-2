@@ -22,6 +22,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 | Pantalla LCD 16×2 (estado del sismo y conteo de celulares) | ✅ Funcionando |
 | Programa dividido en módulos, con `config.py` y reporte automático | ✅ Funcionando (regla de alerta corregida el 4/12; falta volver a probarla) |
 | Voz de alerta (PAM8403 + parlante) | 🔨 Circuito y prueba listos; falta conectarla al programa |
+| PCB del sniffer y del gateway (EasyEDA) | 🔨 En diseño; hay correcciones antes de fabricar |
 | Registro de datos en CSV (MAC hasheadas) | ✅ Funcionando |
 | Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos: 15 sacudidas y 20 golpes grabados |
 | Agente IA 2 (huella de Information Elements) | ⏳ Pendiente |
@@ -41,6 +42,7 @@ Para entender el proyecto, leer en este orden:
 | [5. Guía de uso](docs/05_guia_de_uso.md) | Paso a paso para montar, correr y sacar los datos; problemas frecuentes |
 | [6. Agentes de IA y próximos pasos](docs/06_proximos_pasos.md) | Plan del Agente IA 1, papel de PicoClaw y pendientes |
 | [7. Audio (PAM8403)](docs/07_audio_pam8403.md) | Voz de alerta: circuito, cálculos, configuración y pruebas |
+| [8. PCB](docs/08_pcb.md) | PCB del sniffer y del gateway: bloques, jumpers a la Pi y revisión antes de fabricar |
 | [Bitácora](docs/bitacora/) | Registro por fecha |
 
 ## Estructura del repositorio
@@ -62,6 +64,9 @@ datos/
   2026-11-29_pruebas_modulares/  Pruebas rápidas del programa en módulos
   ejemplos/              Ejemplo de salida de un sniffer
 docs/                    Documentación (ver tabla de arriba) e imágenes
+hardware/
+  pcb_sniffer/           Esquemático y PCB del nodo sniffer (PDF de EasyEDA)
+  pcb_gateway/           Esquemático y PCB del gateway (PDF de EasyEDA)
 simulaciones/            Simulaciones LTspice
 ```
 
