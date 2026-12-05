@@ -3,13 +3,13 @@
 Guía paso a paso para añadir voz de alerta al nodo sniffer (Raspberry Pi Zero 2 W).
 Trabajo del equipo (subido el 1/12; ordenado en esta carpeta el 4/12).
 
-**Estado (4/12):**
+**Estado (5/12):**
 
 | Parte | Estado |
 |---|---|
 | Circuito (GPIO13 → filtro RC → PAM8403 → parlante) | Armado |
 | Prueba sola: [`raspberry/pruebas/prueba_audio.py`](../raspberry/pruebas/prueba_audio.py) | En la Pi quedó configurada con `AUDIO_DEV = "plughw:1,0"` y amplitud 180 |
-| Módulo [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | Listo, pero **todavía no está conectado** al programa principal (v6) |
+| Módulo [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | ✅ Integrado en [`crowdia_integrado_v2.py`](../raspberry/crowdia/crowdia_integrado_v2.py); probado en la Pi el 5/12 |
 | Registro de pruebas (sección 6) | Sin llenar |
 
 ## 1. Qué hace y cómo funciona
@@ -122,10 +122,11 @@ La voz ocupa hasta ~3,4 kHz, por debajo de la frecuencia de corte, y la portador
 
 ## 7. Integración con el programa principal
 
-> **Ojo:** los pasos de abajo se escribieron para la **v5** (un solo archivo, ahora en
-> `raspberry/historial/crowdia_integrado_v5.py`). En la **v6 modular** los mismos cambios van en
-> `raspberry/crowdia/sismometro.py` (dentro de `sismo()` y `cerrar_evento()`) y en
-> `raspberry/crowdia/sniffer.py` (aviso de dispositivo nuevo). Está pendiente hacerlo.
+> **Ya está hecho (5/12):** la voz quedó integrada en
+> [`raspberry/crowdia/crowdia_integrado_v2.py`](../raspberry/crowdia/crowdia_integrado_v2.py), que se
+> ejecuta con `python3 crowdia_integrado_v2.py` en la carpeta de los módulos. Ver la sección 3.2.7 de
+> [3. Los códigos](03_codigos.md). Los pasos de abajo son la guía original, escrita para la **v5** de un
+> solo archivo (`raspberry/historial/crowdia_integrado_v5.py`); se dejan como referencia.
 
 El audio está en un módulo aparte, `crowdia_voz.py`, que se guarda **en la misma carpeta** que `crowdia_integrado.py`. Solo hay que hacer 5 cambios pequeños en el programa base:
 

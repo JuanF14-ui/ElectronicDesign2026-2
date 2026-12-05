@@ -342,6 +342,23 @@ sacudidas cortas o golpes repetidos; ese es el tipo de caso que debe resolver el
 
 **Pendiente:** repetir la prueba con la regla corregida, anotando qué se hizo en cada evento.
 
+## P17. Programa con voz (5 dic) — [`crowdia_integrado_v2.py`](../raspberry/crowdia/crowdia_integrado_v2.py)
+
+**Objetivo:** comprobar el programa que junta el sismómetro, el conteo de dispositivos, la LCD, el
+buzzer y la voz por el parlante, con la regla de alerta de P13/P14.
+
+**Prueba previa sin hardware:** se simuló el sensor (ruido de ~5 mg, una sacudida de 200 mg a 3 Hz
+durante 8 s y un golpe de 600 mg) y se enviaron paquetes UDP de prueba:
+
+| Caso | Resultado |
+|---|---|
+| Sacudida de 8 s | `sostenido`, 7,9 s sobre umbral (74 %), **ALERTA**; voz "alerta de sismo" y luego "fin de la alerta" ✅ |
+| Golpe de 574 mg | `golpe/impulso`, **sin alerta**, sin voz ✅ |
+| Celular nuevo | Pitido y voz "nuevo dispositivo detectado" ✅ |
+
+**Prueba en la Pi (5/12):** el equipo la corrió con el hardware real y **todo funcionó correctamente**
+(LCD, buzzer, voz, detección y conteo).
+
 ## Pruebas pendientes
 
 - Repetir la prueba controlada con **dos o más celulares** propios en el cuarto.

@@ -8,7 +8,8 @@ Mapa rápido:
 | [`esp32/sniffer/sniffer.ino`](../esp32/sniffer/sniffer.ino) | ESP32 | Versión anterior (3 campos) | Equipo |
 | [`esp32/snifferCable/snifferCable.ino`](../esp32/snifferCable/snifferCable.ino) | ESP32 | Alternativa por USB, aún no integrada | Equipo |
 | [`raspberry/crowdia/`](../raspberry/crowdia/) | Raspberry Pi | ✅ **Programa principal (v6, modular)**: se ejecuta `crowdia_integrado.py` | Equipo, 29/11; corregido el 4/12 |
-| [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | Raspberry Pi | Módulo de voz (PAM8403). **Aún no está conectado** al programa principal | Equipo, 1/12 |
+| [`raspberry/crowdia/crowdia_integrado_v2.py`](../raspberry/crowdia/crowdia_integrado_v2.py) | Raspberry Pi | ✅ **Programa con voz**: lo mismo que `crowdia_integrado.py` más el parlante. Probado en la Pi el 5/12 | 5/12 |
+| [`raspberry/crowdia/crowdia_voz.py`](../raspberry/crowdia/crowdia_voz.py) | Raspberry Pi | Módulo de voz (PAM8403), usado por `crowdia_integrado_v2.py` | Equipo, 1/12 |
 | [`raspberry/ver_macs.py`](../raspberry/ver_macs.py) | Raspberry Pi | Herramienta de diagnóstico | 22/11 |
 | [`raspberry/etiquetar.py`](../raspberry/etiquetar.py) | Raspberry Pi | Etiquetado de eventos para el Agente IA 1 | 22/11 |
 | [`raspberry/pruebas/mpu_test.py`](../raspberry/pruebas/mpu_test.py) | Raspberry Pi | Prueba de la IMU | 9/11 |
@@ -92,13 +93,15 @@ es más fácil de leer, probar y cambiar sin romper lo demás.
 | `buzzer.py` | Hilo del buzzer: alarma continua y pitidos |
 | `utils.py` | Funciones comunes: imprimir sin mezclar hilos (`decir`) y guardar filas en CSV (`guardar`) |
 | `analizador_integrado.py` | Cada 5 minutos escribe `reporte_auto.md` con el último sismo y los equipos cercanos del último scan |
-| `crowdia_voz.py` | Voz por la bocina (ver [7. Audio](07_audio_pam8403.md)). Todavía no lo llama ningún módulo |
+| `crowdia_voz.py` | Voz por la bocina (ver [7. Audio](07_audio_pam8403.md)) |
+| `crowdia_integrado_v2.py` | **Versión con voz** de `crowdia_integrado.py` (ver 3.2.7) |
 
 **Cómo se ejecuta** (los archivos deben estar juntos en la misma carpeta):
 ```
 cd ~/.picoclaw/workspace/crowdia
 python3 crowdia_integrado.py                       # uso normal
 python3 crowdia_integrado.py --etiqueta golpe      # recolección de datos para el Agente IA 1
+python3 crowdia_integrado_v2.py                    # igual, pero con voz por el parlante
 ```
 
 **Qué cambió frente a la v5, además de la división en módulos:**
@@ -305,6 +308,30 @@ En la v6 todos están en `raspberry/crowdia/config.py`.
 
 ---
 
+### 3.2.7 Versión con voz: `crowdia_integrado_v2.py`
+
+Hace lo mismo que `crowdia_integrado.py` (sismómetro, dispositivos, LCD, buzzer, CSV, eventos y
+reporte) y además **habla por el parlante**. Se dejó como un programa aparte para no tocar el que ya
+funcionaba: usa los mismos módulos sin modificar ninguno.
+
+| Momento | Voz | Condición |
+|---|---|---|
+| Termina la calibración | "Sistema Crowdia listo" | Siempre |
+| Durante la alarma | "Alerta de sismo. Protéjase." | Alarma activa; se repite cada `VOZ_REPETIR_S` = 8 s |
+| Termina el evento | "Fin de la alerta" | Solo si sonó la voz de alerta en ese evento |
+| Aparece un celular nuevo | "Nuevo dispositivo detectado" | Si `VOZ_NUEVO_DISPOSITIVO = True` y no hay alarma sonando |
+
+**Regla de alerta dentro del archivo.** La clase `DetectorV2` hereda el `Detector` de `sismometro.py` y
+define la regla de P13/P14:
+- **alerta (sismo):** ≥ `T_MIN` s sobre el umbral y ≥ `FRAC_MIN` del tiempo por encima de `ALERTA_MG`;
+- **alarma (buzzer y voz):** alerta y pico ≥ `BUZZER_MG`.
+
+Así funciona bien aunque en la Pi siga el `sismometro.py` anterior a la corrección del 4/12.
+
+**Por qué la voz no frena el sensor:** `crowdia_voz.py` genera las frases una sola vez como `.wav` y las
+reproduce en un hilo aparte, con una cola de máximo 4 frases. Si se llena, las nuevas se descartan
+para que la alarma no se atrase.
+
 ## 3.3 Herramientas y pruebas en la Raspberry Pi
 
 ### `raspberry/ver_macs.py`
@@ -358,7 +385,8 @@ Todas las versiones están en [`raspberry/historial/`](../raspberry/historial/).
 | Integrado v3 | `historial/crowdia_integrado_v3.py` | **Persistencia y agrupación** de MAC aleatorias, CSV de resumen por ventana | Faltaba guardar la señal cruda para entrenar la IA |
 | Integrado v4 | `historial/crowdia_integrado_v4.py` | **Grabador de eventos** (señal cruda) y opción `--etiqueta` | Se agregó la LCD |
 | Integrado v5 | `historial/crowdia_integrado_v5.py` | **Pantalla LCD** y pines nuevos (MPU6050 en GPIO5/6, buzzer en GPIO26) | Un solo archivo muy largo: se dividió en módulos |
-| **Integrado v6** | `crowdia/` | **Módulos**, `config.py`, `UMBRAL_MIN`, reporte automático (equipo, 29/11). Regla de alerta y analizador corregidos el 4/12 | Versión actual |
+| **Integrado v6** | `crowdia/crowdia_integrado.py` | **Módulos**, `config.py`, `UMBRAL_MIN`, reporte automático (equipo, 29/11). Regla de alerta y analizador corregidos el 4/12 | Versión actual |
+| **Integrado v6 con voz** | `crowdia/crowdia_integrado_v2.py` | Lo mismo más la **voz** por el parlante (5/12) | Versión actual con audio |
 
 ---
 

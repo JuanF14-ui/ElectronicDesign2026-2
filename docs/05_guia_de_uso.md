@@ -33,12 +33,12 @@ Paso a paso para que cualquier integrante del equipo pueda montar y correr CROWD
    ```
    R=https://raw.githubusercontent.com/JuanF14-ui/ElectronicDesign2026-2/main/raspberry
    mkdir -p ~/.picoclaw/workspace/crowdia && cd ~/.picoclaw/workspace/crowdia
-   for f in crowdia_integrado config utils sismometro sniffer lcd buzzer analizador_integrado crowdia_voz; do wget -N $R/crowdia/$f.py; done
+   for f in crowdia_integrado crowdia_integrado_v2 config utils sismometro sniffer lcd buzzer analizador_integrado crowdia_voz; do wget -N $R/crowdia/$f.py; done
    mkdir -p ~/crowdia/pruebas && cd ~/crowdia
    wget -N $R/ver_macs.py $R/etiquetar.py
    cd pruebas && for f in mpu_test prueba_buzzer pruebaLCD prueba_audio; do wget -N $R/pruebas/$f.py; done
    ```
-   - El programa principal (v6) son **9 archivos** que deben quedar juntos en
+   - El programa principal (v6) son **10 archivos** que deben quedar juntos en
      `~/.picoclaw/workspace/crowdia/`, la carpeta donde el equipo lo corre y donde guarda los datos.
    - Las pruebas y herramientas van en `~/crowdia/`.
    - `wget -N` descarga cada archivo solo si en GitHub hay una versión más nueva.
@@ -69,7 +69,8 @@ Paso a paso para que cualquier integrante del equipo pueda montar y correr CROWD
 4. Ejecutar:
    ```
    cd ~/.picoclaw/workspace/crowdia
-   python3 crowdia_integrado.py
+   python3 crowdia_integrado_v2.py     # con voz por el parlante
+   python3 crowdia_integrado.py        # sin voz
    ```
 5. No tocar la mesa durante la calibración (12 s). Luego aparecen la línea de estado del sismómetro y,
    cada 60 s, la tabla `[SCAN n]`.
