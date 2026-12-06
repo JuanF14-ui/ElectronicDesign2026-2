@@ -60,7 +60,8 @@ raspberry/
   historial/             Versiones anteriores, para ver cómo evolucionó el código
 datos/
   2026-11-22/            Datos de las pruebas del 22/11
-  recoleccion_faseA_2026-11-22/  Eventos grabados y etiquetados para entrenar el Agente IA 1
+  recoleccion_faseA_2026-11-22/  Primera recolección del Agente IA 1 (reemplazada por la del 6/12)
+  recoleccion_faseA2_2026-12-06/ Recolección del Agente IA 1 desde cero: golpes_repetidos y sacudida
   2026-11-29_pruebas_modulares/  Pruebas rápidas del programa en módulos
   ejemplos/              Ejemplo de salida de un sniffer
 docs/                    Documentación (ver tabla de arriba) e imágenes

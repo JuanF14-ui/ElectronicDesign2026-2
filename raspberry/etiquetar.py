@@ -1,5 +1,5 @@
 # CROWDIA - Etiquetado de eventos (Agente IA 1, fase B)
-# Recorre los eventos grabados por crowdia_integrado.py y permite ponerles o corregirles la etiqueta.
+# Recorre los eventos grabados por crowdia_integrado.py / crowdia_integrado_v2.py y permite ponerles o corregirles la etiqueta.
 #
 # Uso:
 #   python3 etiquetar.py            -> etiqueta los eventos que no tienen etiqueta
@@ -8,7 +8,7 @@
 import csv, os, argparse
 from collections import Counter
 
-CARPETA_EVT = os.path.expanduser("~/crowdia/eventos")
+CARPETA_EVT = os.path.expanduser("~/.picoclaw/workspace/crowdia/eventos")
 INDICE = os.path.join(CARPETA_EVT, "indice.csv")
 ETIQUETAS = ["sacudida", "golpe", "golpes_repetidos", "caminar", "puerta",
              "objeto_cae", "sensor_movido", "otro"]
