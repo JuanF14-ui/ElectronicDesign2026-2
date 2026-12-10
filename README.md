@@ -11,7 +11,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 
 ![Diagrama de bloques](docs/img/CROWDIA_diagrama_de_bloques.png)
 
-## Estado actual (5 de diciembre de 2026)
+## Estado actual (10 de diciembre de 2026)
 
 | Parte | Estado |
 |---|---|
@@ -22,9 +22,10 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 | Pantalla LCD 16×2 (estado del sismo y conteo de celulares) | ✅ Funcionando |
 | Programa dividido en módulos, con `config.py` y reporte automático | ✅ Funcionando (regla de alerta corregida el 4/12; falta volver a probarla) |
 | Voz de alerta (PAM8403 + parlante) | ✅ Funcionando con `crowdia_integrado_v2.py` |
-| PCB del sniffer y del gateway (EasyEDA) | 🔨 En diseño; hay correcciones antes de fabricar |
+| PCB del sniffer y del gateway (EasyEDA) | 🔨 Gerber del 5/12; faltan correcciones antes de fabricar |
+| Carcasas del sniffer y del gateway (CAD) | 🔨 Bocetos y medidas de las PCB listos; diseño pendiente |
 | Registro de datos en CSV (MAC hasheadas) | ✅ Funcionando |
-| Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos: 15 sacudidas y 20 golpes grabados |
+| Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos (fase A2, 6/12): 30 golpes repetidos y 31 sacudidas grabados |
 | Agente IA 2 (huella de Information Elements) | ⏳ Pendiente |
 | Enlace ESP-NOW y nodo gateway | ⏳ Pendiente |
 | Baterías y etapa de potencia | ⏳ Pendiente |
@@ -42,7 +43,8 @@ Para entender el proyecto, leer en este orden:
 | [5. Guía de uso](docs/05_guia_de_uso.md) | Paso a paso para montar, correr y sacar los datos; problemas frecuentes |
 | [6. Agentes de IA y próximos pasos](docs/06_proximos_pasos.md) | Plan del Agente IA 1, papel de PicoClaw y pendientes |
 | [7. Audio (PAM8403)](docs/07_audio_pam8403.md) | Voz de alerta: circuito, cálculos, configuración y pruebas |
-| [8. PCB](docs/08_pcb.md) | PCB del sniffer y del gateway: bloques, jumpers a la Pi y revisión antes de fabricar |
+| [8. PCB](docs/08_pcb.md) | PCB del sniffer y del gateway: **cómo se diseñaron y por qué**, jumpers a la Pi, puentes y revisión antes de fabricar |
+| [9. Carcasas](docs/09_carcasas.md) | Datos de partida para el CAD: bocetos, qué va dentro, planos de cotas de las PCB y lo que exigen a la carcasa |
 | [Bitácora](docs/bitacora/) | Registro por fecha |
 
 ## Estructura del repositorio
@@ -65,9 +67,11 @@ datos/
   2026-11-29_pruebas_modulares/  Pruebas rápidas del programa en módulos
   ejemplos/              Ejemplo de salida de un sniffer
 docs/                    Documentación (ver tabla de arriba) e imágenes
+  img/pcb/               Vistas y planos de cotas de las PCB, generados de los Gerber
+  img/carcasas/          Bocetos de las carcasas (a mano y con IA)
 hardware/
-  pcb_sniffer/           Esquemático y PCB del nodo sniffer (PDF de EasyEDA)
-  pcb_gateway/           Esquemático y PCB del gateway (PDF de EasyEDA)
+  pcb_sniffer/           Gerber del nodo sniffer (5/12) y esquemático y PCB en PDF (4/12)
+  pcb_gateway/           Gerber del gateway (5/12) y esquemático y PCB en PDF (4/12)
 simulaciones/            Simulaciones LTspice
 ```
 
