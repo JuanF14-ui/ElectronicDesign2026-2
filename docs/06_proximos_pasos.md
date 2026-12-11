@@ -112,7 +112,7 @@ ID de Telegram autorizado, dejar `restrict_to_workspace` activado, no exponer la
 | Agente IA 1, fase A: corregir los 2 eventos dudosos de las 23:39 y grabar **golpes repetidos** y las demás clases (ver P14) | Alta |
 | Repetir las pruebas del sismómetro con la regla de alerta corregida (P16) | Alta |
 | PCB del sniffer: pista que falta entre R5 y el puente de la señal Base, dónde va el XL6009 y valores de la serigrafía; las dos: XL6009 con una celda ([8.6](08_pcb.md#86-revisión-de-la-versión-del-5-de-diciembre)) | Alta |
-| Carcasas: tomar las medidas que faltan, decidir botones, puertos y LED, y diseñar en CAD el gateway y luego el sniffer ([9. Carcasas](09_carcasas.md)) | Alta |
+| Carcasas: medir el marco de la LCD y el parlante, probar el USB del cargador y del ESP32 e imprimir una primera versión ([9.8](09_carcasas.md#98-qué-falta-comprobar)) | Alta |
 | Llenar el registro de pruebas del audio (la voz ya está integrada en `crowdia_integrado_v2.py`) | Baja |
 | Hacer que `etiquetar.py` use la carpeta de eventos de la v6 (`~/.picoclaw/workspace/crowdia/eventos`) | Media |
 | Agente IA 2: huella de Information Elements en el ESP32 | Media |

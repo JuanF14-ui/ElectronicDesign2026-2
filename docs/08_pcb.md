@@ -247,8 +247,8 @@ los usa sin configurar nada más.
 
 ## 8.5 Lo que estas placas implican para las carcasas
 
-Los datos para el CAD (cotas, qué va dentro, bocetos) están en [9. Carcasas](09_carcasas.md). Lo más
-importante que sale de las placas:
+Las carcasas ya están diseñadas: ver [9. Carcasas](09_carcasas.md). Lo más importante que sale de las
+placas:
 
 - **El USB del TP4056 queda adentro en las dos placas**: en el sniffer, a ~12 mm del borde derecho y
   detrás de LED1 y R3; en el gateway, mirando hacia el XL6009. Para cargar desde afuera hay que llevar

@@ -1,33 +1,48 @@
-# 9. Carcasas (CAD): datos de partida
+# 9. Carcasas (CAD)
 
-Aquí está todo lo que hace falta para diseñar en CAD las carcasas del **gateway** y del **nodo
-sniffer**: los bocetos, lo que va dentro de cada una, las medidas de las PCB y lo que las placas exigen.
+Diseño de las carcasas para imprimir en 3D del **nodo sniffer** y del **gateway**: qué pidió el equipo,
+cómo se distribuyó todo por dentro, por qué quedó así y qué falta comprobar.
 
-> **Estado (10 de diciembre de 2026):** bocetos listos y PCB del 5/12 medidas. El diseño en CAD empieza
-> por el gateway y luego sigue con el sniffer.
+> **Estado (11 de diciembre de 2026):** sniffer **v2** y gateway **v1** listos para imprimir y probar.
+> Algunas medidas son típicas y hay que confirmarlas con calibrador (ver [9.8](#98-qué-falta-comprobar)).
+
+## Archivos
+
+| Pieza | Sniffer (v2) | Gateway (v1) |
+|---|---|---|
+| Cuerpo | [`sniffer_cuerpo.stl`](../hardware/carcasas/sniffer/stl/sniffer_cuerpo.stl) | [`gateway_cuerpo.stl`](../hardware/carcasas/gateway/stl/gateway_cuerpo.stl) |
+| Frente | [`sniffer_frente.stl`](../hardware/carcasas/sniffer/stl/sniffer_frente.stl) | [`gateway_frente.stl`](../hardware/carcasas/gateway/stl/gateway_frente.stl) |
+| Tapa de la batería | [`sniffer_tapa_baterias.stl`](../hardware/carcasas/sniffer/stl/sniffer_tapa_baterias.stl) | [`gateway_tapa_baterias.stl`](../hardware/carcasas/gateway/stl/gateway_tapa_baterias.stl) (es la misma pieza) |
+| Medidas exteriores | **100 × 165 × 47 mm** (ancho × alto × fondo) | **127 × 103 × 38 mm** |
+
+- STEP para editar en otro programa: `hardware/carcasas/*/step/`.
+- Modelos paramétricos (CadQuery), verificación y vistas: [`hardware/carcasas/`](../hardware/carcasas/README.md).
+- Medidas en mm. Coordenadas de este documento: X de izquierda a derecha y Z de abajo hacia arriba, vistas
+  desde el frente; Y es la profundidad (Y = 0 es el borde abierto del cuerpo).
 
 ---
 
-## 9.1 Requisito del equipo: no hacerlas al ras
+## 9.1 Lo que pidió el equipo
 
-**Las carcasas no se deben ajustar al ras de las PCB.** Queda poco margen para ubicar la placa y los
-periféricos (Pi, LCD, parlante, batería, cables), y una carcasa justa obliga a reimprimir por cualquier
-diferencia de medida.
-
-Valores de partida para el CAD (propuesta, **estimado**; se ajustan cuando estén las medidas reales):
-
-| Dónde | Holgura propuesta | Por qué |
+| Requisito | Sniffer | Gateway |
 |---|---|---|
-| Entre el borde de la PCB y la pared interna | ≥ 3 mm por lado | Tolerancia de la impresión 3D y espacio para meter y sacar la placa |
-| Encima de las regletas U5 y U6 del sniffer | ≥ 20 mm libres | La carcasa plástica de un Dupont mide unos 14 mm, y el cable necesita espacio para doblarse |
-| Entre módulos externos (Pi, LCD, batería) y la pared | ≥ 2 mm | Igual que arriba |
-| Paso de cables entre zonas | Canales o huecos de ≥ 8 × 5 mm | Para el cable plano de la LCD y los Dupont de la Pi |
+| No hacer la carcasa al ras: margen para la PCB, los periféricos y los jumpers | ✅ | ✅ |
+| Portapilas (79 × 21 × 22 mm) en un compartimiento atrás, con tapa aparte que encaje bien, como en un control remoto | ✅ | ✅ |
+| El XL6009 va fuera de la PCB, junto a la parte de la batería (a propósito) | ✅ | — (en el gateway va en la PCB) |
+| Hueco del USB del cargador (TP4056) | ✅ | — |
+| Hueco del USB para programar | Raspberry Pi | ESP32 |
+| Hueco para un LED RGB de 5 mm | ✅ | ✅ |
+| Hueco para el interruptor (12 × 16 mm, 20 mm de alto) | ✅ | — ("no lleva nada más") |
+| Ventana de la LCD (área visible 64,5 × 16 mm) con encaje desde adentro | ✅ | — |
+| Más pequeña que el sniffer | — | ✅ (≈ 63 % del volumen) |
+
+Los componentes de la PCB del sniffer ocupan como máximo **15 mm** de alto.
 
 ---
 
 ## 9.2 Bocetos
 
-Los bocetos están también en el repositorio del juego
+Los bocetos también están en el repositorio del juego
 [Game-for-LPSBOX-System](https://github.com/JuanF14-ui/Game-for-LPSBOX-System), donde el sistema se
 llama **LPSBOX**. Aquí se copiaron en [`img/carcasas/`](img/carcasas/).
 
@@ -36,125 +51,212 @@ llama **LPSBOX**. Aquí se copiaron en [`img/carcasas/`](img/carcasas/).
 | **Sniffer** | ![Boceto del sniffer](img/carcasas/boceto_sniffer_a_mano.jpg) | ![Render del sniffer](img/carcasas/render_ia_sniffer.jpg) |
 | **Gateway** | ![Boceto del gateway](img/carcasas/boceto_gateway_a_mano.jpg) | ![Render del gateway](img/carcasas/render_ia_gateway.jpg) |
 
-- Los renders de IA son una **referencia de estilo** (forma, colores, ubicación de las aberturas), no de
-  medidas.
-- El juego también tiene un `modelo3d.stl` del sniffer, pero es una malla generada a partir del render,
-  sin escala real (y pensada para una Raspberry Pi 5). **No sirve como base del CAD.**
+Se tomaron como **referencia de estilo** (caja vertical, pantalla arriba, rejilla del parlante abajo a la
+izquierda). Lo que piden y no existe en el hardware (3 botones en el sniffer, 3 LED y antena externa en el
+gateway, puertos USB-A) no se incluyó. El `modelo3d.stl` del juego es una malla sin escala real y no se usó.
 
 ---
 
-## 9.3 Qué pide cada boceto y qué hay en el hardware real
+## 9.3 Decisiones comunes a las dos carcasas
 
-### Sniffer
+### Tres piezas
 
-| En el boceto | En el hardware real | Qué implica para el CAD |
+| Pieza | Qué es | Por qué |
 |---|---|---|
-| Antena arriba a la derecha | Antena del **ESP32-WROOM-32U** (conector IPEX) | Pasamuros para la antena o cable IPEX → SMA con el conector en la tapa |
-| Interruptor de encendido arriba a la izquierda | SWITCH_POWER1 (va por cable a la placa) | Hueco del tamaño del interruptor (medirlo) |
-| Pantalla frontal "ALERTA / Enviando datos" | **LCD 16×2** (el render muestra una pantalla tipo OLED, que no se usa) | Ventana del tamaño del área visible de la LCD y soporte con sus 4 agujeros |
-| 3 botones de control manual | **No existen** en el hardware ni en la PCB | Decidir si se quitan del diseño o si se agregan (necesitarían GPIO libres y su conexión a la Pi) |
-| Bocina con alarma y voz | Parlante de 8 Ω · 3 W (por cable a H1) y buzzer BZ1 (en la PCB) | Rejilla frente al parlante; el buzzer necesita un agujero o rejilla cerca |
-| Puertos de almacenamiento y extracción de datos (en el render, 2 USB-A y microSD) | La **Pi Zero 2 W** tiene microSD, 2 micro-USB (uno de energía y uno de datos) y mini-HDMI; no tiene USB-A | Decidir qué puertos de la Pi quedan accesibles (como mínimo, la microSD) |
-| Puerto de carga en el costado | USB del **TP4056**, que queda **adentro** de la placa (ver 9.6) | Puerto en la pared unido por cable a la entrada del TP4056 |
-| LED (en el render) | LED1 de la PCB (encendido) | Agujero o guía de luz sobre LED1 |
+| **Cuerpo** | Caja abierta por delante: paredes, fondo, postes y compartimiento de la batería | Todo lo pesado (PCB, Pi, batería) se fija aquí, y se arma con el frente quitado |
+| **Frente** | Tapa delantera con las ventanas y el LED; se atornilla al cuerpo | Se puede quitar para conectar jumpers o ajustar los potenciómetros sin desmontar nada |
+| **Tapa de la batería** | Tapa trasera que encaja a presión | Cambiar la batería sin abrir la carcasa |
 
-### Gateway
+### Medidas y holguras
 
-| En el boceto | En el hardware real | Qué implica para el CAD |
+| Qué | Valor | Por qué |
 |---|---|---|
-| Antena arriba | El ESP32 DevKit tiene **antena de PCB** (WROOM-32); una antena externa sería solo decorativa | Nada de metal cerca del extremo superior del DevKit |
-| 3 LED: "titila recibiendo info", amarillo "hay información", azul "no hay info" | La PCB tiene **un solo LED** (LED1, GPIO2) | Decidir si se agregan 2 LED más (con su GPIO y resistencia) o si se usa un solo LED con patrones |
-| Puertos de almacenamiento y programación/extracción | USB del DevKit (borde inferior de la placa) y módulo microSD | Abertura para el USB y ranura para la microSD (ver 9.6) |
-| Puerto de carga o alimentación en el costado | USB del TP4056, **adentro** de la placa | Igual que en el sniffer |
-| Nombre "LPSBOX Gateway" | — | Relieve o placa con el nombre (el proyecto se llama CROWDIA; decidir cuál va) |
+| Paredes | 2,5 mm (la trasera, 3,0 mm) | Rígidas en PLA/PETG. La trasera es más gruesa para que quede un reborde de 1,4 mm donde se apoya la tapa |
+| PCB a las paredes | 3 mm por cada lado | Tolerancia de la impresión y espacio para meter y sacar la placa |
+| Delante de la PCB | Sniffer: 30 mm · Gateway: 27 mm | Componentes de hasta 15 mm, más los Dupont: una regleta (8,5 mm) más la carcasa del Dupont (unos 14 mm) más la curva del cable |
+| Frente en el cuerpo | Pestañas de centrado de 1,2 mm con 0,25 mm de juego | El frente queda alineado sin forzar |
+| Tornillos del frente | 4 × M3 × 12 autorroscantes en postes de 7 × 7 mm en las esquinas | Los postes de arriba terminan en una rampa de 45° para imprimirse sin soporte |
+
+### Compartimiento de la batería y tapa
+
+![Compartimiento sin tapa](../hardware/carcasas/sniffer/vistas/v4_compartimiento_bateria.png)
+
+![Corte de la tapa](../hardware/carcasas/sniffer/vistas/v9_corte_tapa.png)
+
+- **Base del portapilas:** una cavidad de 22 mm de alto (portapilas de 21 mm) con dos topes a los lados,
+  para que no se corra. El portapilas se apoya con la abertura hacia la tapa, así que la batería se
+  cambia con solo abrirla.
+- **Tapa (como la de un control remoto):**
+  - En el lado izquierdo, **dos lengüetas** que entran bajo el reborde (se mete primero esta punta, con
+    la tapa inclinada).
+  - En el lado derecho, una **aleta flexible de 8 mm con gancho**, que salta sobre una pestaña del
+    cuerpo al presionar. Engancha 0,6 mm; la aleta de 1,2 mm de espesor se dobla sin quebrarse (≈ 2 %
+    de deformación, aceptable en PLA y mejor en PETG).
+  - **Para abrir:** hacer palanca con la uña en la muesca del lado derecho.
+  - Holgura de 0,2 mm por lado en el rebaje y 0,6 mm bajo el reborde (las lengüetas se imprimen en
+    voladizo y pueden ceder un poco).
+- **Pasos de cables:** dos ranuras en la pared del compartimiento, para los cables del portapilas.
+- **La tapa es la misma en las dos carcasas** (se comprobó que la geometría es idéntica).
+
+### Impresión y tornillería
+
+| Pieza | Orientación | Soporte |
+|---|---|---|
+| Cuerpo | Cara trasera sobre la cama | No (opcional: solo bajo el reborde de la tapa, si la impresora cuelga mucho) |
+| Frente | Cara exterior sobre la cama | No |
+| Tapa | Cara exterior sobre la cama | No |
+
+PLA sirve; **PETG** aguanta mejor el gancho de la tapa.
 
 ---
 
-## 9.4 Qué va dentro de cada carcasa
+## 9.4 Sniffer (v2)
 
-### Sniffer
+![Interior del sniffer con los componentes](../hardware/carcasas/sniffer/vistas/v1_interior_con_componentes.png)
 
-| Pieza | Medida | Fuente |
+![Ensamble explotado del sniffer](../hardware/carcasas/sniffer/vistas/v8_explotado.png)
+
+### Distribución, de arriba hacia abajo
+
+| Zona | Qué hay | Por qué así |
 |---|---|---|
-| PCB del sniffer (forma en L) | 88,6 × 82,0 mm, 2 agujeros M3 | Gerber del 5/12 ([plano](img/pcb/plano_cotas_sniffer.png)) |
-| Raspberry Pi Zero 2 W | 65 × 30 mm, 4 agujeros M2,5 separados 58 × 23 mm | Dato del fabricante (verificar con calibrador) |
-| LCD 16×2 (HD44780) | Típico 80 × 36 mm con agujeros a 75 × 31 mm (**estimado**, hay varias versiones) | Medir la de ustedes |
-| ESP32-WROOM-32U en placa de desarrollo, con antena | — | Medir |
-| Parlante 8 Ω · 3 W | — | Medir diámetro y profundidad |
-| Batería (una celda de litio) y su portapilas | — | Definir el tipo (¿18650?) y medir |
-| Interruptor | — | Medir |
-| XL6009 (si va por cable; ver [8.6](08_pcb.md#86-revisión-de-la-versión-del-5-de-diciembre), punto 2) | 43,2 × 21,1 mm según su huella en el gateway | Medir el módulo |
+| Arriba | **Raspberry Pi Zero 2 W boca abajo**, atornillada al techo con 4 postes. Su USB de datos queda pegado al frente | Es la única forma en que la Pi cabe sin hacer la caja más profunda: sus Dupont del GPIO bajan por detrás de la LCD hacia la PCB, y el USB sale directo por el frente |
+| Pantalla | **LCD 16×2** encajada en el frente, con el **LED RGB** a la derecha | Como en el boceto. La LCD va en el frente para quedar lo más cerca posible de la ventana |
+| Centro | **PCB del sniffer** con los componentes hacia el frente; el **parlante** va en el recorte en L de la placa | El recorte de la PCB (40 × 50 mm) queda justo detrás de la rejilla, así que el parlante no estorba a la placa |
+| Abajo, atrás | **Compartimiento de la batería** | Atrás, como en un control remoto, y lejos de la IMU |
+| Abajo, adelante | **XL6009** sobre una base con ranura, delante del compartimiento | Va junto a la batería, como pidió el equipo, y su potenciómetro se ajusta quitando el frente |
 
-### Gateway
+Por qué la batería va abajo y no detrás de la PCB: los 30 mm para los Dupont de la PCB, más la placa, más
+el compartimiento (unos 25 mm), harían la caja de casi 60 mm de fondo. Abajo, el fondo queda en 47 mm.
 
-| Pieza | Medida | Fuente |
-|---|---|---|
-| PCB del gateway (con ESP32, TP4056, XL6009 y microSD encima) | 100,0 × 60,0 mm, 4 agujeros M2 | Gerber del 5/12 ([plano](img/pcb/plano_cotas_gateway.png)) |
-| Batería (una celda de litio) | — | Definir el tipo y medir |
-| Interruptor | — | Medir |
+### Huecos
+
+| Hueco | Dónde | Medida | Notas |
+|---|---|---|---|
+| USB del cargador (TP4056) | Pared derecha, alineado con el módulo | 13 × 9,5 mm | El conector queda **17 mm hacia adentro** (el TP4056 está lejos del borde de la PCB), y R3 y LED1 quedan casi en el camino del cable |
+| USB de datos de la Pi | Frente, arriba | 11,5 × 8 mm | Solo el de **datos**; el de alimentación (PWR) queda tapado para no alimentar la Pi por dos lados a la vez |
+| LED RGB | Frente, a la derecha de la pantalla | Ø5,1 mm | El LED entra por dentro y el borde de su base lo detiene |
+| Interruptor | Techo, a la derecha | 12,2 × 16,2 mm | Quedan 18 mm libres hacia abajo |
+| Ventana de la LCD | Frente | 65,5 × 17 mm | Área visible de 64,5 × 16 mm, más 0,5 mm por lado |
+| Rejilla del parlante | Frente, abajo a la izquierda | Ø34 mm (agujeros de Ø2,5) | Con un aro de Ø40,6 mm por dentro para centrar el parlante |
+| Ventilación | Paredes laterales, a la altura de la LCD y la Pi | 6 ranuras por lado | La Pi se calienta con los agentes corriendo |
+
+### Encaje de la LCD (v2)
+
+![Encaje de la LCD por dentro](../hardware/carcasas/sniffer/vistas/v10_encaje_lcd_por_dentro.png)
+
+![Corte del encaje con la LCD](../hardware/carcasas/sniffer/vistas/v12_corte_lcd.png)
+
+- El marco metálico de la LCD se **hunde 1,2 mm** en la cara interna del frente y queda rodeado por una
+  **pared de 3 mm** de alto, con 0,4 mm de juego por lado (hueco de 72,0 × 26,0 mm). Así la pantalla
+  queda centrada en la ventana y lo más cerca posible de la superficie.
+- La placa de la LCD se apoya en **4 postes** y se sujeta con **tornillos M2 × 14 pasantes**,
+  avellanados por fuera y con tuerca detrás. Son pasantes porque el marco metálico queda a ~1,9 mm de
+  los agujeros y no deja material para roscar; y son M2 porque los agujeros de estas LCD son de Ø2,5 mm.
+- La v1 solo tenía la ventana y los postes: la LCD quedaba apoyada contra el frente, sin nada que la
+  centrara.
+
+### Sujeción de la PCB
+
+- **2 tornillos M3 × 10** en los dos agujeros de la placa, que están abajo.
+- Como la parte de arriba (donde va la IMU) no tiene agujeros, se apoya en **3 postes** que la sostienen
+  por detrás para que no vibre. Se ubicaron con el Gerber, en puntos sin soldaduras: el más cercano queda
+  a 1,5 mm de un pad.
+
+### Tornillería del sniffer
+
+| Qué | Cantidad |
+|---|---|
+| Frente al cuerpo | 4 × M3 × 12 autorroscantes |
+| PCB | 2 × M3 × 10 autorroscantes |
+| Raspberry Pi | 4 × M2,5 × 4 autorroscantes |
+| LCD | 4 × M2 × 14 + tuercas |
 
 ---
 
-## 9.5 Medidas de las PCB
+## 9.5 Gateway (v1)
 
-Los planos de cotas tienen el contorno, los agujeros, los conectores y el contorno de cada módulo
-(según la serigrafía). Origen en la esquina inferior izquierda, vista desde los componentes.
+![Interior del gateway con los componentes](../hardware/carcasas/gateway/vistas/g1_interior_con_componentes.png)
 
-![Plano de cotas del gateway](img/pcb/plano_cotas_gateway.png)
+![Ensamble explotado del gateway](../hardware/carcasas/gateway/vistas/g5_explotado.png)
+
+### Distribución
+
+| Zona | Qué hay | Por qué así |
+|---|---|---|
+| Arriba | **PCB del gateway** (100 × 60 mm), con 27 mm libres al frente para los módulos y los jumpers, y 9,5 mm libres encima | El margen de arriba deja los postes de las esquinas por encima de la placa; si no, el de la izquierda tapaba el tornillo de la PCB |
+| Abajo a la derecha | **Compartimiento de la batería** (igual al del sniffer) | A **~54 mm de la antena** del ESP32, que está arriba a la izquierda. Una batería pegada a la antena le quita alcance, y el gateway es el que recibe por radio |
+| Abajo a la izquierda | Paso del cable **USB del ESP32**, que entra por la pared de abajo | Ahí está el USB del DevKit |
+| Frente, derecha | **LED RGB** | En el espacio libre junto a la PCB |
+
+**Por qué es más ancha que el sniffer (127 mm):** el portapilas no puede ir debajo del ESP32 (taparía
+su USB) ni arriba (quedaría junto a la antena), así que va abajo a la derecha, corrido después del paso
+del cable. A cambio, es mucho más baja (103 mm) y delgada (38 mm). La otra opción, con la batería detrás
+de la PCB, mide 111 × 71 × 60 mm.
+
+### Huecos
+
+| Hueco | Dónde | Medida | Notas |
+|---|---|---|---|
+| USB del ESP32 (programar) | Pared de abajo, a la izquierda | 12,5 × 11,5 mm | El cable entra **34 mm** hasta el conector. Supone el DevKit soldado con la regleta normal (conector a ~5,6 mm delante de la PCB) |
+| LED RGB | Frente, a la derecha | Ø5,1 mm | |
+
+### Lo que no lleva, y por qué
+
+- **Hueco para cargar:** en la PCB del gateway, el USB del TP4056 apunta hacia el XL6009, que está a
+  2,6 mm, y ahí no entra ningún cable. La batería se carga sacándola por la tapa.
+- **Interruptor:** el equipo pidió que no lleve nada más. La regleta SWITCH_POWER de la PCB hay que
+  puentearla, y el gateway se apaga sacando la batería.
+- **Ranura para la microSD:** los datos salen por el USB del ESP32.
+
+### Tornillería del gateway
+
+| Qué | Cantidad |
+|---|---|
+| Frente al cuerpo | 4 × M3 × 12 autorroscantes |
+| PCB | 4 × M2 × 5 autorroscantes (agujeros de Ø2,2 muy cerca del borde: apretar con suavidad) |
+
+El tornillo de la esquina de arriba a la izquierda queda a ~11 mm de la antena. Si se nota menos
+alcance, cambiarlo por uno de nylon.
+
+---
+
+## 9.6 Medidas de las PCB usadas
+
+Las medidas salen de los Gerber del 5/12 (contorno, agujeros, módulos según la serigrafía):
 
 ![Plano de cotas del sniffer](img/pcb/plano_cotas_sniffer.png)
 
-(Versiones editables: [`plano_cotas_gateway.svg`](img/pcb/plano_cotas_gateway.svg) y
-[`plano_cotas_sniffer.svg`](img/pcb/plano_cotas_sniffer.svg).)
-
-| Dato | Sniffer | Gateway |
-|---|---|---|
-| Contorno | L de 88,6 × 82,0 mm; recorte inferior izquierdo de 40,1 × 50,3 mm | 100,0 × 60,0 mm |
-| Agujeros | 2 × Ø3,2 en (42,4 ; 2,3) y (86,5 ; 2,4) | 4 × Ø2,2 en (1,5 ; 1,5), (98,4 ; 1,6), (98,5 ; 58,5) y (1,5 ; 58,6) |
-| Espesor de la placa | Confirmar con el laboratorio (estimado 1,6 mm) | Igual |
-| Conectores por cable | U5 (Pi), U6 (LCD), H1 (parlante), U10 (batería), interruptor, P3 (GND) | Interruptor y batería (soldada al TP4056) |
-| Pieza más alta | Medir (probablemente el MPU6050 o el TP4056 sobre sus regletas) | Medir (probablemente el ESP32 sobre sus regletas o el XL6009) |
+![Plano de cotas del gateway](img/pcb/plano_cotas_gateway.png)
 
 ---
 
-## 9.6 Lo que las placas exigen a la carcasa
+## 9.7 Cómo se verificó
 
-| # | Placa | Qué | Qué hacer en el CAD |
+Cada versión se revisó con los scripts de `hardware/carcasas/scripts/`:
+
+1. Se modelaron los componentes como **bloques** (PCB, módulos de 15 mm, cables Dupont, Pi, LCD,
+   parlante, portapilas, XL6009, interruptor, LED, recorrido del cable USB).
+2. Se calculó el **volumen de choque** entre cada pieza de la carcasa y cada bloque, y entre las piezas
+   armadas (frente, cuerpo y tapa cerrada). Resultado: **sin choques** en las dos.
+3. Se midió la distancia de los postes y apoyos de la PCB del sniffer a los **pads del Gerber**, para que
+   no se apoyen sobre soldaduras.
+4. Se comprobó que se puede **atornillar** cada tornillo de las PCB con el frente quitado.
+5. Se comprobó que la **tapa del gateway** es idéntica a la del sniffer.
+
+El único cruce que queda es de cables: los Dupont del GPIO de la Pi y los de la LCD se cruzan detrás de la
+pantalla. Son flexibles y caben, pero conviene llevarlos hacia los lados.
+
+---
+
+## 9.8 Qué falta comprobar
+
+| # | Qué | Por qué | Qué hacer |
 |---|---|---|---|
-| 1 | Las dos | **El USB del TP4056 queda adentro**: en el sniffer, a ~12 mm del borde derecho y detrás de LED1 y R3; en el gateway, mirando hacia el XL6009 | Puerto de carga en la pared unido por cable a los pads de entrada del TP4056 (+5V y −), o una extensión USB |
-| 2 | Sniffer | Solo hay **2 agujeros, los dos abajo**; la parte de arriba (con la IMU) queda sin apoyo | Apoyos o pestañas que sostengan la parte de arriba. La IMU tiene que quedar rígida: si la placa vibra, el sensor lo detecta |
-| 3 | Sniffer | Parlante y buzzer vibran | Montar el parlante en una pared distinta a la que sostiene la PCB, si se puede |
-| 4 | Gateway | Agujeros de **Ø2,2 mm a ~1,5 mm del borde** (solo ~0,4 mm de material) | Tornillos M2 con poco apriete, o sujetar la placa con guías y pestañas |
-| 5 | Gateway | La **microSD** entra por abajo del módulo, a **12,8 mm del borde inferior** de la placa | Ranura en la pared alineada con el módulo (x ≈ 54–66 mm en el plano), o una tapa removible |
-| 6 | Gateway | El **USB del DevKit** queda a ~3,4 mm del borde inferior | Abertura en la pared, alineada con el USB (x ≈ 15–22 mm en el plano) |
-| 7 | Las dos | **Antenas** (ESP32 DevKit del gateway y ESP32-32U del sniffer) | Nada de metal ni tornillos cerca de la antena |
-| 8 | Las dos | El **potenciómetro del XL6009** se ajusta antes de conectar la Pi o el ESP32 | Que se pueda ajustar sin desarmar todo, o ajustarlo antes de cerrar |
-| 9 | Sniffer | El **contraste de la LCD** (U9) se ajusta una vez | Acceso con destornillador o ajustarlo antes de cerrar |
-| 10 | Sniffer | La Pi Zero 2 W se calienta con los agentes corriendo | Ranuras de ventilación (el render las tiene) |
-
----
-
-## 9.7 Medidas que faltan antes del CAD
-
-Con calibrador, sobre las piezas reales:
-
-| Pieza | Qué medir |
-|---|---|
-| Cada PCB ya montada | Altura de la pieza más alta sobre la placa; largo de las patas por debajo |
-| LCD 16×2 | Largo, ancho, alto; agujeros; área visible; posición del conector |
-| Parlante | Diámetro, profundidad, si trae agujeros u orejas |
-| Batería y portapilas | Largo, ancho, alto |
-| Interruptor (los dos) | Tamaño del hueco que necesita y profundidad |
-| ESP32-WROOM-32U del sniffer | Placa y largo del cable de la antena |
-| Antena | Diámetro de la rosca (si es SMA) y largo |
-| XL6009 del sniffer (si va por cable) | Largo, ancho, alto |
-| Raspberry Pi Zero 2 W | Confirmar 65 × 30 mm y la posición de los agujeros |
-
----
-
-## 9.8 Siguiente paso
-
-1. Tomar las medidas de 9.7.
-2. Decidir los puntos abiertos: los botones y los puertos del sniffer, los LED del gateway y dónde va el
-   XL6009 del sniffer.
-3. Diseñar en CAD la carcasa del **gateway** y después la del **sniffer**.
+| 1 | **Marco metálico de la LCD**: se usó 71,2 × 25,2 mm y 8,7 mm de alto (estándar de las 1602) | Si es más grande, la LCD no entra en el encaje | Medirlo con calibrador y cambiar `LCD_BISEL` en `carcasa_sniffer.py` |
+| 2 | **Parlante**: se usó Ø40 mm | El aro del frente es para ese diámetro | Medir diámetro y profundidad (`PARL_D`) |
+| 3 | **USB del cargador del sniffer** (17 mm hacia adentro) | R3 y LED1 quedan casi en el camino del conector | Probar con el cable que se va a usar antes de imprimir todo |
+| 4 | **Altura del USB del ESP32** en el gateway | Si el DevKit va sobre regletas hembra, el conector queda más arriba que la abertura | Medir y ajustar la abertura en `carcasa_gateway.py` |
+| 5 | **Interruptor**: hueco de 12,2 × 16,2 mm en una pared de 2,5 mm | Si es de presión, puede necesitar una pared más delgada o pegamento | Probar el ajuste |
+| 6 | Sin espacio para el **ESP32 sniffer** ni su antena en el sniffer | No se pidió | Si va adentro, hay que ubicarlo |
+| 7 | Al conectar el USB de la Pi o del ESP32, **apagar la batería** (o sacarla, en el gateway) | Esos puertos también alimentan la placa | — |

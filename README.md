@@ -11,7 +11,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 
 ![Diagrama de bloques](docs/img/CROWDIA_diagrama_de_bloques.png)
 
-## Estado actual (10 de diciembre de 2026)
+## Estado actual (11 de diciembre de 2026)
 
 | Parte | Estado |
 |---|---|
@@ -23,7 +23,7 @@ Proyecto del curso *Diseño de Sistemas Electrónicos* · Universidad Nacional d
 | Programa dividido en módulos, con `config.py` y reporte automático | ✅ Funcionando (regla de alerta corregida el 4/12; falta volver a probarla) |
 | Voz de alerta (PAM8403 + parlante) | ✅ Funcionando con `crowdia_integrado_v2.py` |
 | PCB del sniffer y del gateway (EasyEDA) | 🔨 Gerber del 5/12; faltan correcciones antes de fabricar |
-| Carcasas del sniffer y del gateway (CAD) | 🔨 Bocetos y medidas de las PCB listos; diseño pendiente |
+| Carcasas del sniffer y del gateway (CAD) | 🔨 Sniffer v2 y gateway v1 listos para imprimir y probar; faltan medidas de la LCD y del parlante |
 | Registro de datos en CSV (MAC hasheadas) | ✅ Funcionando |
 | Agente IA 1 (modelo sismo / no sismo) | 🔨 Recolectando datos (fase A2, 6/12): 30 golpes repetidos y 31 sacudidas grabados |
 | Agente IA 2 (huella de Information Elements) | ⏳ Pendiente |
@@ -44,7 +44,7 @@ Para entender el proyecto, leer en este orden:
 | [6. Agentes de IA y próximos pasos](docs/06_proximos_pasos.md) | Plan del Agente IA 1, papel de PicoClaw y pendientes |
 | [7. Audio (PAM8403)](docs/07_audio_pam8403.md) | Voz de alerta: circuito, cálculos, configuración y pruebas |
 | [8. PCB](docs/08_pcb.md) | PCB del sniffer y del gateway: **cómo se diseñaron y por qué**, jumpers a la Pi, puentes y revisión antes de fabricar |
-| [9. Carcasas](docs/09_carcasas.md) | Datos de partida para el CAD: bocetos, qué va dentro, planos de cotas de las PCB y lo que exigen a la carcasa |
+| [9. Carcasas](docs/09_carcasas.md) | Carcasas para imprimir en 3D: qué pidió el equipo, distribución, **por qué quedaron así**, compartimiento de la batería, verificación y pendientes |
 | [Bitácora](docs/bitacora/) | Registro por fecha |
 
 ## Estructura del repositorio
@@ -72,6 +72,7 @@ docs/                    Documentación (ver tabla de arriba) e imágenes
 hardware/
   pcb_sniffer/           Gerber del nodo sniffer (5/12) y esquemático y PCB en PDF (4/12)
   pcb_gateway/           Gerber del gateway (5/12) y esquemático y PCB en PDF (4/12)
+  carcasas/              STL, STEP, vistas y scripts (CadQuery) de las carcasas del sniffer y del gateway
 simulaciones/            Simulaciones LTspice
 ```
 
