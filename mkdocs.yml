@@ -2,6 +2,7 @@ site_name: Proyecto Final - Diseño Electrónico 2026-2
 site_description: Documentación del proyecto final del curso de Diseño Electrónico
 repo_url: https://github.com/JuanF14-ui/ElectronicDesign2026-2
 repo_name: ElectronicDesign2026-2
+site_url: https://juanf14-ui.github.io/ElectronicDesign2026-2/
 
 theme:
   name: material
