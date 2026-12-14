@@ -79,9 +79,9 @@ gateway, puertos USB-A) no se incluyó. El `modelo3d.stl` del juego es una malla
 
 ### Compartimiento de la batería y tapa
 
-![Compartimiento sin tapa](../hardware/carcasas/sniffer/vistas/v4_compartimiento_bateria.png)
+![Compartimiento sin tapa](../img/carcasas/v4_compartimiento_bateria.png)
 
-![Corte de la tapa](../hardware/carcasas/sniffer/vistas/v9_corte_tapa.png)
+![Corte de la tapa](../img/carcasas/v9_corte_tapa.png)
 
 - **Base del portapilas:** una cavidad de 22 mm de alto (portapilas de 21 mm) con dos topes a los lados,
   para que no se corra. El portapilas se apoya con la abertura hacia la tapa, así que la batería se
@@ -112,9 +112,9 @@ PLA sirve; **PETG** aguanta mejor el gancho de la tapa.
 
 ## 9.4 Sniffer (v2)
 
-![Interior del sniffer con los componentes](../hardware/carcasas/sniffer/vistas/v1_interior_con_componentes.png)
+![Interior del sniffer con los componentes](../img/carcasas/v1_interior_con_componentes.png)
 
-![Ensamble explotado del sniffer](../hardware/carcasas/sniffer/vistas/v8_explotado.png)
+![Ensamble explotado del sniffer](../img/carcasas/v8_explotado.png)
 
 ### Distribución, de arriba hacia abajo
 
@@ -143,9 +143,9 @@ el compartimiento (unos 25 mm), harían la caja de casi 60 mm de fondo. Abajo, e
 
 ### Encaje de la LCD (v2)
 
-![Encaje de la LCD por dentro](../hardware/carcasas/sniffer/vistas/v10_encaje_lcd_por_dentro.png)
+![Encaje de la LCD por dentro](../img/carcasas/v10_encaje_lcd_por_dentro.png)
 
-![Corte del encaje con la LCD](../hardware/carcasas/sniffer/vistas/v12_corte_lcd.png)
+![Corte del encaje con la LCD](../img/carcasas/v12_corte_lcd.png)
 
 - El marco metálico de la LCD se **hunde 1,2 mm** en la cara interna del frente y queda rodeado por una
   **pared de 3 mm** de alto, con 0,4 mm de juego por lado (hueco de 72,0 × 26,0 mm). Así la pantalla
@@ -176,9 +176,9 @@ el compartimiento (unos 25 mm), harían la caja de casi 60 mm de fondo. Abajo, e
 
 ## 9.5 Gateway (v1)
 
-![Interior del gateway con los componentes](../hardware/carcasas/gateway/vistas/g1_interior_con_componentes.png)
+![Interior del gateway con los componentes](../img/carcasas/vistas/g1_interior_con_componentes.png)
 
-![Ensamble explotado del gateway](../hardware/carcasas/gateway/vistas/g5_explotado.png)
+![Ensamble explotado del gateway](../img/carcasas/vistas/g5_explotado.png)
 
 ### Distribución
 
