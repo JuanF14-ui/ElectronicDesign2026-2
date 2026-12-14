@@ -47,3 +47,15 @@ markdown_extensions:
 
 extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Visión general: 01_vision_general.md
+  
+  - Hardware y conexiones: 02_hardware_y_conexiones.md
+  - Códigos: 03_codigos.md
+  - Pruebas y resultados: 04_pruebas_y_resultados.md
+  - Guía de uso: 05_guia_de_uso.md
+  - Próximos pasos: 06_proximos_pasos.md
+  - Audio PAM8403: 07_audio_pam8403.md
+  - PCB: 08_pcb.md
+  - Carcasas: 09_carcasas.md
