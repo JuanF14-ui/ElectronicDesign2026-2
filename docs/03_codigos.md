@@ -410,3 +410,101 @@ los eventos grabados el 29/11 y el 4/12: eran pruebas sin etiqueta y no sirven p
 Siguen sin revisar otros archivos de `~/.picoclaw/workspace/` (fuera de la carpeta `crowdia`):
 `analizador.py`, `sniffer_v2.py`, `crowdia_sismo3.py`, `monitor_daemon.py.bak` e `integrado.py` (este
 último ya está transcrito en `historial/`).
+
+
+---
+
+
+
+
+ "Ver código: esp32/snifferNodo/snifferNodo.ino"
+    ```cpp
+    --8<-- "esp32/snifferNodo/snifferNodo.ino"
+    ```
+
+
+
+ "Ver código: esp32/sniffer/sniffer.ino"
+    ```cpp
+    --8<-- "esp32/sniffer/sniffer.ino"
+    ```
+
+
+
+"Ver código: esp32/snifferCable/snifferCable.ino"
+    ```cpp
+    --8<-- "esp32/snifferCable/snifferCable.ino"
+    ```
+
+
+
+ "Ver código: raspberry/crowdia/crowdia_integrado.py"
+    ```python
+    --8<-- "raspberry/crowdia/crowdia_integrado.py"
+    ```
+
+Carpeta completa con todos los módulos: [raspberry/crowdia/](https://github.com/JuanF14-ui/ElectronicDesign2026-2/tree/main/raspberry/crowdia)
+
+
+
+ "Ver código: raspberry/crowdia/crowdia_integrado_v2.py"
+    ```python
+    --8<-- "raspberry/crowdia/crowdia_integrado_v2.py"
+    ```
+
+
+
+Módulo de voz (PAM8403), usado por `crowdia_integrado_v2.py`.
+ "Ver código: raspberry/crowdia/crowdia_voz.py"
+    ```python
+    --8<-- "raspberry/crowdia/crowdia_voz.py"
+    ```
+
+
+"Ver código: raspberry/ver_macs.py"
+    ```python
+    --8<-- "raspberry/ver_macs.py"
+    ```
+
+
+
+"Ver código: raspberry/etiquetar.py"
+    ```python
+    --8<-- "raspberry/etiquetar.py"
+    ```
+
+
+"Ver código: raspberry/pruebas/mpu_test.py"
+    ```python
+    --8<-- "raspberry/pruebas/mpu_test.py"
+    ```
+
+
+
+ "Ver código: raspberry/pruebas/pruebaLCD.py"
+    ```python
+    --8<-- "raspberry/pruebas/pruebaLCD.py"
+    ```
+
+
+
+"Ver código: raspberry/pruebas/prueba_buzzer.py"
+    ```python
+    --8<-- "raspberry/pruebas/prueba_buzzer.py"
+    ```
+
+
+
+
+
+ "Ver código: raspberry/pruebas/prueba_audio.py"
+    ```python
+    --8<-- "raspberry/pruebas/prueba_audio.py"
+    ```
+
+### Carpetas completas
+
+Estas no se insertan como código; se enlazan al repositorio:
+
+- [raspberry/historial/](https://github.com/JuanF14-ui/ElectronicDesign2026-2/tree/main/raspberry/historial): versiones anteriores, para documentar la evolución.
+- [simulaciones/](https://github.com/JuanF14-ui/ElectronicDesign2026-2/tree/main/simulaciones): simulaciones en LTspice.
