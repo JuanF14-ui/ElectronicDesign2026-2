@@ -504,7 +504,6 @@ Módulo de voz (PAM8403), usado por `crowdia_integrado_v2.py`.
 
 ### Carpetas completas
 
-Estas no se insertan como código; se enlazan al repositorio:
 
 - [raspberry/historial/](https://github.com/JuanF14-ui/ElectronicDesign2026-2/tree/main/raspberry/historial): versiones anteriores, para documentar la evolución.
 - [simulaciones/](https://github.com/JuanF14-ui/ElectronicDesign2026-2/tree/main/simulaciones): simulaciones en LTspice.
