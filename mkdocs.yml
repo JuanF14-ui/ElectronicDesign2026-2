@@ -50,7 +50,15 @@ extra_javascript:
 
 nav:
   - Visión general: 01_vision_general.md
-  
+    - Bitácora:
+      - 2026-11-22.md
+      - 2026-11-23.md
+      - 2026-11-26.md
+      - 2026-12-04.md
+      - 2026-12-25.md
+      - 2026-12-06.md
+      - 2026-12-10.md
+      - 2026-12-11.md
   - Hardware y conexiones: 02_hardware_y_conexiones.md
   - Códigos: 03_codigos.md
   - Pruebas y resultados: 04_pruebas_y_resultados.md
