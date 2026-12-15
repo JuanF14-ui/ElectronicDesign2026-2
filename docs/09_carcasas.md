@@ -176,9 +176,9 @@ el compartimiento (unos 25 mm), harían la caja de casi 60 mm de fondo. Abajo, e
 
 ## 9.5 Gateway (v1)
 
-![Interior del gateway con los componentes](../img/carcasas/vistas/g1_interior_con_componentes.png)
+![Interior del gateway con los componentes](../img/carcasas/g1_interior_con_componentes.png)
 
-![Ensamble explotado del gateway](../img/carcasas/vistas/g5_explotado.png)
+![Ensamble explotado del gateway](../img/carcasas/g5_explotado.png)
 
 ### Distribución
 
