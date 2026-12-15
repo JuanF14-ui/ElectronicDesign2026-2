@@ -1,0 +1,2524 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto final del curso de Diseño Electrónico">
+      
+      
+      
+        <link rel="canonical" href="https://juanf14-ui.github.io/ElectronicDesign2026-2/08_pcb/">
+      
+      
+        <link rel="prev" href="../07_audio_pam8403/">
+      
+      
+        <link rel="next" href="../09_carcasas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>PCB - Proyecto Final - Diseño Electrónico 2026-2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-pcb-del-nodo-sniffer-y-del-gateway" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-header__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyecto Final - Diseño Electrónico 2026-2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PCB
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01_vision_general/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bitacora/2026-11-22/" class="md-tabs__link">
+          
+  
+  
+  Bitácora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_hardware_y_conexiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware y conexiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_codigos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Códigos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../04_pruebas_y_resultados/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pruebas y resultados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05_guia_de_uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_proximos_pasos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Próximos pasos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_audio_pam8403/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Audio PAM8403
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PCB
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../09_carcasas/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Carcasas
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-nav__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Proyecto Final - Diseño Electrónico 2026-2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bitácora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 (noche) y 23 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 24 a 26 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 29 de noviembre a 4 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-25.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 6 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 10 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 11 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_hardware_y_conexiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware y conexiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_codigos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Códigos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_pruebas_y_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_guia_de_uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_proximos_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Próximos pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_audio_pam8403/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio PAM8403
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#81-las-reglas-del-laboratorio-y-como-se-cumplieron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Las reglas del laboratorio y cómo se cumplieron
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-decisiones-de-diseno-y-su-porque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Decisiones de diseño y su porqué
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 Decisiones de diseño y su porqué">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821-que-va-en-la-placa-y-que-va-afuera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Qué va en la placa y qué va afuera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822-conector-a-la-raspberry-pi-112-y-no-220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Conector a la Raspberry Pi: 1×12 y no 2×20
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-pads-pistas-y-cobre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Pads, pistas y cobre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-ubicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Ubicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#825-como-se-hizo-en-easyeda-standard-paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.5 Cómo se hizo en EasyEDA Standard (paso a paso)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-pcb-del-nodo-sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 PCB del nodo sniffer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 PCB del nodo sniffer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831-que-tiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 Qué tiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832-jumpers-de-u5-a-la-raspberry-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 Jumpers de U5 a la Raspberry Pi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#833-conector-u6-a-la-lcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.3 Conector U6 a la LCD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#834-forma-y-sujecion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.4 Forma y sujeción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#835-puentes-de-alambre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.5 Puentes de alambre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#836-cambios-del-412-al-512" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.6 Cambios del 4/12 al 5/12
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-pcb-del-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 PCB del gateway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 PCB del gateway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841-que-tiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 Qué tiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842-conexiones-del-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 Conexiones del ESP32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-forma-sujecion-y-puente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Forma, sujeción y puente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-lo-que-estas-placas-implican-para-las-carcasas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Lo que estas placas implican para las carcasas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-revision-de-la-version-del-5-de-diciembre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Revisión de la versión del 5 de diciembre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87-pendientes-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Pendientes comunes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_carcasas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcasas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#81-las-reglas-del-laboratorio-y-como-se-cumplieron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Las reglas del laboratorio y cómo se cumplieron
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-decisiones-de-diseno-y-su-porque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Decisiones de diseño y su porqué
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 Decisiones de diseño y su porqué">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821-que-va-en-la-placa-y-que-va-afuera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Qué va en la placa y qué va afuera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822-conector-a-la-raspberry-pi-112-y-no-220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Conector a la Raspberry Pi: 1×12 y no 2×20
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-pads-pistas-y-cobre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Pads, pistas y cobre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-ubicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Ubicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#825-como-se-hizo-en-easyeda-standard-paso-a-paso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.5 Cómo se hizo en EasyEDA Standard (paso a paso)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-pcb-del-nodo-sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 PCB del nodo sniffer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 PCB del nodo sniffer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831-que-tiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 Qué tiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832-jumpers-de-u5-a-la-raspberry-pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 Jumpers de U5 a la Raspberry Pi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#833-conector-u6-a-la-lcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.3 Conector U6 a la LCD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#834-forma-y-sujecion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.4 Forma y sujeción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#835-puentes-de-alambre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.5 Puentes de alambre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#836-cambios-del-412-al-512" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.6 Cambios del 4/12 al 5/12
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-pcb-del-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 PCB del gateway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 PCB del gateway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841-que-tiene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 Qué tiene
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842-conexiones-del-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 Conexiones del ESP32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-forma-sujecion-y-puente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Forma, sujeción y puente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-lo-que-estas-placas-implican-para-las-carcasas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Lo que estas placas implican para las carcasas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-revision-de-la-version-del-5-de-diciembre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Revisión de la versión del 5 de diciembre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87-pendientes-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 Pendientes comunes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="8-pcb-del-nodo-sniffer-y-del-gateway">8. PCB del nodo sniffer y del gateway<a class="headerlink" href="#8-pcb-del-nodo-sniffer-y-del-gateway" title="Permanent link">&para;</a></h1>
+<p>Las dos placas se diseñaron en <strong>EasyEDA Standard</strong> para fabricarlas en el <strong>Laboratorio de Prototipado de
+la UNAL</strong> (Facultad de Ingeniería). Este documento explica <strong>cómo se diseñaron y por qué quedaron así</strong>,
+qué hay en cada placa y qué falta corregir antes de fabricar.</p>
+<blockquote>
+<p><strong>Estado (10 de diciembre de 2026):</strong> versión del <strong>5 de diciembre</strong> (Gerber). Antes de fabricar hay que
+resolver lo marcado con ❌ en <a href="#86-revisión-de-la-versión-del-5-de-diciembre">8.6</a>.</p>
+</blockquote>
+<h2 id="archivos">Archivos<a class="headerlink" href="#archivos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Placa</th>
+<th>Versión</th>
+<th>Archivos</th>
+<th>Dibujó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nodo sniffer</td>
+<td><strong>5/12 (actual)</strong></td>
+<td><a href="../hardware/pcb_sniffer/gerber_sniffer_2026-12-05.zip">Gerber (.zip)</a> · <a href="../img/pcb/sniffer_2026-12-05_superior.png">vista superior</a> · <a href="../img/pcb/sniffer_2026-12-05_inferior.png">cobre</a> · <a href="../img/pcb/plano_cotas_sniffer.png">plano de cotas</a></td>
+<td>juanf14</td>
+</tr>
+<tr>
+<td></td>
+<td>4/12</td>
+<td><a href="../hardware/pcb_sniffer/esquematico_sniffer_2026-12-04.pdf">Esquemático (PDF)</a> · <a href="../hardware/pcb_sniffer/pcb_sniffer_2026-12-04.pdf">PCB (PDF)</a></td>
+<td>juanf14</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td><strong>5/12 (actual)</strong></td>
+<td><a href="../hardware/pcb_gateway/gerber_gateway_2026-12-05.zip">Gerber (.zip)</a> · <a href="../img/pcb/gateway_2026-12-05_superior.png">vista superior</a> · <a href="../img/pcb/gateway_2026-12-05_inferior.png">cobre</a> · <a href="../img/pcb/plano_cotas_gateway.png">plano de cotas</a></td>
+<td>ndhg2004</td>
+</tr>
+<tr>
+<td></td>
+<td>4/12</td>
+<td><a href="../hardware/pcb_gateway/esquematico_gateway_2026-12-04.pdf">Esquemático (PDF)</a> · <a href="../hardware/pcb_gateway/pcb_gateway_2026-12-04.pdf">PCB (PDF)</a></td>
+<td>ndhg2004</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Del 5/12 solo están los <strong>Gerber</strong>; el esquemático más reciente en el repositorio es el del 4/12. Si
+  el esquemático cambió (por ejemplo, para agregar R5), hay que exportarlo de nuevo a PDF y subirlo.</li>
+<li>Las imágenes y los planos del 5/12 se generaron <strong>directamente de los Gerber</strong>, así que muestran lo
+  que se va a fabricar. La "vista de cobre" está <strong>vista desde abajo</strong> (espejada), como se ve al soldar.</li>
+<li>Coordenadas de este documento: en mm, con el <strong>origen en la esquina inferior izquierda</strong> de cada
+  placa y vistas desde el lado de los componentes (igual que los planos de cotas).</li>
+</ul>
+<hr />
+<h2 id="81-las-reglas-del-laboratorio-y-como-se-cumplieron">8.1 Las reglas del laboratorio y cómo se cumplieron<a class="headerlink" href="#81-las-reglas-del-laboratorio-y-como-se-cumplieron" title="Permanent link">&para;</a></h2>
+<p>El laboratorio impone las condiciones. Casi todas las decisiones de diseño salen de aquí.</p>
+<table>
+<thead>
+<tr>
+<th>Regla del laboratorio</th>
+<th>Qué se configuró en EasyEDA</th>
+<th>Medido en los Gerber del 5/12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Una sola cara</strong> (no hacen doble cara)</td>
+<td>Todo el cobre en la capa <strong>Bottom</strong>; los componentes van por Top</td>
+<td>✅ Top solo tiene pads, ninguna pista</td>
+</tr>
+<tr>
+<td><strong>Sin vías</strong></td>
+<td>No cambiar de capa en medio de una pista (EasyEDA pone una vía sola)</td>
+<td>✅ El archivo de vías está vacío en las dos</td>
+</tr>
+<tr>
+<td>Ancho mínimo de pista: 0,6 mm "o 30 th"</td>
+<td>Regla <em>Default</em> de 0,7–0,8 mm; potencia más ancha</td>
+<td>✅ Sniffer 0,65–1,5 mm · Gateway 0,7–1,3 mm</td>
+</tr>
+<tr>
+<td>Separación mínima: 0,5 mm</td>
+<td><em>Clearance</em> de 0,5 mm</td>
+<td>✅ ≈ 0,5 mm en las dos (medido con resolución de 0,05 mm)</td>
+</tr>
+<tr>
+<td>Agujeros de sujeción de 3 mm</td>
+<td>Agujeros sin metalizar en las esquinas</td>
+<td>Sniffer: 2 de Ø3,2 ✅ · Gateway: 4 de Ø2,2 ⚠️ (ver 8.6)</td>
+</tr>
+<tr>
+<td>Tamaño máximo 120 × 100 mm</td>
+<td>Contorno (<em>Board Outline</em>) dentro de ese tamaño</td>
+<td>✅ Sniffer 88,6 × 82,0 · Gateway 100,0 × 60,0</td>
+</tr>
+<tr>
+<td>Entrega</td>
+<td>PDF de Bottom y Soldermask (con espejo), Edgecut y Silkscreen, más Gerber del contorno y del taladrado, por correo con materia, profesor y carrera</td>
+<td>Pendiente (se genera al final)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ojo con la regla del ancho:</strong> el aviso del laboratorio dice "0,6 mm o 30 th", pero 30 th son 0,762 mm
+(1 th = 0,0254 mm). Por eso la regla <em>Default</em> se puso en 0,7–0,8 mm. La separación se dejó en 0,5 mm
+(no en 0,76): entre dos pines de una regleta de 2,54 mm no queda espacio para más.</p>
+<hr />
+<h2 id="82-decisiones-de-diseno-y-su-porque">8.2 Decisiones de diseño y su porqué<a class="headerlink" href="#82-decisiones-de-diseno-y-su-porque" title="Permanent link">&para;</a></h2>
+<h3 id="821-que-va-en-la-placa-y-que-va-afuera">8.2.1 Qué va en la placa y qué va afuera<a class="headerlink" href="#821-que-va-en-la-placa-y-que-va-afuera" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todo es de agujero pasante (THT)</strong> y casi todo son <strong>módulos</strong> (TP4056, XL6009, PAM8403, MPU6050, microSD) montados sobre regletas</td>
+<td>Se sueldan a mano, se pueden cambiar si se dañan y la PCB solo tiene que llevar las conexiones entre módulos</td>
+</tr>
+<tr>
+<td>En el sniffer, <strong>la Raspberry Pi, la LCD, el parlante, el portapilas y el interruptor van fuera de la placa</strong> y se conectan con regletas o cables</td>
+<td>Son las piezas que se ven o se tocan desde afuera. Su posición la decide el <strong>CAD de la carcasa</strong>; si se soldaran a la PCB, no habría forma de acomodarlas. Además, la Pi no se puede soldar a la placa</td>
+</tr>
+<tr>
+<td>El ESP32 sniffer (WROOM-32U) tampoco va en la PCB del sniffer</td>
+<td>Se comunica con la Pi por Wi-Fi (UDP), así que no necesita cables a la placa</td>
+</tr>
+<tr>
+<td>En el gateway, el <strong>ESP32 DevKit va sobre la placa</strong></td>
+<td>Es el único "cerebro" del gateway y su USB es el puerto de programación y de extracción de datos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="822-conector-a-la-raspberry-pi-112-y-no-220">8.2.2 Conector a la Raspberry Pi: 1×12 y no 2×20<a class="headerlink" href="#822-conector-a-la-raspberry-pi-112-y-no-220" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regleta <strong>U5 de 1×12</strong> solo con las 12 señales que se usan, conectada a la Pi con cables Dupont</td>
+<td>En la placa se puede escoger <strong>el orden de los pines</strong> para que las pistas no se crucen. En la Pi cada cable va a su GPIO sin importar ese orden</td>
+</tr>
+<tr>
+<td>Se descartó un conector de 2×20 con cable plano</td>
+<td>Obliga a copiar el pinout de la Pi: aparecen cruces (más puentes), ocupa más y sobran 28 pines</td>
+</tr>
+<tr>
+<td><strong>Los mismos GPIO de la protoboard</strong> que ya funciona (tabla de <a href="#832-jumpers-de-u5-a-la-raspberry-pi">8.3.2</a>)</td>
+<td>El código no cambia. La IMU sigue en el I2C por software (GPIO5/6) porque el pin 3 de la Pi está desoldado (<a href="../02_hardware_y_conexiones/#pines-de-la-placa-que-no-se-pueden-usar">2. Hardware</a>)</td>
+</tr>
+<tr>
+<td>Regleta <strong>U6 de 1×12</strong> para la LCD, sin DB0–DB3</td>
+<td>La LCD trabaja en modo de 4 bits, como en la protoboard. Ojo: el cable no va "derecho", porque el pin 7 de U6 (DB4) va al pin 11 de la LCD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="823-pads-pistas-y-cobre">8.2.3 Pads, pistas y cobre<a class="headerlink" href="#823-pads-pistas-y-cobre" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Valor</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agujero de las regletas</td>
+<td>1,0 mm (sniffer: 1,05 mm)</td>
+<td>El pin cuadrado de 0,64 mm (≈ 0,9 mm de diagonal) entra sin forzar</td>
+</tr>
+<tr>
+<td>Pad de las regletas</td>
+<td>Redondo de 1,8 mm; el <strong>pin 1</strong> marcado (en U5 y U6, con un recuadro en la serigrafía)</td>
+<td>Los agujeros del laboratorio no son metalizados, así que el pad se levanta fácil al soldar: más cobre lo sujeta mejor. Marcar el pin 1 evita conectar los Dupont al revés. Entre pads quedan 2,54 − 1,8 = 0,74 mm</td>
+</tr>
+<tr>
+<td>Pistas de señal</td>
+<td>0,65–0,7 mm</td>
+<td>Cumplen el mínimo del laboratorio y caben entre pads</td>
+</tr>
+<tr>
+<td>Pistas de potencia</td>
+<td>Sniffer: batería 1,3 mm, TP4056 → interruptor 1,5 mm, +5V y parlante 1,2 mm · Gateway: 1,3 mm (3V3: 1,0 mm)</td>
+<td>Por ahí pasa la corriente de la Pi y del audio (cerca de 1 A en la batería, estimado). Una pista ancha calienta menos y pierde menos voltaje</td>
+</tr>
+<tr>
+<td><strong>Plano de tierra</strong> en Bottom (<em>copper pour</em> conectado a GND)</td>
+<td>Toda el área libre</td>
+<td>Une todas las tierras sin pistas extra (en una cara no hay otra capa para la tierra) y el laboratorio tiene que remover menos cobre</td>
+</tr>
+<tr>
+<td><strong>Puentes de alambre</strong></td>
+<td>Pads sueltos que se unen con un cable por encima</td>
+<td>En una cara sin vías, cuando dos pistas se tienen que cruzar, una pasa por encima como cable. La lista de cada placa está en 8.3.5 y 8.4.3</td>
+</tr>
+<tr>
+<td>Nombres en la serigrafía</td>
+<td>Señales junto a los pads, "Puente", nombres del equipo y logo UNAL (gateway)</td>
+<td>Para conectar sin abrir el esquemático</td>
+</tr>
+</tbody>
+</table>
+<h3 id="824-ubicacion">8.2.4 Ubicación<a class="headerlink" href="#824-ubicacion" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Regla que se siguió</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada bloque cerca de los pines que usa (LCD junto a U6, IMU junto a SDA/SCL, filtro de audio junto a IO13)</td>
+<td>En una placa de una cara, una buena ubicación ahorra la mayoría de los puentes</td>
+</tr>
+<tr>
+<td>La cadena de potencia junta: batería → TP4056 → interruptor (→ XL6009)</td>
+<td>Las pistas gruesas quedan cortas</td>
+</tr>
+<tr>
+<td>Conectores externos hacia los bordes</td>
+<td>Los cables no pasan por encima de los módulos y estorban menos en la carcasa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="825-como-se-hizo-en-easyeda-standard-paso-a-paso">8.2.5 Cómo se hizo en EasyEDA Standard (paso a paso)<a class="headerlink" href="#825-como-se-hizo-en-easyeda-standard-paso-a-paso" title="Permanent link">&para;</a></h3>
+<p>Así se puede repetir o modificar cualquiera de las dos placas:</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué se hace</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Esquemático por bloques (IMU, LED de estado, MCU, audio, LCD, alimentación)</td>
+<td>Editor de esquemático</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cambiar lo que va fuera de la placa (Pi, LCD, parlante, batería, interruptor) por <strong>regletas</strong> <code>HDR-M-2.54_1xN</code> o borneras, y poner a cada pin una <strong>etiqueta de red</strong> (tecla <strong>N</strong>) con el mismo nombre que en el resto del esquemático</td>
+<td>Librería: <strong>Shift+F</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Revisar que ninguna red tenga un solo pin (señal de una etiqueta mal escrita)</td>
+<td><em>Design Manager → Nets</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pasar a PCB la primera vez: <strong>Diseño → Convertir esquemático a PCB</strong>. Si después cambia el esquemático: <strong>Diseño → Actualizar PCB</strong> (no volver a convertir, porque se pierde la ubicación)</td>
+<td>Esquemático</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reglas: <em>Default</em> 0,7–0,8 mm y separación 0,5 mm; reglas de potencia más anchas para +5V, GND, batería e IN_BOOST</td>
+<td><strong>Diseño → Regla de diseño</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Revisar que todas las huellas sean <strong>THT</strong> (pads <em>Multi-Layer</em> con agujero) y que coincidan con el módulo real, medido con calibrador</td>
+<td><strong>Diseño → Gestor de huellas</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Ubicar los componentes (8.2.4) y dibujar el contorno</td>
+<td>Capa <em>Board Outline</em></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Rutear <strong>solo en Bottom</strong> (tecla <strong>B</strong>; herramienta pista: <strong>W</strong>). Las <em>ratlines</em> azules desaparecen cuando la conexión queda hecha</td>
+<td>Capa inferior</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Donde no hay salida, poner un <strong>puente</strong> (dos pads con la misma red)</td>
+<td>Herramienta <strong>Pad</strong> (<strong>P</strong>)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Plano de tierra en Bottom con la red GND</td>
+<td>Herramienta <em>Copper Area</em></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Diseño → Check DRC</strong> y revisar que no quede <strong>ninguna ratline</strong> (una ratline es una conexión sin pista)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Exportar los PDF y los Gerber que pide el laboratorio y enviarlos por correo</td>
+<td><strong>Fabricación → Gerber</strong> e <strong>Imprimir/Exportar PDF</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="83-pcb-del-nodo-sniffer">8.3 PCB del nodo sniffer<a class="headerlink" href="#83-pcb-del-nodo-sniffer" title="Permanent link">&para;</a></h2>
+<p><img alt="PCB del sniffer, vista superior (5/12)" src="../img/pcb/sniffer_2026-12-05_superior.png" /></p>
+<p><img alt="Plano de cotas del sniffer" src="../img/pcb/plano_cotas_sniffer.png" /></p>
+<p>(Cobre visto desde abajo: <a href="../img/pcb/sniffer_2026-12-05_inferior.png"><code>sniffer_2026-12-05_inferior.png</code></a>.
+Esquemático del 4/12: <a href="../img/pcb_sniffer_esquematico.png"><code>pcb_sniffer_esquematico.png</code></a>.)</p>
+<h3 id="831-que-tiene">8.3.1 Qué tiene<a class="headerlink" href="#831-que-tiene" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Componentes</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conexión a la Pi</td>
+<td>U5 (1×12)</td>
+<td>Lleva +5V, GND y las señales de la LCD, la IMU, el audio y el buzzer</td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td>U6 (1×12), R4 = 220 Ω, U9 = potenciómetro 1 kΩ</td>
+<td>LCD 16×2 en modo de 4 bits; RW a GND; R4 limita la luz de fondo; U9 da el contraste</td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>P2 (MPU6050, módulo GY-521)</td>
+<td>SDA y SCL al bus I2C 3 de la Pi; AD0 e INT sin conectar (dirección 0x68)</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>Q1 = 2N2222A, <strong>R5 = 1 kΩ</strong> (nueva el 5/12), BZ1</td>
+<td>El GPIO26 activa el transistor a través de R5 y el buzzer toma la corriente de 5 V</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>R1 = 1 kΩ, R2 = 100 Ω, C1 = 330 nF, C2 = 330 nF (334J), U3 = PAM8403, H1 = parlante</td>
+<td>Filtro del PWM de GPIO13 y amplificador. Detalle en <a href="../07_audio_pam8403/">7. Audio</a></td>
+</tr>
+<tr>
+<td>Alimentación</td>
+<td>U10 = bornera de la batería, U1 = TP4056, SWITCH_POWER1 = interruptor (por cable)</td>
+<td>Celda de litio → cargador TP4056 → interruptor → elevador a 5 V (XL6009, <strong>no está en la placa</strong>: ver 8.6)</td>
+</tr>
+<tr>
+<td>Tierra extra</td>
+<td><strong>P3 (1×5), nueva el 5/12</strong></td>
+<td>Sus 5 pines están en el plano de GND: puntos de tierra para cables externos</td>
+</tr>
+<tr>
+<td>Indicador</td>
+<td>LED1 + R3 = 150 Ω</td>
+<td>LED de encendido (va directo a 5 V, no lo controla la Pi)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="832-jumpers-de-u5-a-la-raspberry-pi">8.3.2 Jumpers de U5 a la Raspberry Pi<a class="headerlink" href="#832-jumpers-de-u5-a-la-raspberry-pi" title="Permanent link">&para;</a></h3>
+<p>El pin 1 de U5 es el de abajo en la placa (tiene un recuadro en la serigrafía).</p>
+<table>
+<thead>
+<tr>
+<th>U5</th>
+<th>Señal</th>
+<th>Pin físico de la Pi</th>
+<th>GPIO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+5V</td>
+<td>4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RS (LCD)</td>
+<td>11</td>
+<td>17</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DB4 (LCD)</td>
+<td>13</td>
+<td>27</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DB5 (LCD)</td>
+<td>15</td>
+<td>22</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DB6 (LCD)</td>
+<td>16</td>
+<td>23</td>
+</tr>
+<tr>
+<td>6</td>
+<td>E (LCD)</td>
+<td>12</td>
+<td>18</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DB7 (LCD)</td>
+<td>18</td>
+<td>24</td>
+</tr>
+<tr>
+<td>8</td>
+<td>SDA (IMU)</td>
+<td>29</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>SCL (IMU)</td>
+<td>31</td>
+<td>6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>IO13 (audio)</td>
+<td>33</td>
+<td>13</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Base (buzzer)</td>
+<td>37</td>
+<td>26</td>
+</tr>
+<tr>
+<td>12</td>
+<td>GND</td>
+<td>39</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Son los mismos pines del <a href="../img/conexiones_raspberry.png">diagrama de conexiones</a>, así que el código no
+cambia. Para el segundo GND que recomendaba la revisión del 4/12, se puede llevar un cable de <strong>un pin
+de P3 al pin 25 de la Pi</strong>.</p>
+<h3 id="833-conector-u6-a-la-lcd">8.3.3 Conector U6 a la LCD<a class="headerlink" href="#833-conector-u6-a-la-lcd" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>U6</th>
+<th>Pin de la LCD</th>
+<th>Conexión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>VSS</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>2</td>
+<td>VDD</td>
+<td>+5V</td>
+</tr>
+<tr>
+<td>3</td>
+<td>V0</td>
+<td>Cursor del potenciómetro U9</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RS</td>
+<td>U5-2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>RW</td>
+<td>GND (por puente, ver 8.3.5)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>E</td>
+<td>U5-6 (por puente)</td>
+</tr>
+<tr>
+<td>7–10</td>
+<td>D4–D7</td>
+<td>U5-3, 4, 5, 7</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A (luz +)</td>
+<td>+5V a través de R4 (220 Ω)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>K (luz −)</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<h3 id="834-forma-y-sujecion">8.3.4 Forma y sujeción<a class="headerlink" href="#834-forma-y-sujecion" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Forma en L</strong>, de 88,6 × 82,0 mm. La esquina inferior izquierda (40,1 × 50,3 mm) no tiene placa: ahí
+  no hay componentes, y ese hueco queda libre dentro de la carcasa. <em>(Motivo exacto por confirmar con
+  quien la dibujó.)</em></li>
+<li><strong>Dos agujeros de Ø3,2 mm</strong> (tornillo M3), en (42,4 ; 2,3) y (86,5 ; 2,4). Los dos están abajo; la
+  parte de arriba, donde va la IMU, no tiene agujeros (ver 8.6).</li>
+</ul>
+<h3 id="835-puentes-de-alambre">8.3.5 Puentes de alambre<a class="headerlink" href="#835-puentes-de-alambre" title="Permanent link">&para;</a></h3>
+<p>Se sacaron de los Gerber, revisando qué pads quedan unidos por cobre. Coordenadas en mm.</p>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>De</th>
+<th>A</th>
+<th>Largo aprox.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio (INPUT)</td>
+<td>Pad junto a C2 (83,4 ; 58,7)</td>
+<td>Pad junto a U3, entrada L (18,5 ; 57,8)</td>
+<td>65 mm</td>
+</tr>
+<tr>
+<td>E (LCD)</td>
+<td>Pad junto a U5 (43,4 ; 30,2)</td>
+<td>Pad junto a U6 (66,5 ; 31,4)</td>
+<td>23 mm</td>
+</tr>
+<tr>
+<td>Base (buzzer)</td>
+<td>Pad junto a U5 (53,8 ; 46,7)</td>
+<td>Pad junto a R5 (44,2 ; 10,9)</td>
+<td>37 mm</td>
+</tr>
+<tr>
+<td>RW (LCD) a GND</td>
+<td>Pad junto a U6 (67,3 ; 27,4)</td>
+<td>Uno de los pads de GND sueltos: (75,6 ; 39,1) o (83,1 ; 29,9)</td>
+<td>14–16 mm</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>El pad de R5 del lado izquierdo (44,2 ; 7,8) no tiene ninguna pista</strong>, y el pad de puente de la
+señal Base (44,2 ; 10,9) tampoco llega a R5. Parece que falta esa pista de unos 3 mm (en EasyEDA se
+vería como una <em>ratline</em>). Ver 8.6.</p>
+<h3 id="836-cambios-del-412-al-512">8.3.6 Cambios del 4/12 al 5/12<a class="headerlink" href="#836-cambios-del-412-al-512" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cambio</th>
+<th>Corrige</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se agregó <strong>R5 = 1 kΩ</strong> entre la señal Base y Q1</td>
+<td>❌ 1 de la revisión del 4/12 (faltaba la resistencia de base)</td>
+</tr>
+<tr>
+<td>Se agregó <strong>P3</strong>, una regleta de 5 pines de GND</td>
+<td>⚠️ 6 (un solo GND en U5), si se usa un pin de P3 como segundo retorno a la Pi</td>
+</tr>
+<tr>
+<td>Se agregaron <strong>2 agujeros de sujeción</strong> de Ø3,2 mm</td>
+<td>⚠️ 7 (fijar la placa), en parte</td>
+</tr>
+<tr>
+<td>La serigrafía de R3 ahora dice "330R" (antes decía "R1")</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="84-pcb-del-gateway">8.4 PCB del gateway<a class="headerlink" href="#84-pcb-del-gateway" title="Permanent link">&para;</a></h2>
+<p><img alt="PCB del gateway, vista superior (5/12)" src="../img/pcb/gateway_2026-12-05_superior.png" /></p>
+<p><img alt="Plano de cotas del gateway" src="../img/pcb/plano_cotas_gateway.png" /></p>
+<p>(Cobre visto desde abajo: <a href="../img/pcb/gateway_2026-12-05_inferior.png"><code>gateway_2026-12-05_inferior.png</code></a>.
+Esquemático del 4/12: <a href="../img/pcb_gateway_esquematico.png"><code>pcb_gateway_esquematico.png</code></a>.)</p>
+<h3 id="841-que-tiene">8.4.1 Qué tiene<a class="headerlink" href="#841-que-tiene" title="Permanent link">&para;</a></h3>
+<p>Recibe los datos del nodo sniffer y los guarda en una microSD. Va en un lugar seguro, con batería.</p>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Componentes</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontrolador</td>
+<td>U1 = ESP32 DevKit V1 (30 pines), soldado a la placa</td>
+<td>Recibe los datos (a futuro por ESP-NOW) y escribe en la microSD</td>
+</tr>
+<tr>
+<td>Memoria</td>
+<td>Módulo microSD (BOB-00544), a 3,3 V</td>
+<td>Guarda los datos</td>
+</tr>
+<tr>
+<td>Indicador</td>
+<td>LED1 + R1 en GPIO2</td>
+<td>LED de estado controlado por el programa</td>
+</tr>
+<tr>
+<td>Alimentación</td>
+<td>Batería (soldada a B+ / B− del TP4056), U3 = TP4056, SWITCH_POWER (interruptor por cable), U2 = XL6009</td>
+<td>Celda de litio → cargador → interruptor → elevador a 5 V → VIN del ESP32</td>
+</tr>
+</tbody>
+</table>
+<h3 id="842-conexiones-del-esp32">8.4.2 Conexiones del ESP32<a class="headerlink" href="#842-conexiones-del-esp32" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>GPIO del ESP32</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MOSI</td>
+<td>23</td>
+<td>DI de la microSD</td>
+</tr>
+<tr>
+<td>MISO</td>
+<td>19</td>
+<td>DO de la microSD</td>
+</tr>
+<tr>
+<td>SCK</td>
+<td>18</td>
+<td>SCK de la microSD</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>5</td>
+<td>CS de la microSD</td>
+</tr>
+<tr>
+<td>LED de estado</td>
+<td>2</td>
+<td>LED1 → R1 → GND (por puente)</td>
+</tr>
+<tr>
+<td>3V3</td>
+<td>—</td>
+<td>VCC de la microSD</td>
+</tr>
+<tr>
+<td>VIN</td>
+<td>—</td>
+<td>+5V del XL6009</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>—</td>
+<td>GND común (el GND del lado izquierdo; el del lado derecho queda sin pista, lo une el DevKit por dentro)</td>
+</tr>
+</tbody>
+</table>
+<p>Los pines 23, 19, 18 y 5 son el SPI por defecto del ESP32 (VSPI), así que la librería <code>SD</code> de Arduino
+los usa sin configurar nada más.</p>
+<h3 id="843-forma-sujecion-y-puente">8.4.3 Forma, sujeción y puente<a class="headerlink" href="#843-forma-sujecion-y-puente" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Rectangular de 100,0 × 60,0 mm</strong>, con <strong>4 agujeros de Ø2,2 mm</strong> (tornillo M2) a unos 1,5 mm de
+  cada borde.</li>
+<li><strong>Un puente de alambre</strong> entre los dos pads marcados "Puente": (42,4 ; 32,4) y (41,2 ; 15,8), unos
+  17 mm. Une R1 (LED) con GND.</li>
+<li><strong>Sin cambios visibles</strong> frente a la versión del 4/12.</li>
+</ul>
+<hr />
+<h2 id="85-lo-que-estas-placas-implican-para-las-carcasas">8.5 Lo que estas placas implican para las carcasas<a class="headerlink" href="#85-lo-que-estas-placas-implican-para-las-carcasas" title="Permanent link">&para;</a></h2>
+<p>Las carcasas ya están diseñadas: ver <a href="../09_carcasas/">9. Carcasas</a>. Lo más importante que sale de las
+placas:</p>
+<ul>
+<li><strong>El USB del TP4056 queda adentro en las dos placas</strong>: en el sniffer, a ~12 mm del borde derecho y
+  detrás de LED1 y R3; en el gateway, mirando hacia el XL6009. Para cargar desde afuera hay que llevar
+  un cable desde los pads de entrada del TP4056 (+5V y −) a un puerto en la carcasa, o usar una extensión.</li>
+<li>En el sniffer, la IMU está en la parte de arriba, que <strong>no tiene agujeros</strong>: la carcasa tiene que
+  sostener esa zona para que la placa no vibre.</li>
+<li>En el gateway, la tarjeta microSD entra por abajo del módulo, a 12,8 mm del borde inferior de la placa.</li>
+</ul>
+<hr />
+<h2 id="86-revision-de-la-version-del-5-de-diciembre">8.6 Revisión de la versión del 5 de diciembre<a class="headerlink" href="#86-revision-de-la-version-del-5-de-diciembre" title="Permanent link">&para;</a></h2>
+<p><strong>❌ Corregir antes de fabricar</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Placa</th>
+<th>Problema</th>
+<th>Por qué importa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sniffer</td>
+<td><strong>Falta la pista entre R5 y el puente de la señal Base</strong> (ver 8.3.5)</td>
+<td>Sin esa pista, el GPIO26 no llega al transistor y el buzzer no suena</td>
+<td>Abrir la PCB en EasyEDA y revisar si queda alguna <em>ratline</em>. Si es así, trazar la pista (≈ 3 mm) o poner el puente directo hasta el pad de R5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sniffer</td>
+<td><strong>El XL6009 no está en la placa</strong>: el pad de salida del interruptor (IN_BOOST) queda suelto y la red <strong>+5V no tiene por dónde recibir energía</strong></td>
+<td>Si no se define, la placa no tiene alimentación de 5 V</td>
+<td>Definir si el XL6009 va por cable (y entonces agregar un conector para su salida a +5V) o si se le pone su huella en la placa</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Las dos</td>
+<td><strong>XL6009 con una sola celda</strong></td>
+<td>El datasheet del XL6009 da una entrada de 5 V a 32 V; una celda de litio da 3,0–4,2 V. Algunos vendedores dicen 3 V, pero el fabricante no lo garantiza. Con la Pi (estimado 0,3–0,6 A a 5 V, casi 1 A en la batería) el voltaje puede caer o la Pi se puede reiniciar</td>
+<td>Medir con la carga real y la batería a ~3,5 V, o cambiarlo por un elevador hecho para una celda de litio (tipo power bank, 5 V y ≥ 2 A)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sniffer</td>
+<td><strong>La serigrafía dice 330R</strong> en R1, R2, R3 y R4</td>
+<td>Si se suelda lo que dice la placa, el divisor del audio pasa de 0,091 a 0,5: entran ~0,8 V pico al PAM8403 (límite ~0,3 V) y <strong>el audio se distorsiona</strong></td>
+<td>Corregir los textos o soldar con la lista del esquemático: R1 = 1 kΩ, R2 = 100 Ω, R3 = 150 Ω, R4 = 220 Ω</td>
+</tr>
+</tbody>
+</table>
+<p><strong>⚠️ Revisar</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Placa</th>
+<th>Qué</th>
+<th>Por qué</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Sniffer</td>
+<td>La MPU6050 va a <strong>5 V</strong> (en la protoboard está a 3,3 V)</td>
+<td>El GY-521 trae regulador a 3,3 V y normalmente sus pull-up van a esos 3,3 V (estimado; depende del módulo)</td>
+<td>Medir SDA en reposo con todo a 5 V: debe dar <strong>≤ 3,3 V</strong>. Si da 5 V, alimentar la IMU con 3,3 V</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sniffer</td>
+<td>Siguen faltando los condensadores del PAM8403</td>
+<td>La guía del audio pide 100 µF + 100 nF junto al módulo para evitar zumbidos</td>
+<td>Agregarlos al lado de U3, entre +5V y GND (o soldarlos en los pines del módulo)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sniffer</td>
+<td>Vibración junto a la IMU, y la parte de arriba sin agujeros</td>
+<td>El parlante y el buzzer comparten placa con un sensor que detecta ~15 mg</td>
+<td>Agregar 1 o 2 agujeros arriba, o que la carcasa apoye esa zona. Comprobar que la alarma no dispare eventos</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sniffer</td>
+<td>Puente de audio de 65 mm</td>
+<td>Un cable largo con la señal de audio puede recoger ruido</td>
+<td>Cable corto, pegado a la placa y lejos de las pistas de potencia</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sniffer</td>
+<td>H1 (parlante) tiene pads de 0,65 mm a 1,27 mm</td>
+<td>Son pequeños para el cable del parlante</td>
+<td>Soldar cable delgado o cambiar a una huella de 2,54 mm</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sniffer</td>
+<td>Consumo fijo</td>
+<td>LED1: (5 − 2) V / 150 Ω ≈ 20 mA siempre. U9 de 1 kΩ entre 5 V y GND: 5 mA</td>
+<td>Con batería: R3 de 1 kΩ (≈ 3 mA) y potenciómetro de 10 kΩ (0,5 mA)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sniffer</td>
+<td>C2</td>
+<td>El esquemático usa 330 nF y la guía del audio, 1 µF. Con 330 nF el corte de graves queda en ~24 Hz, lo cual está bien para voz</td>
+<td>Escoger un valor y dejar igual la guía y el esquemático</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Gateway</td>
+<td>Agujeros de Ø2,2 mm a ~1,5 mm del borde</td>
+<td>El laboratorio pide 3 mm, y entre el agujero y el borde quedan ~0,4 mm de material, que se puede romper</td>
+<td>Pasarlos a Ø3,2 mm y alejarlos del borde, o fijar la placa con la carcasa (guías o pestañas)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Gateway</td>
+<td>Elevar a 5 V y luego bajar a 3,3 V con el regulador del DevKit desperdicia energía</td>
+<td>Eficiencia aproximada: 0,85 × 3,3 / 5 ≈ 56 % (estimado)</td>
+<td>Opcional, si importa la autonomía: un regulador LDO de baja caída de la batería al pin 3V3 (≈ 3,3 / 3,7 ≈ 89 %)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Gateway</td>
+<td>R1 = 150 Ω en el esquemático y 220 en la serigrafía</td>
+<td>Con 3,3 V las dos sirven (≈ 9 mA o ≈ 6 mA)</td>
+<td>Dejar el mismo valor en los dos</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Gateway</td>
+<td>Plano de tierra debajo de la antena del ESP32</td>
+<td>El cobre bajo la antena reduce el alcance, y eso importa para ESP-NOW</td>
+<td>Quitar el cobre en esa zona (borde superior de U1) o dejar que la antena sobresalga del borde</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Gateway</td>
+<td>USB y batería a la vez</td>
+<td>Al programar por USB, la salida del XL6009 y el USB llegan al mismo riel de 5 V (depende de si el DevKit tiene diodo; estimado)</td>
+<td>Apagar el interruptor de la batería mientras se programa</td>
+</tr>
+<tr>
+<td>ℹ️ 17</td>
+<td>Gateway</td>
+<td>GPIO2 y GPIO5 son pines de arranque del ESP32</td>
+<td>El LED a GND mantiene GPIO2 en bajo, que es lo correcto para poder programarlo</td>
+<td>Ninguno; no cambiar ese LED a una resistencia hacia 3,3 V</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Al probar las placas:</strong>
+- <strong>Ajustar el XL6009 a 5,0–5,1 V con su potenciómetro ANTES de conectar la Pi o el ESP32.</strong> Estos
+  módulos vienen ajustados a cualquier voltaje.
+- <strong>No conectar al mismo tiempo</strong> el cargador USB de la Pi (<code>PWR IN</code>) y el +5V de la placa del sniffer:
+  serían dos fuentes en el mismo riel, y el pin 4 no tiene la protección de la entrada USB.</p>
+<hr />
+<h2 id="87-pendientes-comunes">8.7 Pendientes comunes<a class="headerlink" href="#87-pendientes-comunes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Correr <strong>Diseño → Check DRC</strong> y confirmar que no queda ninguna <em>ratline</em> antes de exportar.</li>
+<li>Revisar que todos los símbolos de tierra (hay dos estilos en los esquemáticos) estén en la misma red
+  <code>GND</code>.</li>
+<li>Exportar el esquemático del 5/12 a PDF y subirlo junto con los Gerber.</li>
+<li><strong>Hora de los datos:</strong> ni la Pi Zero 2 W ni el ESP32 tienen reloj con batería, y sin internet la
+  hora se pierde al apagarse. Si las marcas de tiempo importan, agregar un módulo RTC (por ejemplo,
+  DS3231). En el gateway iría en el I2C libre (GPIO21/22). En la Pi, el DS3231 usa la misma dirección
+  que la MPU6050 (0x68), así que habría que pasar la IMU a 0x69 (AD0 a 3,3 V).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

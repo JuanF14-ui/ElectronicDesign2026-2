@@ -1,0 +1,1680 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto final del curso de Diseño Electrónico">
+      
+      
+      
+        <link rel="canonical" href="https://juanf14-ui.github.io/ElectronicDesign2026-2/06_proximos_pasos/">
+      
+      
+        <link rel="prev" href="../05_guia_de_uso/">
+      
+      
+        <link rel="next" href="../07_audio_pam8403/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Próximos pasos - Proyecto Final - Diseño Electrónico 2026-2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-agentes-de-ia-y-proximos-pasos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-header__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyecto Final - Diseño Electrónico 2026-2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Próximos pasos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01_vision_general/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bitacora/2026-11-22/" class="md-tabs__link">
+          
+  
+  
+  Bitácora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_hardware_y_conexiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware y conexiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_codigos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Códigos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../04_pruebas_y_resultados/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pruebas y resultados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05_guia_de_uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Próximos pasos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_audio_pam8403/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Audio PAM8403
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../08_pcb/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PCB
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../09_carcasas/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Carcasas
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-nav__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Proyecto Final - Diseño Electrónico 2026-2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bitácora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 (noche) y 23 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 24 a 26 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 29 de noviembre a 4 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-25.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 6 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 10 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 11 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_hardware_y_conexiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware y conexiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_codigos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Códigos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_pruebas_y_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_guia_de_uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Próximos pasos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Próximos pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-los-dos-agentes-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Los dos agentes del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-decision-sobre-el-agente-ia-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Decisión sobre el Agente IA 1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Decisión sobre el Agente IA 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-a-como-recolectar-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase A: cómo recolectar los datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-papel-de-picoclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Papel de PicoClaw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_audio_pam8403/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio PAM8403
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_carcasas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcasas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-los-dos-agentes-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Los dos agentes del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-decision-sobre-el-agente-ia-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Decisión sobre el Agente IA 1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Decisión sobre el Agente IA 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-a-como-recolectar-los-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase A: cómo recolectar los datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-papel-de-picoclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Papel de PicoClaw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="6-agentes-de-ia-y-proximos-pasos">6. Agentes de IA y próximos pasos<a class="headerlink" href="#6-agentes-de-ia-y-proximos-pasos" title="Permanent link">&para;</a></h1>
+<h2 id="61-los-dos-agentes-del-proyecto">6.1 Los dos agentes del proyecto<a class="headerlink" href="#61-los-dos-agentes-del-proyecto" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Tarea</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agente IA 1: vigía sísmico</strong></td>
+<td>Decidir si un evento de la IMU es un sismo o actividad humana (golpes, pasos, puertas)</td>
+<td>Hoy funciona con reglas (STA/LTA + duración sobre umbral). Falta el modelo entrenado</td>
+</tr>
+<tr>
+<td><strong>Agente IA 2: conteo de dispositivos</strong></td>
+<td>Estimar cuántos celulares distintos hay, aunque cambien de MAC</td>
+<td>Hoy funciona con reglas (persistencia + agrupación por RSSI). Falta la huella de Information Elements</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando los dos funcionen por separado, se unen en el nodo sniffer.</p>
+<p>Lo que convierte a cada uno en un <strong>agente</strong> es el ciclo percibir → decidir → actuar:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Agente 1 (sismo)</th>
+<th>Agente 2 (dispositivos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percibe</td>
+<td>IMU a 50 Hz</td>
+<td>Tramas Wi-Fi del ESP32</td>
+</tr>
+<tr>
+<td>Decide</td>
+<td>Modelo: sismo / no sismo</td>
+<td>Agrupa MAC y estima el número de equipos</td>
+</tr>
+<tr>
+<td>Actúa</td>
+<td>Alarma (buzzer), guarda el evento y, a futuro, envía los datos al gateway</td>
+<td>Pitido por celular nuevo, guarda el conteo</td>
+</tr>
+<tr>
+<td>Aprende</td>
+<td>Cada evento etiquetado alimenta el reentrenamiento</td>
+<td>Se ajustan umbrales con las pruebas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="62-decision-sobre-el-agente-ia-1">6.2 Decisión sobre el Agente IA 1<a class="headerlink" href="#62-decision-sobre-el-agente-ia-1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>¿Sirve?</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SeisBench / EQTransformer / PhaseNet</td>
+<td>❌ Solo como referencia</td>
+<td>Entrenados con sismómetros profesionales (ruido miles de veces menor que el MEMS), ventanas de 30–60 s a 100 Hz y PyTorch, demasiado pesado para 512 MB</td>
+</tr>
+<tr>
+<td><strong>Método MyShake</strong> (Kong et al., 2016)</td>
+<td>✅ Base del agente</td>
+<td>Resolvió el mismo problema con acelerómetros de celulares: rasgos simples y una red neuronal diminuta (3-5-1)</td>
+</tr>
+<tr>
+<td><strong>Modelo pequeño propio</strong> (árbol de decisión o regresión logística)</td>
+<td>✅ Lo más seguro</td>
+<td>Se entrena en el PC con scikit-learn y en la Pi queda como reglas o pesos, sin librerías pesadas</td>
+</tr>
+<tr>
+<td>PicoClaw como detector</td>
+<td>❌</td>
+<td>Depende de Gemini (internet); con modelos locales no alcanzan los 512 MB (estimado); proyecto en etapa temprana</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rasgos que calculará el modelo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Origen</th>
+<th>Qué distingue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IQR de la aceleración</td>
+<td>MyShake</td>
+<td>Amplitud típica</td>
+</tr>
+<tr>
+<td>Cruces por cero por segundo</td>
+<td>MyShake</td>
+<td>Frecuencia: golpes vs. vaivén</td>
+</tr>
+<tr>
+<td>CAV (velocidad absoluta acumulada)</td>
+<td>MyShake</td>
+<td>Energía total</td>
+</tr>
+<tr>
+<td>Duración y fracción sobre umbral</td>
+<td>Ya implementado</td>
+<td>Golpe aislado vs. sostenido</td>
+</tr>
+<tr>
+<td>Factor de cresta (pico ÷ RMS)</td>
+<td>Propuesto</td>
+<td>Golpes repetidos: picos aislados muy altos</td>
+</tr>
+<tr>
+<td>Número de picos separados</td>
+<td>Propuesto</td>
+<td>Golpes seguidos (hoy dan falsa alerta)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plan de trabajo:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Trabajo</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Grabar</td>
+<td>Guardar la señal cruda de cada evento (5 s antes del disparo hasta 2 s después del final)</td>
+<td>Pi</td>
+</tr>
+<tr>
+<td>B. Etiquetar</td>
+<td>Clases: sacudida, golpe, golpes repetidos, caminar, puerta, objeto que cae, sensor movido. Unos 20–30 ejemplos por clase (estimado)</td>
+<td>Pi o Telegram</td>
+</tr>
+<tr>
+<td>C. Entrenar</td>
+<td>Calcular rasgos, entrenar 2–3 modelos pequeños, validación cruzada y matriz de confusión</td>
+<td>PC</td>
+</tr>
+<tr>
+<td>D. Integrar</td>
+<td>Copiar el modelo elegido al programa de la Pi</td>
+<td>Pi</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fase-a-como-recolectar-los-datos">Fase A: cómo recolectar los datos<a class="headerlink" href="#fase-a-como-recolectar-los-datos" title="Permanent link">&para;</a></h3>
+<p><strong>Avance (22 nov):</strong> 15 sacudidas y 20 golpes grabados (<a href="../04_pruebas_y_resultados/">P14</a>). Faltan
+<code>golpes_repetidos</code> (la clase más importante) y el resto.</p>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Meta</th>
+<th>Grabados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sacudida</code></td>
+<td>30</td>
+<td>15 (+2 por confirmar)</td>
+</tr>
+<tr>
+<td><code>golpe</code></td>
+<td>30</td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>golpes_repetidos</code></td>
+<td>30</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>caminar</code></td>
+<td>los que salgan</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>puerta</code></td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>objeto_cae</code></td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>sensor_movido</code></td>
+<td>15</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>El grabador está en <code>crowdia_integrado.py</code> (desde la v4). Protocolo propuesto (cantidades estimadas):</p>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Cómo producirla</th>
+<th>Eventos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sacudida</code></td>
+<td>Empujar la mesa de lado a lado de forma continua 3–10 s. Variar fuerza (suave/fuerte), ritmo (lento 1–2 vaivenes por segundo / rápido 3–5) y dirección</td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>golpe</code></td>
+<td>Un golpe seco. Variar fuerza y sitio de la mesa</td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>golpes_repetidos</code></td>
+<td>Series de 3 a 8 golpes con ritmos distintos</td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>caminar</code></td>
+<td>Caminar fuerte o saltar junto a la mesa (puede que no siempre dispare)</td>
+<td>Los que salgan</td>
+</tr>
+<tr>
+<td><code>puerta</code></td>
+<td>Cerrar una puerta o un cajón cerca</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>objeto_cae</code></td>
+<td>Dejar caer un libro sobre la mesa o el piso</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>sensor_movido</code></td>
+<td>Inclinar o mover el sensor o la protoboard</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas para que los datos sirvan:
+1. <strong>Una clase por sesión:</strong> <code>python3 crowdia_integrado.py --etiqueta CLASE</code>.
+2. <strong>Esperar 15–20 s entre eventos</strong> para que queden separados y el ruido de fondo se estabilice.
+3. <strong>Sensor fijo</strong> y en el mismo lugar en todas las sesiones.
+4. Si algo sale distinto a lo planeado (por ejemplo, un golpe de más), anotar la hora y corregir
+   después con <code>python3 etiquetar.py --todas</code>.
+5. Revisar el avance con <code>python3 etiquetar.py --resumen</code>.</p>
+<p>Para la fase C, el entrenamiento puede hacerse en la misma Pi con scikit-learn
+(<code>sudo apt install python3-sklearn</code>), lo que evita tener que copiar los datos al PC. Con unos cientos
+de eventos el entrenamiento de un modelo pequeño debería tardar poco (estimado).</p>
+<h2 id="63-papel-de-picoclaw">6.3 Papel de PicoClaw<a class="headerlink" href="#63-papel-de-picoclaw" title="Permanent link">&para;</a></h2>
+<p>PicoClaw es un asistente de IA (Gemini) instalado en la Pi, con el que se habla por Telegram. Puede
+leer y escribir archivos, ejecutar comandos y programar tareas
+(<a href="https://pkg.go.dev/github.com/sipeed/picoclaw@v0.2.3">documentación</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>¿Necesita internet?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asistente de desarrollo (crear y ejecutar scripts)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Etiquetar eventos por Telegram durante las pruebas</td>
+<td>Sí (solo en pruebas)</td>
+</tr>
+<tr>
+<td>Resumir los datos guardados</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Avisar a rescatistas si en campo hubiera internet</td>
+<td>Sí; el sistema debe funcionar igual sin él</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seguridad:</strong> su documentación reporta vulnerabilidades (entre ellas inyección de comandos en la
+herramienta <code>exec</code>) y la consola web no tiene contraseña. Por eso: mantener <code>allow_from</code> solo con el
+ID de Telegram autorizado, dejar <code>restrict_to_workspace</code> activado, no exponer la consola web y
+<strong>nunca</strong> darle control de la alarma.</p>
+<h2 id="64-pendientes">6.4 Pendientes<a class="headerlink" href="#64-pendientes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pendiente</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agente IA 1, fase A: corregir los 2 eventos dudosos de las 23:39 y grabar <strong>golpes repetidos</strong> y las demás clases (ver P14)</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Repetir las pruebas del sismómetro con la regla de alerta corregida (P16)</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>PCB del sniffer: pista que falta entre R5 y el puente de la señal Base, dónde va el XL6009 y valores de la serigrafía; las dos: XL6009 con una celda (<a href="../08_pcb/#86-revisión-de-la-versión-del-5-de-diciembre">8.6</a>)</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Carcasas: medir el marco de la LCD y el parlante, probar el USB del cargador y del ESP32 e imprimir una primera versión (<a href="../09_carcasas/#98-qué-falta-comprobar">9.8</a>)</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Llenar el registro de pruebas del audio (la voz ya está integrada en <code>crowdia_integrado_v2.py</code>)</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>Hacer que <code>etiquetar.py</code> use la carpeta de eventos de la v6 (<code>~/.picoclaw/workspace/crowdia/eventos</code>)</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Agente IA 2: huella de Information Elements en el ESP32</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Cambiar el enlace UDP/hotspot por <strong>ESP-NOW</strong> (sin router) y construir el gateway (ESP32 + microSD)</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Envío por broadcast o IP fija, para no reprogramar el ESP32 cada vez que cambia la IP</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Nodos satélite (3+ ESP32) para trilateración</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>Etapa de potencia con baterías y medición de consumo</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>BOM con referencias, precios y proveedores</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Registrar el transistor y la resistencia del buzzer, y si es activo o pasivo</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>Identificar el equipo con MAC fija F8:43:EF:AA:25:E0</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>Subir al repo los scripts que quedaron en <code>~/.picoclaw/workspace/</code></td>
+<td>Baja</td>
+</tr>
+<tr>
+<td><strong>Cambiar las claves Wi-Fi</strong> que quedaron en el historial público del repositorio</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Red por cable USB (modo gadget) para tener acceso sin Wi-Fi</td>
+<td>Baja</td>
+</tr>
+<tr>
+<td>Verificar con el SGC los datos del sismo del 10-ago-2026 usado como motivación</td>
+<td>Media</td>
+</tr>
+</tbody>
+</table>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Allen, R. (1978). Automatic earthquake recognition and timing from single traces. <em>BSSA</em>.</li>
+<li>Kong, Q., Allen, R. M., Schreier, L. y Kwon, Y.-W. (2016). MyShake: A smartphone seismic network for earthquake early warning and beyond. <em>Science Advances</em>.</li>
+<li>Trnkoczy, A. Understanding and parameter setting of STA/LTA trigger algorithm. <em>New Manual of Seismological Observatory Practice (NMSOP)</em>.</li>
+<li>Wald, D. J. et al. (1999). Relationships between peak ground acceleration, peak ground velocity, and Modified Mercalli Intensity in California. <em>Earthquake Spectra</em>.</li>
+<li>Zhu, W. y Beroza, G. C. (2019). PhaseNet: a deep-neural-network-based seismic arrival-time picking method. <em>Geophysical Journal International</em>, 216(1), 261–273.</li>
+<li>Mousavi, S. M. et al. (2019). STanford EArthquake Dataset (STEAD). <em>IEEE Access</em>.</li>
+<li>Fuentes del proyecto sobre detección de víctimas y conteo por Wi-Fi/BLE: ver el planteamiento inicial (BLESeis, MDPI Sensors 22(19):7502 y 22(21):8433, de-randomización de MAC en <em>Computer Networks</em>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

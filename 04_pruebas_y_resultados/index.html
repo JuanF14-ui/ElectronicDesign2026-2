@@ -1,0 +1,2505 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto final del curso de Diseño Electrónico">
+      
+      
+      
+        <link rel="canonical" href="https://juanf14-ui.github.io/ElectronicDesign2026-2/04_pruebas_y_resultados/">
+      
+      
+        <link rel="prev" href="../03_codigos/">
+      
+      
+        <link rel="next" href="../05_guia_de_uso/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Pruebas y resultados - Proyecto Final - Diseño Electrónico 2026-2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-pruebas-y-resultados" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-header__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyecto Final - Diseño Electrónico 2026-2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pruebas y resultados
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01_vision_general/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bitacora/2026-11-22/" class="md-tabs__link">
+          
+  
+  
+  Bitácora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_hardware_y_conexiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware y conexiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_codigos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Códigos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pruebas y resultados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05_guia_de_uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_proximos_pasos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Próximos pasos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_audio_pam8403/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Audio PAM8403
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../08_pcb/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PCB
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../09_carcasas/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Carcasas
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-nav__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Proyecto Final - Diseño Electrónico 2026-2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bitácora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 (noche) y 23 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 24 a 26 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 29 de noviembre a 4 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-25.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 6 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 10 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 11 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_hardware_y_conexiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware y conexiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_codigos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Códigos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y resultados
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#p1-arranque-y-diagnostico-de-la-raspberry-pi-89-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1. Arranque y diagnóstico de la Raspberry Pi (8–9 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p2-conexion-del-sensor-por-i2c-9-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2. Conexión del sensor por I2C (9 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p3-lectura-del-sensor-con-mpu_testpy-910-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3. Lectura del sensor con mpu_test.py (9–10 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p4-sismometro-v1-10-nov-historialcrowdia_sismopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4. Sismómetro v1 (10 nov) — historial/crowdia_sismo.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p5-sismometro-v2-17-nov-historialcrowdia_sismo2py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5. Sismómetro v2 (17 nov) — historial/crowdia_sismo2.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p6-sismometro-v3-21-nov-historialcrowdia_sismo3py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6. Sismómetro v3 (21 nov) — historial/crowdia_sismo3.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p7-puesta-en-marcha-del-esp32-22-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7. Puesta en marcha del ESP32 (22 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p8-programa-integradopy-de-picoclaw-22-nov-historialintegrado_picoclawpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P8. Programa integrado.py de PicoClaw (22 nov) — historial/integrado_picoclaw.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p9-identificacion-de-mac-con-ver_macspy-22-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P9. Identificación de MAC con ver_macs.py (22 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p10-integrado-v1-22-nov-14571504-historialcrowdia_integrado_v1py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P10. Integrado v1 (22 nov, 14:57–15:04) — historial/crowdia_integrado_v1.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p11-sesion-1-con-integrado-v2-buzzer-22-nov-16221634" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P11. Sesión 1 con integrado v2 + buzzer (22 nov, 16:22–16:34)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p12-sesion-2-con-integrado-v3-22-nov-17071726-sin-protocolo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P12. Sesión 2 con integrado v3 (22 nov, 17:07–17:26, sin protocolo)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p13-prueba-controlada-22-nov-21032122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P13. Prueba controlada (22 nov, 21:03–21:22)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-recoleccion-de-datos-fase-a-del-agente-ia-1-22-nov-23392355-crowdia_integrado_v4py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14. Recolección de datos, fase A del Agente IA 1 (22 nov, 23:39–23:55) — crowdia_integrado_v4.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p15-integracion-de-la-lcd-y-cambio-de-pines-26-nov-crowdia_integrado_v5py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P15. Integración de la LCD y cambio de pines (26 nov) — crowdia_integrado_v5.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p16-pruebas-rapidas-del-programa-modular-29-nov-y-4-dic-raspberrycrowdia-v6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P16. Pruebas rápidas del programa modular (29 nov y 4 dic) — raspberry/crowdia/ v6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p17-programa-con-voz-5-dic-crowdia_integrado_v2py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P17. Programa con voz (5 dic) — crowdia_integrado_v2.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_guia_de_uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_proximos_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Próximos pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_audio_pam8403/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio PAM8403
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09_carcasas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcasas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#p1-arranque-y-diagnostico-de-la-raspberry-pi-89-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P1. Arranque y diagnóstico de la Raspberry Pi (8–9 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p2-conexion-del-sensor-por-i2c-9-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2. Conexión del sensor por I2C (9 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p3-lectura-del-sensor-con-mpu_testpy-910-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P3. Lectura del sensor con mpu_test.py (9–10 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p4-sismometro-v1-10-nov-historialcrowdia_sismopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P4. Sismómetro v1 (10 nov) — historial/crowdia_sismo.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p5-sismometro-v2-17-nov-historialcrowdia_sismo2py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P5. Sismómetro v2 (17 nov) — historial/crowdia_sismo2.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p6-sismometro-v3-21-nov-historialcrowdia_sismo3py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6. Sismómetro v3 (21 nov) — historial/crowdia_sismo3.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p7-puesta-en-marcha-del-esp32-22-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7. Puesta en marcha del ESP32 (22 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p8-programa-integradopy-de-picoclaw-22-nov-historialintegrado_picoclawpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P8. Programa integrado.py de PicoClaw (22 nov) — historial/integrado_picoclaw.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p9-identificacion-de-mac-con-ver_macspy-22-nov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P9. Identificación de MAC con ver_macs.py (22 nov)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p10-integrado-v1-22-nov-14571504-historialcrowdia_integrado_v1py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P10. Integrado v1 (22 nov, 14:57–15:04) — historial/crowdia_integrado_v1.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p11-sesion-1-con-integrado-v2-buzzer-22-nov-16221634" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P11. Sesión 1 con integrado v2 + buzzer (22 nov, 16:22–16:34)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p12-sesion-2-con-integrado-v3-22-nov-17071726-sin-protocolo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P12. Sesión 2 con integrado v3 (22 nov, 17:07–17:26, sin protocolo)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p13-prueba-controlada-22-nov-21032122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P13. Prueba controlada (22 nov, 21:03–21:22)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-recoleccion-de-datos-fase-a-del-agente-ia-1-22-nov-23392355-crowdia_integrado_v4py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14. Recolección de datos, fase A del Agente IA 1 (22 nov, 23:39–23:55) — crowdia_integrado_v4.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p15-integracion-de-la-lcd-y-cambio-de-pines-26-nov-crowdia_integrado_v5py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P15. Integración de la LCD y cambio de pines (26 nov) — crowdia_integrado_v5.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p16-pruebas-rapidas-del-programa-modular-29-nov-y-4-dic-raspberrycrowdia-v6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P16. Pruebas rápidas del programa modular (29 nov y 4 dic) — raspberry/crowdia/ v6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p17-programa-con-voz-5-dic-crowdia_integrado_v2py" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P17. Programa con voz (5 dic) — crowdia_integrado_v2.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-pendientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas pendientes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="4-pruebas-y-resultados">4. Pruebas y resultados<a class="headerlink" href="#4-pruebas-y-resultados" title="Permanent link">&para;</a></h1>
+<p>Registro cronológico de todas las pruebas: qué se hizo, qué salió, qué se concluyó y qué se cambió.
+Los datos crudos están en <a href="../datos/"><code>datos/</code></a>.</p>
+<p><strong>Resumen de resultados (para el inciso 4):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Resultado</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruido del acelerómetro en reposo</td>
+<td>1,8–4,9 mg (≈ 3 mg con buena calibración)</td>
+<td>P3, P4, P6</td>
+</tr>
+<tr>
+<td>Golpes aislados</td>
+<td>7 de 7 en P13 y 20 de 20 en P14 clasificados como golpe, sin alerta, con picos de hasta 1097 mg</td>
+<td>P13, P14</td>
+</tr>
+<tr>
+<td>Sacudidas sostenidas</td>
+<td>2 de 3 con alerta en la prueba controlada; 2 de 2 en la sesión 1; 15 de 15 en la recolección</td>
+<td>P11, P13, P14</td>
+</tr>
+<tr>
+<td>Golpes repetidos</td>
+<td>2 de 2 dieron <strong>falsa alerta</strong></td>
+<td>P13</td>
+</tr>
+<tr>
+<td>Línea base de dispositivos (sin equipos activos)</td>
+<td>0 celulares falsos</td>
+<td>P12, P13</td>
+</tr>
+<tr>
+<td>Sobreconteo por MAC aleatoria</td>
+<td>Sin agrupar: hasta +7 sobre lo real (y hasta 21 MAC en un minuto). Con agrupación: +0 a +2</td>
+<td>P11–P13</td>
+</tr>
+<tr>
+<td>Vecinos (otra casa)</td>
+<td>Llegan con −70 a −96 dBm; ninguno se contó con el umbral de −65 dBm</td>
+<td>P11</td>
+</tr>
+<tr>
+<td>Saber en qué habitación está un equipo</td>
+<td><strong>No es posible</strong> con un receptor: el RSSI se superpone (−47 a −62 dBm afuera vs. −55 a −59 adentro)</td>
+<td>P13</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="p1-arranque-y-diagnostico-de-la-raspberry-pi-89-nov">P1. Arranque y diagnóstico de la Raspberry Pi (8–9 nov)<a class="headerlink" href="#p1-arranque-y-diagnostico-de-la-raspberry-pi-89-nov" title="Permanent link">&para;</a></h2>
+<p><strong>Problema:</strong> la Pi no se conectaba al hotspot y el LED verde quedaba fijo.
+<strong>Causa:</strong> alimentación insuficiente desde el USB del PC. Con un <strong>cargador de pared</strong> en <code>PWR IN</code> se
+conectó de inmediato.</p>
+<p><strong>Diagnóstico del sistema</strong> (por el Remote shell de Raspberry Pi Connect):</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Resultado</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>free -h</code></td>
+<td>415 MiB en total, 207 MiB usados, 105 MiB de swap usados</td>
+<td>La memoria anda justa; el escritorio gráfico ocupa buena parte</td>
+</tr>
+<tr>
+<td><code>df -h /</code></td>
+<td>14 GB, 8,0 GB libres</td>
+<td>Espacio de sobra para datos</td>
+</tr>
+<tr>
+<td><code>sudo dmesg \| grep brcmfmac</code></td>
+<td>Firmware BCM43430/1, versión 7.45.96.s1</td>
+<td>No está en la lista oficial de Nexmon → el modo monitor de la Pi es incierto; se decidió capturar con ESP32</td>
+</tr>
+</tbody>
+</table>
+<h2 id="p2-conexion-del-sensor-por-i2c-9-nov">P2. Conexión del sensor por I2C (9 nov)<a class="headerlink" href="#p2-conexion-del-sensor-por-i2c-9-nov" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i2cdetect -y 1</code> (bus normal, pines 3 y 5)</td>
+<td>Tabla vacía: el sensor no respondía</td>
+</tr>
+<tr>
+<td>Revisión física</td>
+<td>Los pines 3, 7, 9 y 27 estaban <strong>desoldados</strong></td>
+</tr>
+<tr>
+<td>Bus I2C por software en GPIO23/24 (<code>dtoverlay=i2c-gpio,bus=3,...</code>)</td>
+<td><code>i2cdetect -y 3</code> mostró <strong>0x68</strong> ✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="p3-lectura-del-sensor-con-mpu_testpy-910-nov">P3. Lectura del sensor con <code>mpu_test.py</code> (9–10 nov)<a class="headerlink" href="#p3-lectura-del-sensor-con-mpu_testpy-910-nov" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Medida (sensor quieto)</th>
+<th>Valor</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aceleración X, Y, Z</td>
+<td>+0,05 / +0,04 / +0,91 a +0,94 g</td>
+<td>Z debería ser 1,00 g: desfase de −73 mg, dentro de lo que permite la hoja de datos (±80 mg)</td>
+</tr>
+<tr>
+<td>Giroscopio</td>
+<td>−1,0 / −2,2 / −0,7 °/s</td>
+<td>Desfase normal en reposo</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>24,6–25,1 °C</td>
+<td>Temperatura interna del chip</td>
+</tr>
+</tbody>
+</table>
+<h2 id="p4-sismometro-v1-10-nov-historialcrowdia_sismopy">P4. Sismómetro v1 (10 nov) — <a href="../raspberry/historial/crowdia_sismo.py"><code>historial/crowdia_sismo.py</code></a><a class="headerlink" href="#p4-sismometro-v1-10-nov-historialcrowdia_sismopy" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Vibración</th>
+<th>Pico</th>
+<th>STA/LTA</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quieto</td>
+<td>2,9 mg</td>
+<td>8,3 mg</td>
+<td>1,0</td>
+<td>Reposo</td>
+</tr>
+<tr>
+<td>Golpes en la mesa</td>
+<td>14,1 mg</td>
+<td>62,2 mg</td>
+<td>1,7</td>
+<td>Vibración</td>
+</tr>
+<tr>
+<td>Sacudida fuerte</td>
+<td>57,1 mg</td>
+<td>365,2 mg</td>
+<td>2,9</td>
+<td><strong>Vibración</strong> (nunca llegó a "POSIBLE SISMO")</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>El ruido de 2,9 mg coincide con lo esperado por la hoja de datos (400 µg/√Hz con ~44 Hz de ancho
+  de banda ≈ 3 mg; cálculo aproximado).</li>
+<li><strong>Fallo:</strong> el LTA seguía creciendo durante la sacudida y la relación STA/LTA nunca llegaba a 3.</li>
+<li><strong>Cambio:</strong> congelar el LTA durante el evento y usar los parámetros recomendados (→ v2).</li>
+</ul>
+<h2 id="p5-sismometro-v2-17-nov-historialcrowdia_sismo2py">P5. Sismómetro v2 (17 nov) — <a href="../raspberry/historial/crowdia_sismo2.py"><code>historial/crowdia_sismo2.py</code></a><a class="headerlink" href="#p5-sismometro-v2-17-nov-historialcrowdia_sismo2py" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Duración</th>
+<th>Pico</th>
+<th>Intensidad</th>
+<th>Alerta</th>
+<th>¿Correcto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sacudida</td>
+<td>6,6 s</td>
+<td>141 mg</td>
+<td>VI</td>
+<td>SÍ</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Golpe</td>
+<td>1,1 s</td>
+<td>44 mg</td>
+<td>V</td>
+<td>SÍ</td>
+<td>❌ falsa alarma</td>
+</tr>
+<tr>
+<td>Golpe</td>
+<td>0,9 s</td>
+<td>61 mg</td>
+<td>V</td>
+<td>SÍ</td>
+<td>❌ falsa alarma</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ruido medido: 4,9 mg. La calibración duraba menos de 3 s y captaba la vibración de presionar Enter.</li>
+<li><strong>Cambio:</strong> calibración de 10 s y <strong>duración mínima de 2 s</strong> para alertar (→ v3).</li>
+</ul>
+<h2 id="p6-sismometro-v3-21-nov-historialcrowdia_sismo3py">P6. Sismómetro v3 (21 nov) — <a href="../raspberry/historial/crowdia_sismo3.py"><code>historial/crowdia_sismo3.py</code></a><a class="headerlink" href="#p6-sismometro-v3-21-nov-historialcrowdia_sismo3py" title="Permanent link">&para;</a></h2>
+<p>Calibración: gravedad 0,924 g, ruido 2,3 mg, 48 Hz. Se dieron <strong>solo golpes</strong> (suaves y duros):</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Resultado</th>
+<th>¿Correcto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7,3 s, pico 187 mg</td>
+<td>sostenido, ALERTA</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>4,4 s, pico 223 mg</td>
+<td>sostenido, ALERTA</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>0,9 s, pico 41 mg</td>
+<td>golpe, sin alerta</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>4,3 s, pico 162 mg</td>
+<td>sostenido, ALERTA</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>1,0 s, pico 38 mg</td>
+<td>golpe, sin alerta</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6,7 s, pico 203 mg</td>
+<td>sostenido, ALERTA</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Causa 1:</strong> con los golpes fuertes el sensor se movía un poco; la referencia de gravedad quedaba
+  desplazada unos mg y el evento no terminaba (STA ≈ 6 mg, justo sobre el umbral de fin). La
+  "duración" medía cuánto tardaba en apagarse el promedio, no cuánto duraba la sacudida.</li>
+<li><strong>Causa 2:</strong> |a| − g casi no ve las sacudidas horizontales.</li>
+<li><strong>Cambios</strong> (→ v4): gravedad restada por eje, duración y fracción <strong>sobre umbral</strong>.</li>
+</ul>
+<h2 id="p7-puesta-en-marcha-del-esp32-22-nov">P7. Puesta en marcha del ESP32 (22 nov)<a class="headerlink" href="#p7-puesta-en-marcha-del-esp32-22-nov" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subir el sketch con la placa "Arduino Nano ESP32"</td>
+<td>Error <code>No DFU capable USB device available</code></td>
+</tr>
+<tr>
+<td>Cambiar a <strong>ESP32 Dev Module</strong></td>
+<td>Subió bien (COM13). Chip ESP32-D0WD-V3, MAC 78:1C:3C:E3:E8:38</td>
+</tr>
+<tr>
+<td>Monitor serie</td>
+<td>Conectado a <code>LuanFRed</code>, IP 10.171.170.211, enviando a 10.171.170.198:5005</td>
+</tr>
+<tr>
+<td>Receptor UDP de prueba en la Pi</td>
+<td>Llegó <code>NODO_1,2C:CF:67:9B:6D:5C,DATA,-46</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hallazgo:</strong> el primer paquete capturado fue <strong>la propia Raspberry Pi</strong>. El sistema se cuenta a sí
+mismo → se agregó la lista <code>MACS_SISTEMA</code>.</p>
+<h2 id="p8-programa-integradopy-de-picoclaw-22-nov-historialintegrado_picoclawpy">P8. Programa <code>integrado.py</code> de PicoClaw (22 nov) — <a href="../raspberry/historial/integrado_picoclaw.py"><code>historial/integrado_picoclaw.py</code></a><a class="headerlink" href="#p8-programa-integradopy-de-picoclaw-22-nov-historialintegrado_picoclawpy" title="Permanent link">&para;</a></h2>
+<p>En el cuarto había: celular Redmi (hotspot), iPhone 17, PC Acer Nitro y tablet Redmi Pad Pro.</p>
+<table>
+<thead>
+<tr>
+<th>Ventana</th>
+<th>Dispositivos contados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / 2 / 3 / 4</td>
+<td>2 / 3 / 5 / 2 (incluyendo la Pi)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>El sismómetro quedó en <strong>"EVENTO" todo el tiempo</strong> con STA/LTA de 60–70 (STA y LTA arrancaban en 0).</li>
+<li>Los conteos variaban mucho: el ESP32, conectado al hotspot, solo escucha un canal, y los equipos
+  inactivos envían pocas tramas.</li>
+</ul>
+<h2 id="p9-identificacion-de-mac-con-ver_macspy-22-nov">P9. Identificación de MAC con <code>ver_macs.py</code> (22 nov)<a class="headerlink" href="#p9-identificacion-de-mac-con-ver_macspy-22-nov" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>MAC</th>
+<th>Paquetes</th>
+<th>RSSI máx.</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2C:CF:67:9B:6D:5C</td>
+<td>80</td>
+<td>−29</td>
+<td>Raspberry Pi</td>
+</tr>
+<tr>
+<td>52:A6:1A:…, 82:70:12:…, B2:2D:1F:…</td>
+<td>8–9</td>
+<td>−32 / −33</td>
+<td>MAC aleatorias muy cerca: búsquedas de celulares (pueden ser menos de 3 equipos)</td>
+</tr>
+<tr>
+<td>3C:AF:B7:75:51:CA</td>
+<td>11</td>
+<td>−51</td>
+<td>MAC fija: la tablet (se le quitó la MAC aleatoria)</td>
+</tr>
+<tr>
+<td>5 MAC más</td>
+<td>1–5</td>
+<td>−75 a −91</td>
+<td>Débiles: equipos de los vecinos</td>
+</tr>
+</tbody>
+</table>
+<p>Más tarde se identificó la MAC del PC (94:08:53:47:F4:A1): aparece muy poco porque el PC está
+conectado al Wi-Fi de la casa, en otro canal. La MAC fija F8:43:EF:AA:25:E0 (−51 a −64 dBm) sigue sin
+identificar.</p>
+<h2 id="p10-integrado-v1-22-nov-14571504-historialcrowdia_integrado_v1py">P10. Integrado v1 (22 nov, 14:57–15:04) — <a href="../raspberry/historial/crowdia_integrado_v1.py"><code>historial/crowdia_integrado_v1.py</code></a><a class="headerlink" href="#p10-integrado-v1-22-nov-14571504-historialcrowdia_integrado_v1py" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Conteos por ventana: 2 en una primera corrida y luego 1, 2, 2, 2, 1, 2 en la segunda (filas de 8
+  columnas en <code>sesion1_dispositivos.csv</code>; por eso la ventana 1 aparece dos veces).</li>
+<li><strong>Fallo:</strong> después de sacudir la mesa, la alerta quedó <strong>pegada</strong> con vibraciones de 355–378 mg y de
+  1570–1590 mg. Esos valores corresponden a que el sensor quedó <strong>inclinado unos 20°</strong> y luego <strong>casi
+  volteado</strong>. La gravedad calibrada también cambió entre corridas (0,951 g y 0,898 g): el sensor no
+  estaba fijo.</li>
+<li><strong>Cambio</strong> (→ v2): filtro pasa-altos de la gravedad por eje, siempre activo.</li>
+</ul>
+<h2 id="p11-sesion-1-con-integrado-v2-buzzer-22-nov-16221634">P11. Sesión 1 con integrado v2 + buzzer (22 nov, 16:22–16:34)<a class="headerlink" href="#p11-sesion-1-con-integrado-v2-buzzer-22-nov-16221634" title="Permanent link">&para;</a></h2>
+<p>Datos: <a href="../datos/2026-11-22/sesion1_dispositivos.csv"><code>sesion1_dispositivos.csv</code></a> (filas de 9 columnas) y <a href="../datos/2026-11-22/sesion1_sismos.csv"><code>sesion1_sismos.csv</code></a>.</p>
+<p><strong>Sismos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Tipo</th>
+<th>Sobre umbral</th>
+<th>Pico</th>
+<th>Alerta</th>
+<th>¿Correcto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16:23:00</td>
+<td>sostenido</td>
+<td>4,2 s (64 %)</td>
+<td>1230 mg</td>
+<td>SÍ</td>
+<td>✅ sacudida</td>
+</tr>
+<tr>
+<td>16:27:35</td>
+<td>golpe</td>
+<td>0,1 s (4 %)</td>
+<td>80 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>16:33:25</td>
+<td>golpe</td>
+<td>0 s</td>
+<td>21 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>16:33:41</td>
+<td>sostenido</td>
+<td>6,2 s (73 %)</td>
+<td>750 mg</td>
+<td>SÍ</td>
+<td>✅ sacudida</td>
+</tr>
+</tbody>
+</table>
+<p>Ya no se quedó pegado. El buzzer funcionó.</p>
+<p><strong>Dispositivos:</strong>
+- Los equipos de la casa vecina (presentes en <strong>todas</strong> las ventanas, −70 a −96 dBm) <strong>no se contaron</strong>.
+- Desde las 16:24 aparecieron 2 a 6 MAC aleatorias "de un solo uso" por ventana (1–6 paquetes, señal
+  parecida). En la ventana 6, seis MAC distintas llegaron con −55 dBm: casi seguro un solo equipo.
+- Con ~4 equipos reales el sistema contó <strong>hasta 9</strong>.
+- Reprocesando estos datos con la lógica de la v3, el conteo pasa a 3, 3, 3, 4, 3, 2, 2, 3, 2, 2, 2, 2, 5.
+- <strong>Cambio</strong> (→ v3): persistencia y agrupación de MAC aleatorias.</p>
+<h2 id="p12-sesion-2-con-integrado-v3-22-nov-17071726-sin-protocolo">P12. Sesión 2 con integrado v3 (22 nov, 17:07–17:26, sin protocolo)<a class="headerlink" href="#p12-sesion-2-con-integrado-v3-22-nov-17071726-sin-protocolo" title="Permanent link">&para;</a></h2>
+<p>Datos: <a href="../datos/2026-11-22/sesion2_resumen_v3.csv"><code>sesion2_resumen_v3.csv</code></a> y <a href="../datos/2026-11-22/sesion2_sismos_v3.csv"><code>sesion2_sismos_v3.csv</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Sin agrupar</th>
+<th>Estimado (v3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Promedio por ventana</td>
+<td>4,2</td>
+<td>2,2</td>
+</tr>
+<tr>
+<td>Máximo</td>
+<td>21 (17:14)</td>
+<td>4 (17:18)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ventanas 2–6: <strong>0 celulares</strong>, con los celulares aparentemente en modo avión.</li>
+<li>Ventana 8 (17:14): <strong>28 MAC vistas y 21 sin agrupar</strong> → estimado 2. Al salir del modo avión, un
+  celular busca redes de forma intensa cambiando de MAC en cada búsqueda.</li>
+<li>Sismo a las 17:15:47: sostenido (4,6 s sobre umbral) pero <strong>sin alerta</strong>, porque solo el 15 % del
+  tiempo superó 39 mg (mínimo 20 %).</li>
+<li>No se anotaron las horas de cada acción, así que no se pudo armar la tabla de verdad → P13.</li>
+</ul>
+<h2 id="p13-prueba-controlada-22-nov-21032122">P13. Prueba controlada (22 nov, 21:03–21:22)<a class="headerlink" href="#p13-prueba-controlada-22-nov-21032122" title="Permanent link">&para;</a></h2>
+<p>Datos: <a href="../datos/2026-11-22/prueba_controlada_resumen_v3.csv"><code>prueba_controlada_resumen_v3.csv</code></a>, <a href="../datos/2026-11-22/prueba_controlada_sismos_v3.csv"><code>prueba_controlada_sismos_v3.csv</code></a> y <a href="../datos/2026-11-22/prueba_controlada_tablet_estable.csv"><code>prueba_controlada_tablet_estable.csv</code></a>.</p>
+<p><strong>Montaje:</strong> ESP32, Pi y sensor fijos. En el cuarto: tablet Redmi Pad Pro y el celular Redmi
+(hotspot, que el sistema no cuenta por ser el router). En la habitación de al lado: dos celulares y un
+Smart TV. Cada fase dura 3 ventanas de 60 s; los cambios se hicieron al aparecer el <code>[SCAN]</code> indicado.</p>
+<p><strong>Protocolo y resultados de dispositivos:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Ventanas</th>
+<th>Tablet</th>
+<th>Real*</th>
+<th>Sin agrupar</th>
+<th>Estimado</th>
+<th>Celulares estimados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Línea base</td>
+<td>1–3</td>
+<td>Modo avión</td>
+<td>1</td>
+<td>1, 1, 1</td>
+<td>1, 1, 1</td>
+<td><strong>0, 0, 0</strong></td>
+</tr>
+<tr>
+<td>2. Activa (MAC fija)</td>
+<td>4–6</td>
+<td>En uso, en ajustes de Wi-Fi</td>
+<td>2</td>
+<td>6, 7, 9</td>
+<td>2, 3, 2</td>
+<td>1, 3, 2</td>
+</tr>
+<tr>
+<td>3. En reposo</td>
+<td>7–9</td>
+<td>Pantalla apagada</td>
+<td>2</td>
+<td>4, 4, 3</td>
+<td>3, 3, 2</td>
+<td>2, 3, 2</td>
+</tr>
+<tr>
+<td>4. MAC aleatoria</td>
+<td>10–12</td>
+<td>En uso</td>
+<td>2</td>
+<td>4, 3, 4</td>
+<td>3, 3, 4</td>
+<td>2, 2, 2</td>
+</tr>
+<tr>
+<td>5. Otra habitación</td>
+<td>13–15</td>
+<td>En el cuarto de al lado</td>
+<td>1</td>
+<td>4, 3, 5</td>
+<td>1, 3, 3</td>
+<td>1, 2, 2</td>
+</tr>
+<tr>
+<td>6. Sismos</td>
+<td>16–18</td>
+<td>Modo avión</td>
+<td>1</td>
+<td>4, 3, 1</td>
+<td>3, 3, 1</td>
+<td>2, 2, 0</td>
+</tr>
+</tbody>
+</table>
+<p>*Real = 1 equipo fijo de fondo (el que aparece en la línea base) más la tablet cuando está en el cuarto.</p>
+<p><strong>RSSI de la tablet</strong> (MAC aleatoria <code>f3aee4932c0b</code>, conectada al hotspot):</p>
+<table>
+<thead>
+<tr>
+<th>Ventana</th>
+<th>Fase</th>
+<th>Dónde</th>
+<th>Paquetes</th>
+<th>RSSI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>4</td>
+<td>En el cuarto</td>
+<td>140</td>
+<td>−59</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4</td>
+<td>En el cuarto</td>
+<td>79</td>
+<td>−55</td>
+</tr>
+<tr>
+<td>13</td>
+<td>5</td>
+<td>Al lado</td>
+<td>191</td>
+<td>−53</td>
+</tr>
+<tr>
+<td>14</td>
+<td>5</td>
+<td>Al lado</td>
+<td>285</td>
+<td><strong>−47</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>5</td>
+<td>Al lado</td>
+<td>41</td>
+<td>−62</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sismos</strong> (en las fases 3 y 4 se dieron golpes seguidos "al azar"; en la fase 6, sacudidas y golpes):</p>
+<table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>Fase</th>
+<th>Tipo</th>
+<th>Sobre umbral</th>
+<th>Fracción</th>
+<th>Pico</th>
+<th>Alerta</th>
+<th>¿Correcto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:04:06</td>
+<td>1</td>
+<td>golpe</td>
+<td>0,2 s</td>
+<td>6 %</td>
+<td>142 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21:11:26</td>
+<td>3</td>
+<td>sostenido</td>
+<td>5,2 s</td>
+<td>41 %</td>
+<td>252 mg</td>
+<td>SÍ</td>
+<td>❌ golpes repetidos</td>
+</tr>
+<tr>
+<td>21:14:46</td>
+<td>4</td>
+<td>sostenido</td>
+<td>5,9 s</td>
+<td>50 %</td>
+<td>462 mg</td>
+<td>SÍ</td>
+<td>❌ golpes repetidos</td>
+</tr>
+<tr>
+<td>21:15:02</td>
+<td>4</td>
+<td>golpe</td>
+<td>0 s</td>
+<td>0 %</td>
+<td>25 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21:20:30</td>
+<td>6</td>
+<td>sostenido</td>
+<td>6,3 s</td>
+<td>21 %</td>
+<td>77 mg</td>
+<td>SÍ</td>
+<td>✅ sacudida</td>
+</tr>
+<tr>
+<td>21:20:43</td>
+<td>6</td>
+<td>golpe</td>
+<td>0,4 s</td>
+<td>14 %</td>
+<td>679 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21:20:47</td>
+<td>6</td>
+<td>golpe</td>
+<td>0,4 s</td>
+<td>14 %</td>
+<td>386 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21:20:54</td>
+<td>6</td>
+<td>golpe</td>
+<td>0,4 s</td>
+<td>14 %</td>
+<td>924 mg</td>
+<td>no</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>21:21:26</td>
+<td>6</td>
+<td>golpe</td>
+<td>0,3 s</td>
+<td>12 %</td>
+<td>732 mg</td>
+<td>no</td>
+<td>❓ posiblemente una sacudida muy corta</td>
+</tr>
+<tr>
+<td>21:21:50</td>
+<td>6</td>
+<td>sostenido</td>
+<td>7,1 s</td>
+<td>41 %</td>
+<td>110 mg</td>
+<td>SÍ</td>
+<td>✅ sacudida</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusiones de la prueba controlada:</strong>
+1. <strong>Línea base limpia:</strong> sin dispositivos activos, 0 celulares estimados.
+2. <strong>La agrupación funciona:</strong> sin agrupar el error llegó a +7; agrupado, +0 a +2 sobre lo real.
+3. <strong>"MAC fija" en Android no cambia lo que ve el sniffer:</strong> al buscar redes, la tablet usa MAC
+   aleatoria igual. La opción solo afecta la conexión a la red.
+4. <strong>No se pueden separar habitaciones con un receptor:</strong> en el cuarto de al lado la tablet llegó con
+   igual o más señal que dentro. Los 1–2 celulares de más en las fases 3 y 6 probablemente son los de
+   la habitación vecina. El sistema mide "personas en la zona", no "en este cuarto". Para ubicar se
+   necesitan nodos satélite (trilateración).
+5. <strong>Golpes aislados:</strong> bien clasificados aunque tengan picos enormes (hasta 924 mg).
+6. <strong>Golpes repetidos:</strong> la regla de duración no los distingue de un sismo → es el caso que debe
+   resolver el <strong>Agente IA 1</strong>.
+7. La intensidad de las sacudidas a mano sale muy alta (hasta IX+) porque una mesa sacudida no es el
+   suelo: la escala de Wald se aplica a la aceleración del terreno.</p>
+<h2 id="p14-recoleccion-de-datos-fase-a-del-agente-ia-1-22-nov-23392355-crowdia_integrado_v4py">P14. Recolección de datos, fase A del Agente IA 1 (22 nov, 23:39–23:55) — <a href="../raspberry/historial/crowdia_integrado_v4.py"><code>crowdia_integrado_v4.py</code></a><a class="headerlink" href="#p14-recoleccion-de-datos-fase-a-del-agente-ia-1-22-nov-23392355-crowdia_integrado_v4py" title="Permanent link">&para;</a></h2>
+<p>Datos: <a href="../datos/recoleccion_faseA_2026-11-22/"><code>datos/recoleccion_faseA_2026-11-22/</code></a> (37 eventos + <code>indice.csv</code>).
+Qué contiene cada archivo: ver el <a href="../datos/recoleccion_faseA_2026-11-22/README.md">README de esos datos</a>.</p>
+<p><strong>Objetivo:</strong> empezar a juntar ejemplos etiquetados para entrenar el Agente IA 1. Esta primera sesión
+cubre solo las dos clases más fáciles: <code>sacudida</code> (imita un sismo) y <code>golpe</code> (un golpe seco).</p>
+<p><strong>Montaje:</strong> Pi y MPU6050 fijos sobre la mesa. Se corrió el programa una vez por clase:
+<code>python3 crowdia_integrado.py --etiqueta sacudida</code> y luego <code>--etiqueta golpe</code>. Cada evento quedó
+grabado con 5 s antes del disparo y 2 s después del final, a 50 Hz.</p>
+<p><strong>Resultado de la regla actual (STA/LTA + duración sobre umbral) por clase:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th>Eventos</th>
+<th>Tipo según la regla</th>
+<th>Duración</th>
+<th>Sobre umbral</th>
+<th>Fracción</th>
+<th>Pico</th>
+<th>Alerta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sacudida</code></td>
+<td>15</td>
+<td>todos "sostenido"</td>
+<td>8,9–17,5 s (mediana 10,7)</td>
+<td>7,1–15,5 s</td>
+<td>40–70 %</td>
+<td>98–298 mg</td>
+<td><strong>15/15</strong> ✅</td>
+</tr>
+<tr>
+<td><code>golpe</code></td>
+<td>20</td>
+<td>todos "golpe/impulso"</td>
+<td>1,6–4,3 s (mediana 2,3)</td>
+<td>0–1,2 s</td>
+<td>0–20 %</td>
+<td>16–1097 mg</td>
+<td><strong>0/20</strong> ✅</td>
+</tr>
+<tr>
+<td><code>golpe</code> (dudosos)</td>
+<td>2</td>
+<td>"sostenido"</td>
+<td>16–18 s</td>
+<td>14–16 s</td>
+<td>30–53 %</td>
+<td>99–146 mg</td>
+<td>2/2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rasgos candidatos para el modelo</strong> (calculados desde el disparo; primera mirada, no es todavía el
+entrenamiento):</p>
+<table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Sacudida (mediana, rango)</th>
+<th>Golpe (mediana, rango)</th>
+<th>¿Separa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IQR de la vibración</td>
+<td>50 mg (37–68)</td>
+<td>6 mg (3–16)</td>
+<td>Sí, mucho</td>
+</tr>
+<tr>
+<td>CAV</td>
+<td>5,2 m/s (3,9–7,8)</td>
+<td>0,6 m/s (0,2–1,3)</td>
+<td>Sí, mucho</td>
+</tr>
+<tr>
+<td>Factor de cresta (pico ÷ RMS)</td>
+<td>3,0 (2,4–5,4)</td>
+<td>8,9 (4,4–12,1)</td>
+<td>Casi (se cruzan entre 4,4 y 5,4)</td>
+</tr>
+<tr>
+<td>Número de picos &gt; 39 mg</td>
+<td>26 (19–80)</td>
+<td>3 (1–11)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Cruces por cero por segundo</td>
+<td>10,5 (8,9–22,1)</td>
+<td>16,3 (8,0–24,6)</td>
+<td>No, se traslapan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observaciones:</strong>
+1. <strong>Dos eventos al inicio parecen mal etiquetados.</strong> Los de las 23:39:21 y 23:39:57 están marcados
+   como <code>golpe</code>, pero duran 16–18 s, la regla los vio como "sostenido" y todos sus rasgos se parecen a
+   los de una sacudida. Lo más probable es que fueran sacudidas de prueba hechas antes de cambiar de
+   sesión. <strong>Hay que confirmarlo y corregirlos</strong> antes de entrenar (con <code>etiquetar.py --todas</code>).
+2. <strong>Un golpe muy débil:</strong> el de las 23:50:30 tiene pico de solo 15,6 mg (casi ruido). Se deja como
+   <code>golpe</code>, pero sirve de recordatorio de que el disparo STA/LTA también se activa con eventos pequeños.
+3. <strong>Con estas dos clases la regla ya acierta 35 de 35</strong> (sin contar los dos dudosos). Esto era de
+   esperar: el problema real de la regla son los <strong>golpes repetidos</strong> (P13, 2 de 2 falsas alertas),
+   que todavía no se han grabado.
+4. Hay <strong>menos ejemplos de los planeados</strong> (15 sacudidas y 20 golpes contra 30 y 30), suficiente para
+   esta primera revisión.
+5. Los rasgos de MyShake (IQR, CAV) y los propuestos (número de picos, factor de cresta) separan bien
+   estas dos clases. Los cruces por cero no sirven solos con estos datos.</p>
+<p><strong>Siguiente:</strong> grabar <code>golpes_repetidos</code> (la clase crítica), luego <code>caminar</code>, <code>puerta</code>, <code>objeto_cae</code> y
+<code>sensor_movido</code>, y completar sacudidas hasta unas 30.</p>
+<h2 id="p15-integracion-de-la-lcd-y-cambio-de-pines-26-nov-crowdia_integrado_v5py">P15. Integración de la LCD y cambio de pines (26 nov) — <a href="../raspberry/historial/crowdia_integrado_v5.py"><code>crowdia_integrado_v5.py</code></a><a class="headerlink" href="#p15-integracion-de-la-lcd-y-cambio-de-pines-26-nov-crowdia_integrado_v5py" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> mostrar en una LCD 16×2 lo que va detectando el programa, sin depender de un PC.</p>
+<p><strong>Problema de partida:</strong> la LCD se cableó en GPIO17, 18, 27, 22, 23 y 24, y tres de esos pines ya
+estaban ocupados (GPIO17 por el buzzer y GPIO23/24 por el I2C de la MPU6050). Además, varios pines de
+la placa resultaron dañados (2, 6, 14, 22, 30, 32, 34 y 38), entre ellos casi todos los de 5 V y GND.</p>
+<p><strong>Cambios:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Antes</th>
+<th>Ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MPU6050 (I2C bus 3)</td>
+<td>GPIO23/24, pines 16/18</td>
+<td><strong>GPIO5/6, pines 29/31</strong> (nuevo <code>dtoverlay</code>)</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>GPIO17, pin 11</td>
+<td><strong>GPIO26, pin 37</strong></td>
+</tr>
+<tr>
+<td>5 V y GND</td>
+<td>Pines 2, 6 y 14</td>
+<td>Rieles de la protoboard desde los <strong>pines 4 y 39</strong></td>
+</tr>
+<tr>
+<td>LCD</td>
+<td>Solo en <code>pruebaLCD.py</code></td>
+<td>Integrada al programa principal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problemas durante la prueba:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AVISO: LCD desactivada (No module named 'luma')</code></td>
+<td>Faltaba la librería</td>
+<td><code>pip3 install luma.lcd --break-system-packages</code></td>
+</tr>
+<tr>
+<td><code>cannot import name 'bitbang_6800' from 'luma.core.interface.serial'</code></td>
+<td>Importación equivocada (venía de <code>pruebaLCD.py</code>)</td>
+<td>Importar desde <code>luma.core.interface.parallel</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resultado:</strong> ✅ el programa v5 funciona con la LCD, el sensor y el buzzer en los pines nuevos.</p>
+<h2 id="p16-pruebas-rapidas-del-programa-modular-29-nov-y-4-dic-raspberrycrowdia-v6">P16. Pruebas rápidas del programa modular (29 nov y 4 dic) — <a href="../raspberry/crowdia/"><code>raspberry/crowdia/</code></a> v6<a class="headerlink" href="#p16-pruebas-rapidas-del-programa-modular-29-nov-y-4-dic-raspberrycrowdia-v6" title="Permanent link">&para;</a></h2>
+<p>Datos: <a href="../datos/2026-11-29_pruebas_modulares/"><code>datos/2026-11-29_pruebas_modulares/</code></a>.</p>
+<p><strong>Qué se hizo:</strong> el equipo probó el programa ya dividido en módulos, sin protocolo ni etiquetas: golpes
+y sacudidas sobre la mesa y 9 ventanas de conteo de dispositivos. Los 23 eventos grabados <strong>no se
+subieron</strong> porque no tienen etiqueta y no sirven para entrenar el Agente IA 1.</p>
+<p><strong>Sismómetro (21 eventos):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo según la regla</th>
+<th>Eventos</th>
+<th>Con ALERTA en la versión probada</th>
+<th>Con ALERTA tras la corrección del 4/12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>golpe/impulso</code></td>
+<td>16</td>
+<td><strong>13</strong> (todos los de pico ≥ 50 mg)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>sostenido</code></td>
+<td>5</td>
+<td>4</td>
+<td>1 (el de 1418 mg y 84 % sobre umbral)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hallazgo:</strong> en la versión modular la alerta dependía solo del pico (≥ <code>BUZZER_MG</code> = 50 mg). Se había
+perdido la regla de duración y fracción sobre umbral, que es justo la que separa un golpe de un sismo
+(P13: 7 de 7 golpes bien clasificados; P14: 20 de 20). Por eso casi todos los golpes dieron <code>ALERTA</code>.
+Se restauró la regla (<a href="../03_codigos/">3.2.0</a>).</p>
+<p>Cuatro de los eventos <code>sostenido</code> duraron 2,4–3,5 s sobre umbral pero con solo 5–17 % del tiempo por
+encima de 39 mg. Con la regla restaurada no dan alerta. Como no tienen etiqueta, no se sabe si eran
+sacudidas cortas o golpes repetidos; ese es el tipo de caso que debe resolver el Agente IA 1.</p>
+<p><strong>Dispositivos (9 ventanas):</strong> entre 11 y 28 MAC vistas por ventana, pero solo 1–2 equipos contados
+(1 celular estimado en todas). Las demás eran débiles (&lt; −65 dBm) o del sistema.</p>
+<p><strong>Pendiente:</strong> repetir la prueba con la regla corregida, anotando qué se hizo en cada evento.</p>
+<h2 id="p17-programa-con-voz-5-dic-crowdia_integrado_v2py">P17. Programa con voz (5 dic) — <a href="../raspberry/crowdia/crowdia_integrado_v2.py"><code>crowdia_integrado_v2.py</code></a><a class="headerlink" href="#p17-programa-con-voz-5-dic-crowdia_integrado_v2py" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> comprobar el programa que junta el sismómetro, el conteo de dispositivos, la LCD, el
+buzzer y la voz por el parlante, con la regla de alerta de P13/P14.</p>
+<p><strong>Prueba previa sin hardware:</strong> se simuló el sensor (ruido de ~5 mg, una sacudida de 200 mg a 3 Hz
+durante 8 s y un golpe de 600 mg) y se enviaron paquetes UDP de prueba:</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sacudida de 8 s</td>
+<td><code>sostenido</code>, 7,9 s sobre umbral (74 %), <strong>ALERTA</strong>; voz "alerta de sismo" y luego "fin de la alerta" ✅</td>
+</tr>
+<tr>
+<td>Golpe de 574 mg</td>
+<td><code>golpe/impulso</code>, <strong>sin alerta</strong>, sin voz ✅</td>
+</tr>
+<tr>
+<td>Celular nuevo</td>
+<td>Pitido y voz "nuevo dispositivo detectado" ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prueba en la Pi (5/12):</strong> el equipo la corrió con el hardware real y <strong>todo funcionó correctamente</strong>
+(LCD, buzzer, voz, detección y conteo).</p>
+<h2 id="pruebas-pendientes">Pruebas pendientes<a class="headerlink" href="#pruebas-pendientes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Repetir la prueba controlada con <strong>dos o más celulares</strong> propios en el cuarto.</li>
+<li>Línea base larga (≥ 30 min) para caracterizar el fondo de la vecindad.</li>
+<li>Medir el consumo de corriente de la Pi y del ESP32 (para dimensionar las baterías).</li>
+<li>Fase A del Agente IA 1: grabar <code>golpes_repetidos</code>, <code>caminar</code>, <code>puerta</code>, <code>objeto_cae</code> y <code>sensor_movido</code>.</li>
+<li>Repetir P16 con la regla de alerta corregida.</li>
+<li>Llenar el registro de pruebas del audio (<a href="../07_audio_pam8403/">7. Audio</a>, sección 6).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

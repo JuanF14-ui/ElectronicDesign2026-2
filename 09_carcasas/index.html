@@ -1,0 +1,2220 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación del proyecto final del curso de Diseño Electrónico">
+      
+      
+      
+        <link rel="canonical" href="https://juanf14-ui.github.io/ElectronicDesign2026-2/09_carcasas/">
+      
+      
+        <link rel="prev" href="../08_pcb/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Carcasas - Proyecto Final - Diseño Electrónico 2026-2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-carcasas-cad" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-header__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Proyecto Final - Diseño Electrónico 2026-2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Carcasas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../01_vision_general/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bitacora/2026-11-22/" class="md-tabs__link">
+          
+  
+  
+  Bitácora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../02_hardware_y_conexiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hardware y conexiones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../03_codigos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Códigos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../04_pruebas_y_resultados/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pruebas y resultados
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../05_guia_de_uso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Guía de uso
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../06_proximos_pasos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Próximos pasos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../07_audio_pam8403/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Audio PAM8403
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../08_pcb/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PCB
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Carcasas
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Proyecto Final - Diseño Electrónico 2026-2" class="md-nav__button md-logo" aria-label="Proyecto Final - Diseño Electrónico 2026-2" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Proyecto Final - Diseño Electrónico 2026-2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JuanF14-ui/ElectronicDesign2026-2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ElectronicDesign2026-2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bitácora
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 22 (noche) y 23 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-11-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 24 a 26 de noviembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 29 de noviembre a 4 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-25.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 6 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 10 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bitacora/2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitácora · 11 de diciembre de 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_hardware_y_conexiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware y conexiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_codigos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Códigos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_pruebas_y_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_guia_de_uso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_proximos_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Próximos pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_audio_pam8403/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audio PAM8403
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcasas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcasas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#91-lo-que-pidio-el-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Lo que pidió el equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-bocetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Bocetos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-decisiones-comunes-a-las-dos-carcasas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Decisiones comunes a las dos carcasas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.3 Decisiones comunes a las dos carcasas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tres-piezas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tres piezas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#medidas-y-holguras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Medidas y holguras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compartimiento-de-la-bateria-y-tapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compartimiento de la batería y tapa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impresion-y-tornilleria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impresión y tornillería
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-sniffer-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Sniffer (v2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.4 Sniffer (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#distribucion-de-arriba-hacia-abajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribución, de arriba hacia abajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#huecos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Huecos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encaje-de-la-lcd-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encaje de la LCD (v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sujecion-de-la-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sujeción de la PCB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tornilleria-del-sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tornillería del sniffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-gateway-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Gateway (v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.5 Gateway (v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#distribucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#huecos_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Huecos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-no-lleva-y-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo que no lleva, y por qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tornilleria-del-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tornillería del gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96-medidas-de-las-pcb-usadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Medidas de las PCB usadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#97-como-se-verifico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Cómo se verificó
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#98-que-falta-comprobar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Qué falta comprobar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#91-lo-que-pidio-el-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Lo que pidió el equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-bocetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Bocetos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-decisiones-comunes-a-las-dos-carcasas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Decisiones comunes a las dos carcasas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.3 Decisiones comunes a las dos carcasas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tres-piezas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tres piezas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#medidas-y-holguras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Medidas y holguras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compartimiento-de-la-bateria-y-tapa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compartimiento de la batería y tapa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impresion-y-tornilleria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impresión y tornillería
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-sniffer-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Sniffer (v2)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.4 Sniffer (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#distribucion-de-arriba-hacia-abajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribución, de arriba hacia abajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#huecos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Huecos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encaje-de-la-lcd-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encaje de la LCD (v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sujecion-de-la-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sujeción de la PCB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tornilleria-del-sniffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tornillería del sniffer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-gateway-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Gateway (v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.5 Gateway (v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#distribucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#huecos_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Huecos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-que-no-lleva-y-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo que no lleva, y por qué
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tornilleria-del-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tornillería del gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96-medidas-de-las-pcb-usadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Medidas de las PCB usadas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#97-como-se-verifico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Cómo se verificó
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#98-que-falta-comprobar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Qué falta comprobar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="9-carcasas-cad">9. Carcasas (CAD)<a class="headerlink" href="#9-carcasas-cad" title="Permanent link">&para;</a></h1>
+<p>Diseño de las carcasas para imprimir en 3D del <strong>nodo sniffer</strong> y del <strong>gateway</strong>: qué pidió el equipo,
+cómo se distribuyó todo por dentro, por qué quedó así y qué falta comprobar.</p>
+<blockquote>
+<p><strong>Estado (11 de diciembre de 2026):</strong> sniffer <strong>v2</strong> y gateway <strong>v1</strong> listos para imprimir y probar.
+Algunas medidas son típicas y hay que confirmarlas con calibrador (ver <a href="#98-qué-falta-comprobar">9.8</a>).</p>
+</blockquote>
+<h2 id="archivos">Archivos<a class="headerlink" href="#archivos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Sniffer (v2)</th>
+<th>Gateway (v1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuerpo</td>
+<td><a href="../hardware/carcasas/sniffer/stl/sniffer_cuerpo.stl"><code>sniffer_cuerpo.stl</code></a></td>
+<td><a href="../hardware/carcasas/gateway/stl/gateway_cuerpo.stl"><code>gateway_cuerpo.stl</code></a></td>
+</tr>
+<tr>
+<td>Frente</td>
+<td><a href="../hardware/carcasas/sniffer/stl/sniffer_frente.stl"><code>sniffer_frente.stl</code></a></td>
+<td><a href="../hardware/carcasas/gateway/stl/gateway_frente.stl"><code>gateway_frente.stl</code></a></td>
+</tr>
+<tr>
+<td>Tapa de la batería</td>
+<td><a href="../hardware/carcasas/sniffer/stl/sniffer_tapa_baterias.stl"><code>sniffer_tapa_baterias.stl</code></a></td>
+<td><a href="../hardware/carcasas/gateway/stl/gateway_tapa_baterias.stl"><code>gateway_tapa_baterias.stl</code></a> (es la misma pieza)</td>
+</tr>
+<tr>
+<td>Medidas exteriores</td>
+<td><strong>100 × 165 × 47 mm</strong> (ancho × alto × fondo)</td>
+<td><strong>127 × 103 × 38 mm</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>STEP para editar en otro programa: <code>hardware/carcasas/*/step/</code>.</li>
+<li>Modelos paramétricos (CadQuery), verificación y vistas: <a href="../hardware/carcasas/README.md"><code>hardware/carcasas/</code></a>.</li>
+<li>Medidas en mm. Coordenadas de este documento: X de izquierda a derecha y Z de abajo hacia arriba, vistas
+  desde el frente; Y es la profundidad (Y = 0 es el borde abierto del cuerpo).</li>
+</ul>
+<hr />
+<h2 id="91-lo-que-pidio-el-equipo">9.1 Lo que pidió el equipo<a class="headerlink" href="#91-lo-que-pidio-el-equipo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Sniffer</th>
+<th>Gateway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No hacer la carcasa al ras: margen para la PCB, los periféricos y los jumpers</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Portapilas (79 × 21 × 22 mm) en un compartimiento atrás, con tapa aparte que encaje bien, como en un control remoto</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>El XL6009 va fuera de la PCB, junto a la parte de la batería (a propósito)</td>
+<td>✅</td>
+<td>— (en el gateway va en la PCB)</td>
+</tr>
+<tr>
+<td>Hueco del USB del cargador (TP4056)</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hueco del USB para programar</td>
+<td>Raspberry Pi</td>
+<td>ESP32</td>
+</tr>
+<tr>
+<td>Hueco para un LED RGB de 5 mm</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Hueco para el interruptor (12 × 16 mm, 20 mm de alto)</td>
+<td>✅</td>
+<td>— ("no lleva nada más")</td>
+</tr>
+<tr>
+<td>Ventana de la LCD (área visible 64,5 × 16 mm) con encaje desde adentro</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Más pequeña que el sniffer</td>
+<td>—</td>
+<td>✅ (≈ 63 % del volumen)</td>
+</tr>
+</tbody>
+</table>
+<p>Los componentes de la PCB del sniffer ocupan como máximo <strong>15 mm</strong> de alto.</p>
+<hr />
+<h2 id="92-bocetos">9.2 Bocetos<a class="headerlink" href="#92-bocetos" title="Permanent link">&para;</a></h2>
+<p>Los bocetos también están en el repositorio del juego
+<a href="https://github.com/JuanF14-ui/Game-for-LPSBOX-System">Game-for-LPSBOX-System</a>, donde el sistema se
+llama <strong>LPSBOX</strong>. Aquí se copiaron en <a href="img/carcasas/"><code>img/carcasas/</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A mano (idea original)</th>
+<th>Rediseño con IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sniffer</strong></td>
+<td><img alt="Boceto del sniffer" src="../img/carcasas/boceto_sniffer_a_mano.jpg" /></td>
+<td><img alt="Render del sniffer" src="../img/carcasas/render_ia_sniffer.jpg" /></td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td><img alt="Boceto del gateway" src="../img/carcasas/boceto_gateway_a_mano.jpg" /></td>
+<td><img alt="Render del gateway" src="../img/carcasas/render_ia_gateway.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<p>Se tomaron como <strong>referencia de estilo</strong> (caja vertical, pantalla arriba, rejilla del parlante abajo a la
+izquierda). Lo que piden y no existe en el hardware (3 botones en el sniffer, 3 LED y antena externa en el
+gateway, puertos USB-A) no se incluyó. El <code>modelo3d.stl</code> del juego es una malla sin escala real y no se usó.</p>
+<hr />
+<h2 id="93-decisiones-comunes-a-las-dos-carcasas">9.3 Decisiones comunes a las dos carcasas<a class="headerlink" href="#93-decisiones-comunes-a-las-dos-carcasas" title="Permanent link">&para;</a></h2>
+<h3 id="tres-piezas">Tres piezas<a class="headerlink" href="#tres-piezas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuerpo</strong></td>
+<td>Caja abierta por delante: paredes, fondo, postes y compartimiento de la batería</td>
+<td>Todo lo pesado (PCB, Pi, batería) se fija aquí, y se arma con el frente quitado</td>
+</tr>
+<tr>
+<td><strong>Frente</strong></td>
+<td>Tapa delantera con las ventanas y el LED; se atornilla al cuerpo</td>
+<td>Se puede quitar para conectar jumpers o ajustar los potenciómetros sin desmontar nada</td>
+</tr>
+<tr>
+<td><strong>Tapa de la batería</strong></td>
+<td>Tapa trasera que encaja a presión</td>
+<td>Cambiar la batería sin abrir la carcasa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="medidas-y-holguras">Medidas y holguras<a class="headerlink" href="#medidas-y-holguras" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Valor</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paredes</td>
+<td>2,5 mm (la trasera, 3,0 mm)</td>
+<td>Rígidas en PLA/PETG. La trasera es más gruesa para que quede un reborde de 1,4 mm donde se apoya la tapa</td>
+</tr>
+<tr>
+<td>PCB a las paredes</td>
+<td>3 mm por cada lado</td>
+<td>Tolerancia de la impresión y espacio para meter y sacar la placa</td>
+</tr>
+<tr>
+<td>Delante de la PCB</td>
+<td>Sniffer: 30 mm · Gateway: 27 mm</td>
+<td>Componentes de hasta 15 mm, más los Dupont: una regleta (8,5 mm) más la carcasa del Dupont (unos 14 mm) más la curva del cable</td>
+</tr>
+<tr>
+<td>Frente en el cuerpo</td>
+<td>Pestañas de centrado de 1,2 mm con 0,25 mm de juego</td>
+<td>El frente queda alineado sin forzar</td>
+</tr>
+<tr>
+<td>Tornillos del frente</td>
+<td>4 × M3 × 12 autorroscantes en postes de 7 × 7 mm en las esquinas</td>
+<td>Los postes de arriba terminan en una rampa de 45° para imprimirse sin soporte</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compartimiento-de-la-bateria-y-tapa">Compartimiento de la batería y tapa<a class="headerlink" href="#compartimiento-de-la-bateria-y-tapa" title="Permanent link">&para;</a></h3>
+<p><img alt="Compartimiento sin tapa" src="../img/carcasas/v4_compartimiento_bateria.png" /></p>
+<p><img alt="Corte de la tapa" src="../img/carcasas/v9_corte_tapa.png" /></p>
+<ul>
+<li><strong>Base del portapilas:</strong> una cavidad de 22 mm de alto (portapilas de 21 mm) con dos topes a los lados,
+  para que no se corra. El portapilas se apoya con la abertura hacia la tapa, así que la batería se
+  cambia con solo abrirla.</li>
+<li><strong>Tapa (como la de un control remoto):</strong></li>
+<li>En el lado izquierdo, <strong>dos lengüetas</strong> que entran bajo el reborde (se mete primero esta punta, con
+    la tapa inclinada).</li>
+<li>En el lado derecho, una <strong>aleta flexible de 8 mm con gancho</strong>, que salta sobre una pestaña del
+    cuerpo al presionar. Engancha 0,6 mm; la aleta de 1,2 mm de espesor se dobla sin quebrarse (≈ 2 %
+    de deformación, aceptable en PLA y mejor en PETG).</li>
+<li><strong>Para abrir:</strong> hacer palanca con la uña en la muesca del lado derecho.</li>
+<li>Holgura de 0,2 mm por lado en el rebaje y 0,6 mm bajo el reborde (las lengüetas se imprimen en
+    voladizo y pueden ceder un poco).</li>
+<li><strong>Pasos de cables:</strong> dos ranuras en la pared del compartimiento, para los cables del portapilas.</li>
+<li><strong>La tapa es la misma en las dos carcasas</strong> (se comprobó que la geometría es idéntica).</li>
+</ul>
+<h3 id="impresion-y-tornilleria">Impresión y tornillería<a class="headerlink" href="#impresion-y-tornilleria" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Orientación</th>
+<th>Soporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuerpo</td>
+<td>Cara trasera sobre la cama</td>
+<td>No (opcional: solo bajo el reborde de la tapa, si la impresora cuelga mucho)</td>
+</tr>
+<tr>
+<td>Frente</td>
+<td>Cara exterior sobre la cama</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Tapa</td>
+<td>Cara exterior sobre la cama</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>PLA sirve; <strong>PETG</strong> aguanta mejor el gancho de la tapa.</p>
+<hr />
+<h2 id="94-sniffer-v2">9.4 Sniffer (v2)<a class="headerlink" href="#94-sniffer-v2" title="Permanent link">&para;</a></h2>
+<p><img alt="Interior del sniffer con los componentes" src="../img/carcasas/v1_interior_con_componentes.png" /></p>
+<p><img alt="Ensamble explotado del sniffer" src="../img/carcasas/v8_explotado.png" /></p>
+<h3 id="distribucion-de-arriba-hacia-abajo">Distribución, de arriba hacia abajo<a class="headerlink" href="#distribucion-de-arriba-hacia-abajo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Qué hay</th>
+<th>Por qué así</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arriba</td>
+<td><strong>Raspberry Pi Zero 2 W boca abajo</strong>, atornillada al techo con 4 postes. Su USB de datos queda pegado al frente</td>
+<td>Es la única forma en que la Pi cabe sin hacer la caja más profunda: sus Dupont del GPIO bajan por detrás de la LCD hacia la PCB, y el USB sale directo por el frente</td>
+</tr>
+<tr>
+<td>Pantalla</td>
+<td><strong>LCD 16×2</strong> encajada en el frente, con el <strong>LED RGB</strong> a la derecha</td>
+<td>Como en el boceto. La LCD va en el frente para quedar lo más cerca posible de la ventana</td>
+</tr>
+<tr>
+<td>Centro</td>
+<td><strong>PCB del sniffer</strong> con los componentes hacia el frente; el <strong>parlante</strong> va en el recorte en L de la placa</td>
+<td>El recorte de la PCB (40 × 50 mm) queda justo detrás de la rejilla, así que el parlante no estorba a la placa</td>
+</tr>
+<tr>
+<td>Abajo, atrás</td>
+<td><strong>Compartimiento de la batería</strong></td>
+<td>Atrás, como en un control remoto, y lejos de la IMU</td>
+</tr>
+<tr>
+<td>Abajo, adelante</td>
+<td><strong>XL6009</strong> sobre una base con ranura, delante del compartimiento</td>
+<td>Va junto a la batería, como pidió el equipo, y su potenciómetro se ajusta quitando el frente</td>
+</tr>
+</tbody>
+</table>
+<p>Por qué la batería va abajo y no detrás de la PCB: los 30 mm para los Dupont de la PCB, más la placa, más
+el compartimiento (unos 25 mm), harían la caja de casi 60 mm de fondo. Abajo, el fondo queda en 47 mm.</p>
+<h3 id="huecos">Huecos<a class="headerlink" href="#huecos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Hueco</th>
+<th>Dónde</th>
+<th>Medida</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB del cargador (TP4056)</td>
+<td>Pared derecha, alineado con el módulo</td>
+<td>13 × 9,5 mm</td>
+<td>El conector queda <strong>17 mm hacia adentro</strong> (el TP4056 está lejos del borde de la PCB), y R3 y LED1 quedan casi en el camino del cable</td>
+</tr>
+<tr>
+<td>USB de datos de la Pi</td>
+<td>Frente, arriba</td>
+<td>11,5 × 8 mm</td>
+<td>Solo el de <strong>datos</strong>; el de alimentación (PWR) queda tapado para no alimentar la Pi por dos lados a la vez</td>
+</tr>
+<tr>
+<td>LED RGB</td>
+<td>Frente, a la derecha de la pantalla</td>
+<td>Ø5,1 mm</td>
+<td>El LED entra por dentro y el borde de su base lo detiene</td>
+</tr>
+<tr>
+<td>Interruptor</td>
+<td>Techo, a la derecha</td>
+<td>12,2 × 16,2 mm</td>
+<td>Quedan 18 mm libres hacia abajo</td>
+</tr>
+<tr>
+<td>Ventana de la LCD</td>
+<td>Frente</td>
+<td>65,5 × 17 mm</td>
+<td>Área visible de 64,5 × 16 mm, más 0,5 mm por lado</td>
+</tr>
+<tr>
+<td>Rejilla del parlante</td>
+<td>Frente, abajo a la izquierda</td>
+<td>Ø34 mm (agujeros de Ø2,5)</td>
+<td>Con un aro de Ø40,6 mm por dentro para centrar el parlante</td>
+</tr>
+<tr>
+<td>Ventilación</td>
+<td>Paredes laterales, a la altura de la LCD y la Pi</td>
+<td>6 ranuras por lado</td>
+<td>La Pi se calienta con los agentes corriendo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="encaje-de-la-lcd-v2">Encaje de la LCD (v2)<a class="headerlink" href="#encaje-de-la-lcd-v2" title="Permanent link">&para;</a></h3>
+<p><img alt="Encaje de la LCD por dentro" src="../img/carcasas/v10_encaje_lcd_por_dentro.png" /></p>
+<p><img alt="Corte del encaje con la LCD" src="../img/carcasas/v12_corte_lcd.png" /></p>
+<ul>
+<li>El marco metálico de la LCD se <strong>hunde 1,2 mm</strong> en la cara interna del frente y queda rodeado por una
+  <strong>pared de 3 mm</strong> de alto, con 0,4 mm de juego por lado (hueco de 72,0 × 26,0 mm). Así la pantalla
+  queda centrada en la ventana y lo más cerca posible de la superficie.</li>
+<li>La placa de la LCD se apoya en <strong>4 postes</strong> y se sujeta con <strong>tornillos M2 × 14 pasantes</strong>,
+  avellanados por fuera y con tuerca detrás. Son pasantes porque el marco metálico queda a ~1,9 mm de
+  los agujeros y no deja material para roscar; y son M2 porque los agujeros de estas LCD son de Ø2,5 mm.</li>
+<li>La v1 solo tenía la ventana y los postes: la LCD quedaba apoyada contra el frente, sin nada que la
+  centrara.</li>
+</ul>
+<h3 id="sujecion-de-la-pcb">Sujeción de la PCB<a class="headerlink" href="#sujecion-de-la-pcb" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>2 tornillos M3 × 10</strong> en los dos agujeros de la placa, que están abajo.</li>
+<li>Como la parte de arriba (donde va la IMU) no tiene agujeros, se apoya en <strong>3 postes</strong> que la sostienen
+  por detrás para que no vibre. Se ubicaron con el Gerber, en puntos sin soldaduras: el más cercano queda
+  a 1,5 mm de un pad.</li>
+</ul>
+<h3 id="tornilleria-del-sniffer">Tornillería del sniffer<a class="headerlink" href="#tornilleria-del-sniffer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frente al cuerpo</td>
+<td>4 × M3 × 12 autorroscantes</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>2 × M3 × 10 autorroscantes</td>
+</tr>
+<tr>
+<td>Raspberry Pi</td>
+<td>4 × M2,5 × 4 autorroscantes</td>
+</tr>
+<tr>
+<td>LCD</td>
+<td>4 × M2 × 14 + tuercas</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="95-gateway-v1">9.5 Gateway (v1)<a class="headerlink" href="#95-gateway-v1" title="Permanent link">&para;</a></h2>
+<p><img alt="Interior del gateway con los componentes" src="../img/carcasas/g1_interior_con_componentes.png" /></p>
+<p><img alt="Ensamble explotado del gateway" src="../img/carcasas/g5_explotado.png" /></p>
+<h3 id="distribucion">Distribución<a class="headerlink" href="#distribucion" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Qué hay</th>
+<th>Por qué así</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arriba</td>
+<td><strong>PCB del gateway</strong> (100 × 60 mm), con 27 mm libres al frente para los módulos y los jumpers, y 9,5 mm libres encima</td>
+<td>El margen de arriba deja los postes de las esquinas por encima de la placa; si no, el de la izquierda tapaba el tornillo de la PCB</td>
+</tr>
+<tr>
+<td>Abajo a la derecha</td>
+<td><strong>Compartimiento de la batería</strong> (igual al del sniffer)</td>
+<td>A <strong>~54 mm de la antena</strong> del ESP32, que está arriba a la izquierda. Una batería pegada a la antena le quita alcance, y el gateway es el que recibe por radio</td>
+</tr>
+<tr>
+<td>Abajo a la izquierda</td>
+<td>Paso del cable <strong>USB del ESP32</strong>, que entra por la pared de abajo</td>
+<td>Ahí está el USB del DevKit</td>
+</tr>
+<tr>
+<td>Frente, derecha</td>
+<td><strong>LED RGB</strong></td>
+<td>En el espacio libre junto a la PCB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por qué es más ancha que el sniffer (127 mm):</strong> el portapilas no puede ir debajo del ESP32 (taparía
+su USB) ni arriba (quedaría junto a la antena), así que va abajo a la derecha, corrido después del paso
+del cable. A cambio, es mucho más baja (103 mm) y delgada (38 mm). La otra opción, con la batería detrás
+de la PCB, mide 111 × 71 × 60 mm.</p>
+<h3 id="huecos_1">Huecos<a class="headerlink" href="#huecos_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Hueco</th>
+<th>Dónde</th>
+<th>Medida</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB del ESP32 (programar)</td>
+<td>Pared de abajo, a la izquierda</td>
+<td>12,5 × 11,5 mm</td>
+<td>El cable entra <strong>34 mm</strong> hasta el conector. Supone el DevKit soldado con la regleta normal (conector a ~5,6 mm delante de la PCB)</td>
+</tr>
+<tr>
+<td>LED RGB</td>
+<td>Frente, a la derecha</td>
+<td>Ø5,1 mm</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lo-que-no-lleva-y-por-que">Lo que no lleva, y por qué<a class="headerlink" href="#lo-que-no-lleva-y-por-que" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hueco para cargar:</strong> en la PCB del gateway, el USB del TP4056 apunta hacia el XL6009, que está a
+  2,6 mm, y ahí no entra ningún cable. La batería se carga sacándola por la tapa.</li>
+<li><strong>Interruptor:</strong> el equipo pidió que no lleve nada más. La regleta SWITCH_POWER de la PCB hay que
+  puentearla, y el gateway se apaga sacando la batería.</li>
+<li><strong>Ranura para la microSD:</strong> los datos salen por el USB del ESP32.</li>
+</ul>
+<h3 id="tornilleria-del-gateway">Tornillería del gateway<a class="headerlink" href="#tornilleria-del-gateway" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cantidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frente al cuerpo</td>
+<td>4 × M3 × 12 autorroscantes</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>4 × M2 × 5 autorroscantes (agujeros de Ø2,2 muy cerca del borde: apretar con suavidad)</td>
+</tr>
+</tbody>
+</table>
+<p>El tornillo de la esquina de arriba a la izquierda queda a ~11 mm de la antena. Si se nota menos
+alcance, cambiarlo por uno de nylon.</p>
+<hr />
+<h2 id="96-medidas-de-las-pcb-usadas">9.6 Medidas de las PCB usadas<a class="headerlink" href="#96-medidas-de-las-pcb-usadas" title="Permanent link">&para;</a></h2>
+<p>Las medidas salen de los Gerber del 5/12 (contorno, agujeros, módulos según la serigrafía):</p>
+<p><img alt="Plano de cotas del sniffer" src="../img/pcb/plano_cotas_sniffer.png" /></p>
+<p><img alt="Plano de cotas del gateway" src="../img/pcb/plano_cotas_gateway.png" /></p>
+<hr />
+<h2 id="97-como-se-verifico">9.7 Cómo se verificó<a class="headerlink" href="#97-como-se-verifico" title="Permanent link">&para;</a></h2>
+<p>Cada versión se revisó con los scripts de <code>hardware/carcasas/scripts/</code>:</p>
+<ol>
+<li>Se modelaron los componentes como <strong>bloques</strong> (PCB, módulos de 15 mm, cables Dupont, Pi, LCD,
+   parlante, portapilas, XL6009, interruptor, LED, recorrido del cable USB).</li>
+<li>Se calculó el <strong>volumen de choque</strong> entre cada pieza de la carcasa y cada bloque, y entre las piezas
+   armadas (frente, cuerpo y tapa cerrada). Resultado: <strong>sin choques</strong> en las dos.</li>
+<li>Se midió la distancia de los postes y apoyos de la PCB del sniffer a los <strong>pads del Gerber</strong>, para que
+   no se apoyen sobre soldaduras.</li>
+<li>Se comprobó que se puede <strong>atornillar</strong> cada tornillo de las PCB con el frente quitado.</li>
+<li>Se comprobó que la <strong>tapa del gateway</strong> es idéntica a la del sniffer.</li>
+</ol>
+<p>El único cruce que queda es de cables: los Dupont del GPIO de la Pi y los de la LCD se cruzan detrás de la
+pantalla. Son flexibles y caben, pero conviene llevarlos hacia los lados.</p>
+<hr />
+<h2 id="98-que-falta-comprobar">9.8 Qué falta comprobar<a class="headerlink" href="#98-que-falta-comprobar" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Qué</th>
+<th>Por qué</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Marco metálico de la LCD</strong>: se usó 71,2 × 25,2 mm y 8,7 mm de alto (estándar de las 1602)</td>
+<td>Si es más grande, la LCD no entra en el encaje</td>
+<td>Medirlo con calibrador y cambiar <code>LCD_BISEL</code> en <code>carcasa_sniffer.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Parlante</strong>: se usó Ø40 mm</td>
+<td>El aro del frente es para ese diámetro</td>
+<td>Medir diámetro y profundidad (<code>PARL_D</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>USB del cargador del sniffer</strong> (17 mm hacia adentro)</td>
+<td>R3 y LED1 quedan casi en el camino del conector</td>
+<td>Probar con el cable que se va a usar antes de imprimir todo</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Altura del USB del ESP32</strong> en el gateway</td>
+<td>Si el DevKit va sobre regletas hembra, el conector queda más arriba que la abertura</td>
+<td>Medir y ajustar la abertura en <code>carcasa_gateway.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Interruptor</strong>: hueco de 12,2 × 16,2 mm en una pared de 2,5 mm</td>
+<td>Si es de presión, puede necesitar una pared más delgada o pegamento</td>
+<td>Probar el ajuste</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sin espacio para el <strong>ESP32 sniffer</strong> ni su antena en el sniffer</td>
+<td>No se pidió</td>
+<td>Si va adentro, hay que ubicarlo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Al conectar el USB de la Pi o del ESP32, <strong>apagar la batería</strong> (o sacarla, en el gateway)</td>
+<td>Esos puertos también alimentan la placa</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
